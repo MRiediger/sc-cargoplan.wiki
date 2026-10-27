@@ -1,0 +1,73 @@
+## Does it touch the game? Is it safe with Easy Anti-Cheat?
+
+Here is what SC-CargoPlan does technically:
+
+- It is a normal window that stays on top of the game. It doesn't inject anything into Star Citizen, doesn't read or
+  write the game's memory or files, and installs no hooks.
+- Its hotkeys use the normal Windows hotkey service. To record one, it reads the keys you press in its own settings
+  window.
+- To know whether the game has the mouse, it asks Windows which program is in front and whether the cursor shows.
+- The only other program data it reads is ContractTracker's database, read-only.
+- Its only network access is the optional download of ship holograms from github.com, which you can turn off (see
+  [Ships and cargo grids](Ships-and-cargo-grids#ship-holograms)). The link to ContractTracker's Nexus page in the
+  settings opens your browser only when you click it.
+
+## Does it know which crate belongs where?
+
+No. The game doesn't say, so SC-CargoPlan doesn't recognize crates. It decides before you load which destination goes
+into which rack, you load by that plan, and you tick off at each stop. See
+[Quick start](Quick-start-at-the-cargo-elevator).
+
+## Does it tell me which stop to fly to first?
+
+No. The route is yours. The colors show what lies on what: a color on top of another has to come off first. See
+[Ship view](Ship-view#stacking-and-red-crates).
+
+## Do I need ContractTracker?
+
+No. Without it you type each contract item in the editor: destination, commodity, SCU and max crate size. See
+[Plan and editor](Plan-and-editor).
+
+## My ship isn't in the list.
+
+The list holds every ship Fleetyards has a cargo grid for. A ship without one there can't be planned yet. Ask for it with
+a [ship report](https://github.com/MRiediger/sc-cargoplan/issues/new?template=ship.yml).
+
+## The racks don't match my ship.
+
+The grids are drafts; please report it. See
+[Ships and cargo grids](Ships-and-cargo-grids#wrong-grid-how-to-report-it).
+
+## The elevator put a crate somewhere else.
+
+Right drag it in the overlay to where it really lies. See [Ship view](Ship-view#move-a-single-crate).
+
+## The kiosk handed out two 2s instead of a 4.
+
+Select the crate and click **Split** (scissors), or type the crates in the editor's **Crates** cell. See
+[Ship view](Ship-view#split-and-merge-crates).
+
+## Why can't I click the overlay in flight?
+
+On purpose: while the game has the mouse, the overlay lets every click through. See
+[Overlay basics](Overlay-basics#lock-and-click-through).
+
+## Why are there no default hotkeys?
+
+Any default could clash with one of your Star Citizen bindings. Set the ones you want in the settings. See
+[Overlay basics](Overlay-basics#hotkeys).
+
+## Where are my settings and my plan?
+
+In `%LocalAppData%\SC-CargoPlan\`. See
+[Installation and first start](Installation-and-first-start#where-your-data-lives).
+
+## How do I start over after a run?
+
+Delete the finished contracts in ContractTracker, then press **Discard plan** in the editor. See
+[Plan and editor](Plan-and-editor#discard-plan).
+
+## Can I share a route?
+
+Yes: **Export…** in the editor writes a mission file, **Copy as text** copies the plan for Discord. See
+[Plan and editor](Plan-and-editor#share-a-route-import-and-export).

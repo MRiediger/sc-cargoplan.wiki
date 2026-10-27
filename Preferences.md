@@ -1,0 +1,133 @@
+The **gear** in the overlay header opens the settings window. Every change shows in the overlay at once and is saved;
+there is no OK or Cancel. Tune the look in the game, where you can see whether the legend reads over the hangar lights.
+
+![The settings window](media/prefs-window.png)
+<!-- SHOT: D7 -->
+
+The settings window hides with the overlay, like the editor, and opens next to it. **Esc** closes it (or an open color
+picker first). Its footer shows the version, e.g. `SC-CargoPlan 0.1.0+<commit>`; select and copy it for a bug report.
+
+## Presets, export and import
+
+On top of the window, always in reach:
+
+- **Preset**: **Default** (the look the overlay starts with), **High contrast** (solid background, white text, strong
+  halos, solid crates) or **Minimal** (see-through, small text, faint crates). A preset applies at once. It also sets
+  the legend layout, the ship view's **Backdrop** back to **Outline**, **Max zoom per cell** to 160 px and the tool
+  window theme to **Follow Windows**. Change any value afterwards and the box says **Custom**.
+- **Export…** saves the look as you see it to a file, e.g. `my-look.cargoplan-look.json`, to share or keep.
+- **Import…** loads such a file. It changes the look only, never your hotkeys, the ContractTracker settings, where the
+  overlay stands, your ship and recent ships, each ship's view, or whether holograms may be downloaded.
+
+![Switching between the three presets](media/prefs-presets.gif)
+<!-- SHOT: D8 -->
+
+There is no undo for a preset or an import: the sections' **Reset to defaults** take you back, and `settings.json.bak`
+holds the file as it was before the first change of this run.
+
+A look file is JSON with `"schemaVersion": 1`. A file of another version, or with a key it doesn't know, changes nothing,
+and the amber line says why (`Look not imported: …`).
+
+## Colors
+
+A color is a hex code like `#141414` (the `#` is optional) plus a slider for its transparency: left is see-through,
+right is opaque. A code that isn't one turns the field red and changes nothing. Or click the color square next to it:
+a picker opens, where you drag across the square for how vivid and how bright, and along the rainbow bar for the hue.
+The overlay follows while you drag. Esc or a click elsewhere closes the picker.
+
+![The color picker](media/prefs-color-picker.png)
+<!-- SHOT: D9 -->
+
+## The sections
+
+The sections **Window**, **Legend**, **Legend layout**, **Crates**, **Header**, **Buttons** and **Ship view** each have
+**Reset to defaults**. **Tool windows**, **Hotkeys** and **ContractTracker** have none.
+
+### Window
+
+- **Background**: the overlay's color; its slider is the overlay's transparency.
+- **Border color** and **Border width** (0–10).
+
+### Legend
+
+- **Text color**, **Text size** (8–32) or **Use Windows text size**.
+- **Halo around the text**, for reading over bright scenes, with its color and size.
+- **Check box** (the frame) and **Check mark** (the tick and the bar inside), each with its own transparency.
+
+Reset here resets colors, size and halo; where the legend stands has its own section.
+
+### Legend layout
+
+- **Show the destination lines**: off hides only the lines; hints and warnings stay.
+- **Position**: top or bottom; left, center or right.
+- **Max. height** (20–80 %, default 50 %): with many missions the lines take at most this share of the overlay and
+  scroll beyond it (see [Legend and delivery states](Legend-and-delivery-states#long-legends)).
+
+### Crates
+
+- **Stop colors**: the set of destination colors.
+  - **Okabe-Ito · 8 colors** (the default)
+  - **Tol Bright · 6 colors**
+  - **Tol Muted · 7 colors**
+
+  Each set was chosen by its author to stay apart with the common kinds of color blindness. Switching recolors the plan
+  at once; every destination keeps its place in the order. With more stops than colors, the colors repeat hatched.
+  There are no free stop colors: a hand-picked set might not stay apart.
+- **Fill** and **Edges**: how solid the crates and their edges are. At the elevator, turn the fill down to see the real
+  crates through the planned ones.
+- **Rack numbers and bow label**: color, **Number size** (8–48), and **Outline around the rack numbers and the bow
+  label**. The ship outline takes the rack numbers' color, toned down.
+- **Selection**, **Selection width** (1–8) and **Contour around the selection edge**: how crates you selected with a right
+  click are framed.
+
+The stop colors are the [Okabe-Ito palette](https://jfly.uni-koeln.de/color/) and two of
+[Paul Tol's](https://sronpersonalpages.nl/~pault/) schemes.
+
+### Header
+
+- **Text and glyphs**: the color of the ship name and of every header button's glyph. Made invisible, the gear still
+  shows its tooltip (see [Troubleshooting](Troubleshooting#locked-out-overlay-unreadable)).
+- **Halo around the ship name**.
+
+### Buttons
+
+**Background** (behind the glyph buttons and **Open editor**), **Border color**, **Border width** (0–10), **Corners**
+(0–13) and **Halo around the glyphs**.
+
+### Ship view
+
+- **Backdrop**: **Outline** (the default), **Hologram – shaded**, **Hologram – flat**, **Hologram – hidden line**, or
+  **None** (racks and frame only, without any mark of the bow). The hologram is true to scale, so the crates come out
+  smaller than with the outline.
+- **Hologram opacity** (10–100 %, default 40 %), for the three hologram looks.
+- **Hull color** for the shaded and flat looks, **Edge color** for the hidden-line look.
+- **Max zoom per cell** (40–240 px, default 160): how far the wheel zooms in. A large ship zooms in as far as a small one.
+- **Download ship holograms**: see [Ships and cargo grids](Ships-and-cargo-grids#ship-holograms). **Reset to defaults**
+  leaves this switch as it is.
+
+### Tool windows
+
+**Theme**: **Follow Windows** (the default), **Light** or **Dark**, for the settings window and the mission editor. The
+overlay keeps the look you set above.
+
+### Hotkeys
+
+One button per action; see [Overlay basics](Overlay-basics#hotkeys).
+
+![The Hotkeys section](media/prefs-hotkeys.png)
+<!-- SHOT: D10 -->
+
+### ContractTracker
+
+Database path, **Detect automatically**, **Browse…** and **Auto-sync**; see
+[ContractTracker integration](ContractTracker-integration#where-the-overlay-looks).
+
+## Edit settings.json by hand
+
+All settings live in `%LocalAppData%\SC-CargoPlan\settings.json`. Close the overlay before you edit it. Every key, its
+default and its range: [settings file format](https://github.com/MRiediger/sc-cargoplan/blob/main/docs/settings-format.md).
+
+- A value out of range or a color that isn't one is corrected on its own and named in the amber line; the rest applies.
+- A key the app doesn't know, e.g. a typo like `toggleLok`, makes the whole file unreadable: the overlay starts with
+  defaults and says so. It doesn't overwrite the file until you change something, and then keeps the old one as
+  `settings.json.bak`.

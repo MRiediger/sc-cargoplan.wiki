@@ -1,0 +1,161 @@
+The mission editor is where you type contracts, and where you start over, re-plan or share a route. With
+[ContractTracker](ContractTracker-integration) most rows fill in by themselves.
+
+## Open the editor
+
+Click the **pencil** in the overlay header, or **Open editor** while there is no plan. The editor is a normal window:
+it takes the focus while you type, so click back into the game (or Alt+Tab) afterwards. Its title says
+**Missions – unplanned changes** while your rows differ from the plan. The line on top names the ship you plan for;
+change it with the ship name in the overlay header.
+
+![The mission editor with the test plan](media/editor-rows.png)
+<!-- SHOT: D5 -->
+
+## Enter a contract
+
+1. Type into the empty row at the bottom, or press **Add**.
+2. Fill in one row per contract item, as the contract states it:
+   - **Destination**, e.g. `Everus Harbor`
+   - **Commodity**, e.g. `Titanium`
+   - **SCU**, the whole amount
+   - **Max crate**, the "4 SCU or smaller" of the contract text
+   - **Pickup** (optional), where you collect the crates, e.g. `Lorville`, or `Area18 / Lorville` for several places
+3. Press **Plan**. The overlay shows where each crate goes, the editor saves the rows and closes.
+
+A contract with two commodities for one destination is two rows with the same destination. A new row takes the max crate
+size and the pickup of the row above; the first row starts at 4.
+
+The columns, from left to right: **Stop**, **Pickup**, **Mission**, **Destination**, **Commodity**, **SCU**,
+**Max crate**, **Crates**.
+
+### Mistakes show in red
+
+A row turns red when the destination or commodity is empty, the SCU isn't a whole number above 0, or typed crates don't
+work out. The reason is in the row's tool tip and below the grid (`Row 2: SCU must be a whole number above 0.`).
+**Plan** stays off until every row is fixed; hover over it to see why. If the missions don't fit the ship, the reason
+shows in the same place and the editor stays open.
+
+## The crate mix
+
+The **Crates** column shows how the cargo elevator hands the crates out: the largest allowed crate as often as it fits,
+the rest in smaller ones. 6 SCU at max 4 is `4+2`; 15 SCU at max 4 is `4+4+4+2+1`.
+
+Your ship sets a limit too: no crate larger than its largest rack, or than a rack's door takes. On the Clipper, whose
+door takes crates up to 2 SCU, 8 SCU become `2+2+2+2` and the overlay says `crates capped to 2 SCU (door limit)`. On the
+Hull A a 32 SCU contract becomes `16+16` (`crates capped to 16 SCU (largest rack)`). Change the ship and the mix follows.
+
+### The kiosk delivered something else
+
+1. Click the **Crates** cell.
+2. Type what you got, crate sizes joined by `+`, e.g. `2+2+2`.
+
+Crates typed by hand show in *italics* and stay when you change the ship. Clear the cell to go back to the worked-out
+mix. The sizes must add up to the SCU, be crate sizes (1, 2, 4, 8, 16, 24, 32) and not be larger than the max crate.
+
+## Order and sorting
+
+The **Stop** column numbers the destinations in the order you entered them; the legend and the colors follow it. It
+doesn't decide the racks, and which stop you fly to first is up to you. Stops follow the first row of each destination,
+so `Riker, Shubin, Orison, Shubin` gives stops 1, 2, 3, 2. Destinations match regardless of upper or lower case.
+
+- **↑** / **↓** move the selected row.
+- Click the **Mission** or **Destination** header to sort, again to sort the other way, a third time for the order you
+  entered. Sorting only changes what you see: the plan, the stops and the colors stay. **↑** / **↓** work once the sort
+  is off.
+
+## Rows from ContractTracker
+
+The **Mission** column shows where a row came from: `#37–38` are ContractTracker's ids, the same as in the legend's
+header; empty means typed.
+
+- **Add to mission**: ContractTracker missed a destination? Select a row of that contract and click it. A new row right
+  below belongs to the same mission. Fill it in and press **Plan**.
+- Rows you add or change in a contract show `#37–38 ✎`. A sync leaves them alone; they go with the contract once it is
+  handed in.
+- **Add** always starts a typed mission of its own.
+
+## Remove rows and missions
+
+- **Remove** takes the selected row out of the rows. Like every edit, it counts once you press **Plan**.
+- **Delete mission** takes the selected row's mission out of the plan at once, with its crates. Nothing else moves, and
+  you don't press **Plan** for it. Typed rows of one destination count as one mission.
+
+## Plan
+
+**Plan** turns the rows into a new plan, shows it in the overlay, saves it and closes the editor.
+
+- Cargo you marked **loaded** stays where it lies; the rest is laid out around it.
+- What you ticked **delivered** stays delivered.
+- Crates you moved by hand that are not loaded are laid out anew.
+- A destination whose rows you changed is planned again, and the amber line says so
+  (`Riker: changed in the editor – no longer loaded`).
+- If the rest of a contract you loaded in part finds no room around the loaded cargo, **Plan** says so and the editor
+  stays open.
+
+Closing the editor without **Plan** throws away your changes to the rows, not your plan.
+
+## Fill order
+
+**Fill order:** next to **Plan** chooses which end of each rack the crates start from: **Bow first** or **Stern first**.
+It takes effect when you press **Plan** and is saved with the plan.
+
+## Re-plan
+
+Use **Re-plan** when the plan has grown in pieces: two contracts are loaded, and a third one says
+`⚠ doesn't fit (no room for 16 SCU crates)` although there is room, only not in one piece.
+
+1. Click **Re-plan** in the editor, ↻ in the header, or press its hotkey.
+2. A question appears: **Re-plan? The cargo on board is laid out anew: crates change racks and cells, you restack the
+   ship, and manual moves are lost. Loaded cargo stays where it lies; ticks and crate sizes stay.** **No** is
+   preselected, so Enter keeps your plan.
+3. Click **Yes**. Then restack the ship at the cargo elevator as the overlay shows.
+
+Re-plan keeps your ticks, the crate sizes (split, merged or typed), the fill order, the legend's order and colors, and
+the missions. Cargo marked loaded stays where it lies. Afterwards the amber line says what happened:
+`Plan rebuilt – 4 crates moved`, `Plan unchanged`, or `Re-plan found no better layout` if a fresh layout would leave
+more waiting. A contract that still doesn't fit is named (`– Everus Harbor still doesn't fit`). **Undo** takes it back.
+
+The buttons are grayed out while no undelivered cargo is on board (**Re-plan: no cargo on board**). Rows you are
+editing stay a draft: Re-plan works on the plan, not on the rows.
+
+## Discard plan
+
+**Discard plan** empties the plan when the run is over: missions, crates and ticks go, and the overlay shows the empty
+state of the first start. It doesn't ask; **Undo** brings the plan back. The fill order stays.
+
+The amber line says `Plan discarded – the next sync brings every ContractTracker contract back.` With ContractTracker,
+delete the finished contracts there first (× or F5).
+
+## Next route
+
+**Clear rows** empties the rows for the next route; the overlay keeps the old plan until you press **Plan**.
+
+## Share a route: Import and Export
+
+**Import…** replaces the rows with a mission file, **Export…** saves the rows as one (it is off while a row is red).
+**Copy as text** copies the current plan as plain text, ready for Discord or your org chat.
+
+![Importing the test plan and pressing Plan](media/editor-import-plan.gif)
+<!-- SHOT: D6 -->
+
+A mission file is plain JSON you can also write by hand. Export writes `"schemaVersion": 3` and the fill order;
+importing a file that names a fill order sets it, older files (schema 1 and 2) still import. Every field:
+[mission file format](https://github.com/MRiediger/sc-cargoplan/blob/main/docs/mission-format.md).
+
+```json
+{
+  "schemaVersion": 3,
+  "fillOrder": "bowFirst",
+  "stops": [
+    {
+      "destination": "Everus Harbor",
+      "items": [
+        { "commodity": "Titanium", "scu": 12, "maxCrateSize": 4, "pickup": ["Lorville"] },
+        { "commodity": "Stims", "scu": 3, "maxCrateSize": 2, "crates": [2, 1] }
+      ]
+    }
+  ]
+}
+```
+
+A mission file holds typed missions only: ContractTracker ids don't travel with it.

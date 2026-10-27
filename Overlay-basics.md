@@ -1,0 +1,136 @@
+The overlay is a normal, borderless window that stays on top of the game. Clicking it doesn't take the focus from
+Star Citizen, so a terminal keeps working while you tick off cargo.
+
+## The header
+
+![The overlay header with its buttons](media/overlay-header.png)
+<!-- SHOT: H1 -->
+
+From left to right:
+
+| Element | Tool tip | What it does |
+|---|---|---|
+| Ship name with ˅ | Your ship. Click to change it; … | Opens the ship list (see [Ships and cargo grids](Ships-and-cargo-grids)) |
+| `56/64 · 8 free` | the numbers in words | How full the ship is (see below) |
+| Scissors | **Split crate** | Splits the selected crate (see [Ship view](Ship-view#split-and-merge-crates)) |
+| Chain links | **Merge crates** | Merges the selected crates |
+| ↻ | **Re-plan: …** | Lays out the cargo on board anew (see [Plan and editor](Plan-and-editor#re-plan)) |
+| Pencil | **Enter missions** | Opens the mission editor |
+| ↶ / ↷ | **Undo** / **Redo** | Shown only while there is something to undo or redo (see [Undo and redo](#undo-and-redo)) |
+| Reset | **Reset view** | Brings the ship view back to its starting view |
+| Gear | **Settings** | Opens the settings window (see [Preferences](Preferences)) |
+| X | **Exit** | Closes SC-CargoPlan |
+| Padlock | **Unlocked** / **Locked – clicks pass through** | Locks the overlay click-through (see below) |
+
+When every destination is ticked off, **All stops delivered.** stands next to the numbers.
+
+### How full is the ship?
+
+`56/64 · 8 free` means 56 SCU on board of 64, 8 free. Two parts follow when they apply:
+
+- `· 40 ▣`: 40 SCU of it are marked loaded (see [Legend and delivery states](Legend-and-delivery-states)).
+- `· 16 waiting`: a mission of 16 SCU waits for room. That is the moment for [Re-plan](Plan-and-editor#re-plan).
+
+Delivered crates are off the ship and don't count. Hover over the numbers to read them in words, e.g.
+`56 of 64 SCU on board · 8 free · 40 loaded · 16 waiting`. Each rack says its own load as a tool tip anywhere over it,
+e.g. `Rack 3 · 12 / 16 SCU`.
+
+### Exit
+
+The **X** closes SC-CargoPlan at once, without asking. Plan, ticks, position and look are saved before it closes.
+
+## Lock and click-through
+
+### By itself
+
+While Star Citizen is in front and has hidden the cursor (flight, first person), the overlay lets every click through
+to the game, so it never catches a tractor-beam click. As soon as the cursor shows (mobiGlas, terminals, Esc menu) or
+another program is in front, you can use the overlay again: hover, zoom, drag, tick.
+
+While the game has the mouse, an open mission editor or settings window hides as well and comes back with the cursor.
+
+### By hand: the padlock
+
+Click the padlock at the right end of the header to lock the overlay: it stays click-through even with the cursor
+showing, so every click goes to the game. Click it again to unlock. Closed and amber means locked, open means
+unlocked.
+
+![Locked overlay: header buttons hidden, amber padlock](media/overlay-locked.png)
+<!-- SHOT: H2 -->
+
+While the overlay is locked (by hand or by itself):
+
+- The header buttons are hidden. The ship name and the numbers stay.
+- The ship view takes no mouse input, and the mouse wheel doesn't scroll the legend.
+- Crates you selected stay marked, so you can select what you look for, lock, and keep the marks in view at the
+  elevator.
+- A drag you are in the middle of ends without moving anything.
+- The hotkeys still work.
+
+## Reset view
+
+**Reset view** in the header, a double-click next to the cargo, or the `resetView` hotkey brings the ship view back to
+the ship's starting view. The view you leave is saved per ship; the reset brings the starting view back for the next
+start too. See [Ship view](Ship-view#turn-zoom-and-move-the-view).
+
+## Undo and redo
+
+**Undo** (↶) and **Redo** (↷) in the header, or their hotkeys, go back and forward through your changes to the plan:
+
+- moving crates and legend lines, turning a crate, split and merge
+- **Re-plan**, **Plan** in the editor, **Delete mission**, **Discard plan**
+- every click that loads, delivers or takes back a delivery
+
+The last 100 changes can be undone. A new change drops what you could redo.
+
+- A sync from ContractTracker isn't undone: a contract that came in after a move is still there when you undo the move.
+- Changing the ship empties the history (the amber line says `Undo history cleared by ship change`).
+- Closing the overlay empties it too: undo is not saved.
+
+## Hotkeys
+
+Hotkeys work while Star Citizen has the focus, also while the overlay is locked. There are **none by default**: a hotkey
+takes its keys away from every other program, the game included, and any default could clash with one of your Star
+Citizen bindings.
+
+| Settings window | `settings.json` key | Default | What it does |
+|---|---|---|---|
+| **Lock / unlock** | `toggleLock` | `null` | Switches the padlock |
+| **Hide / show overlay** | `toggleOverlay` | `null` | Hides the overlay and brings it back where it was; hidden, it also leaves the taskbar |
+| **Sync from ContractTracker** | `syncContractTracker` | `null` | Takes new captures in, without opening the editor |
+| **Re-plan** | `replan` | `null` | Like ↻, asks first |
+| **Discard plan** | `discardPlan` | `null` | Empties the plan, like the editor's button |
+| **Undo** | `undo` | `null` | Like ↶ |
+| **Redo** | `redo` | `null` | Like ↷ |
+| **Reset view** | `resetView` | `null` | Like the header's **Reset view** |
+
+### Set a hotkey
+
+1. Open the settings (gear) and go to the section **Hotkeys**.
+2. Click the button next to the action (it says **Not set**). It now says **Press the keys…**.
+3. Press the combination. It works at once and is saved.
+
+**Esc** cancels the recording, **Clear** removes the hotkey.
+
+### Which keys work
+
+- **Ctrl**, **Alt** or **Win** is required. **Shift** can be added.
+- Plus exactly one key: `A`–`Z`, `0`–`9`, `F1`–`F24` (not `F12`, Windows reserves it), `Space`, `Pause`,
+  `ScrollLock`, `Insert`, `Delete`, `Home`, `End`, `PageUp`, `PageDown`.
+- Two actions can't share a combination; the window says which one has it.
+- Pick a combination none of your Star Citizen bindings use, and check it in the game's keybinding settings.
+
+If a combination does nothing while you record it, Windows or another program already uses it: choose another one. More
+in [Troubleshooting](Troubleshooting#a-hotkey-does-nothing).
+
+In `settings.json` (overlay closed) a hotkey is written as text such as `"toggleLock": "Ctrl+Alt+K"`: modifiers in any
+order, the key last, `null` for none.
+
+## Start switches
+
+`CargoPlan.App.exe` takes two optional switches, e.g. in a shortcut:
+
+| Switch | What it does |
+|---|---|
+| `--locked` | Starts with the padlock locked |
+| `--plan <file>` | Loads this plan file instead of your saved plan; it replaces `plan.json` at the next save |

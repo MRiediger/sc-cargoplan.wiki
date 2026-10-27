@@ -1,0 +1,85 @@
+## Locked out? Overlay unreadable?
+
+If you turned the text and the frame invisible, the buttons are still there and still take clicks:
+
+1. Move the mouse along the header from the padlock (top right corner) to the left.
+2. The first button is the X (tool tip **Exit**, don't click it). The second one is the gear: wait until the tool tip
+   **Settings** shows, and click.
+3. In the settings window, **Preset → Default** brings the whole look back at once.
+
+Or close the overlay and delete the `appearance` part from `%LocalAppData%\SC-CargoPlan\settings.json`: the look goes
+back to the defaults, your position and hotkeys stay. A hand edit gone wrong? `settings.json.bak` next to it holds the
+file as it was before the first change of the last run.
+
+## I can't click the overlay
+
+- **Star Citizen has the mouse.** In flight and first person the overlay lets every click through on purpose. Open
+  mobiGlas or a terminal, or bring another program to the front.
+- **The padlock is locked** (closed, amber). Click it, or press your `toggleLock` hotkey. The padlock is not saved: after
+  a restart the overlay is unlocked, unless you start it with `--locked`.
+- **The header buttons are gone.** They hide while the overlay is locked; see
+  [Overlay basics](Overlay-basics#lock-and-click-through).
+
+## The overlay doesn't show
+
+- **Exclusive fullscreen** covers every other window. Run Star Citizen in **Borderless**.
+- **Hidden by the hotkey.** `toggleOverlay` hides the overlay and takes it off the taskbar. Press the hotkey again.
+- **Off screen.** If you unplugged a monitor, the overlay moves back onto the screens you have at the next start. Still
+  lost? Close it and delete the `overlay` part from `settings.json`: it starts at its default place.
+
+## A hotkey does nothing
+
+- **Nothing happens while you record it:** Windows or another program already uses that combination (`Win+L` locks the
+  PC). Choose another one.
+- **Refused when you set it:** another program has registered it. Your old hotkey stays.
+- **Works in the settings window but not later:** another program swallows the keys before Windows hands them out. Choose
+  a different combination.
+- **The game still reacts too:** a Star Citizen binding uses it. Check the game's keybinding settings.
+- A hotkey in `settings.json` that is invalid or taken shows as an amber line next to the legend; the other hotkeys
+  still work.
+
+## Plan or a contract doesn't fit
+
+- `⚠ doesn't fit (no room for 16 SCU crates)` while there is room: the free cells aren't in one piece. Try
+  [Re-plan](Plan-and-editor#re-plan).
+- `⚠ doesn't fit (no rack accepts 4 SCU crates, door limit 2 SCU)`: crates typed by hand are larger than any door. Clear
+  the **Crates** cell in the editor.
+- `⚠ doesn't fit (ship takes 32 SCU crates only)`: the ship's racks take only larger crates than the contract allows.
+  Take the contract on another ship.
+
+## A rack looks wrong
+
+The cargo grids are drafts from Fleetyards; only the Hull A was measured in the game. See
+[Ships and cargo grids](Ships-and-cargo-grids#wrong-grid-how-to-report-it).
+
+## Known issues
+
+- **Unsigned:** Windows warns at the first start of every new version (see
+  [Installation](Installation-and-first-start#install)).
+- **No auto-update:** check the [releases](https://github.com/MRiediger/sc-cargoplan/releases) for new versions.
+- **Exclusive fullscreen** hides the overlay; use Borderless.
+- **Ship data are drafts:** the grids of every ship except the MISC Hull A come from Fleetyards and aren't checked in the
+  game. On most ships the arrangement of the racks is an estimate.
+- **Door limits:** for some racks the data names no door limit, although the game may have one. A contract can then be
+  planned with crates the door doesn't take.
+- **Racks outside the hull:** on the Railen and the Caterpillar, the row of racks is drawn partly outside the hull
+  outline.
+- **Hull C hologram:** on the Hull C, the racks don't line up with the cargo blocks in the hologram; the grid follows
+  Fleetyards' data.
+- **Small crates on large ships:** in the default overlay size the crates of a C2 or a Hull C are small. Make the
+  overlay larger or zoom in.
+- **A ship change clears "loaded":** switching back doesn't bring the marks back.
+- **Part of a contract loaded:** if the rest of a contract you loaded in part finds no room around the loaded cargo,
+  **Plan** in the editor refuses and names it. Unmark the loaded line or make room first.
+- **Mission numbers** (`#47`) are ContractTracker's ids, not the game's.
+- **Undo is not saved:** after a restart there is nothing to undo.
+
+## Report a bug
+
+1. Copy the version from the footer of the settings window (e.g. `SC-CargoPlan 0.1.0+…`).
+2. Open a [bug report](https://github.com/MRiediger/sc-cargoplan/issues/new?template=bug.yml) (needs a GitHub account)
+   and fill in the form.
+3. If ContractTracker contracts are involved, add what SC-CargoPlan read from them (see
+   [ContractTracker integration](ContractTracker-integration#report-a-problem-with-a-capture)).
+
+Ideas and questions go to [Discussions](https://github.com/MRiediger/sc-cargoplan/discussions).
