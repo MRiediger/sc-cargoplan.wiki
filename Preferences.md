@@ -103,7 +103,8 @@ The stop colors are the [Okabe-Ito palette](https://jfly.uni-koeln.de/color/) an
 - **Hull color** for the shaded and flat looks, **Edge color** for the hidden-line look.
 - **Max zoom per cell** (40–240 px, default 160): how far the wheel zooms in. A large ship zooms in as far as a small one.
 - **Download ship holograms**: see [Ships and cargo grids](Ships-and-cargo-grids#ship-holograms). **Reset to defaults**
-  leaves this switch as it is.
+  leaves this switch as it is; its tooltip says so: "Reset the view settings to defaults. Download ship holograms stays
+  as it is."
 
 ### Tool windows
 
