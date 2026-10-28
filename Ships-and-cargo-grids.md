@@ -86,9 +86,9 @@ The grids are drafts, so a wrong one is likely somewhere. If a rack in the overl
 (wrong size, missing rack, a crate that fits in the game but not in the plan):
 
 1. Note the ship, the rack and what differs. A screenshot of the hold in the hangar helps.
-2. Open a [ship report](https://github.com/MRiediger/sc-cargoplan/issues/new?template=ship.yml) (needs a GitHub account)
-   and fill in the form: ship, racks with their size in cells, the direction a second layer of crates goes, your source
-   and the Star Citizen version.
+2. Open a [ship correction](https://github.com/MRiediger/sc-cargoplan/issues/new?template=ship-correction.yml) (needs a
+   GitHub account) and fill in the form: the ship as the list names it, the rack, what differs, a screenshot and the
+   Star Citizen version.
 
 Can write JSON? A ship is one file in the `ships` folder; a pull request with the corrected file is even better, see
 [CONTRIBUTING.md](https://github.com/MRiediger/sc-cargoplan/blob/main/CONTRIBUTING.md#contribute-a-ship).

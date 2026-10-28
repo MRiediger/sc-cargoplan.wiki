@@ -64,8 +64,6 @@ The cargo grids are drafts from Fleetyards; only the Hull A was measured in the 
   planned with crates the door doesn't take.
 - **Racks outside the hull:** on the Railen and the Caterpillar, the row of racks is drawn partly outside the hull
   outline.
-- **Hull C hologram:** on the Hull C, the racks don't line up with the cargo blocks in the hologram; the grid follows
-  Fleetyards' data.
 - **Small crates on large ships:** in the default overlay size the crates of a C2 or a Hull C are small. Make the
   overlay larger or zoom in.
 - **A ship change clears "loaded":** switching back doesn't bring the marks back.

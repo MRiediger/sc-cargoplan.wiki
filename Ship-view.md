@@ -153,5 +153,5 @@ Instead of the outline the ship's 3D hologram can stand behind the racks, true t
 [Ships and cargo grids](Ships-and-cargo-grids#ship-holograms)). Until it is there, or when it can't be fetched, the
 outline shows.
 
-![The ship view with the shaded hologram](media/shipview-hologram.png)
+![The ship view with the shaded hologram](media/shipview-hologram.gif)
 <!-- SHOT: H12 -->

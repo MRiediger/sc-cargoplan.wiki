@@ -35,7 +35,7 @@ right is opaque. A code that isn't one turns the field red and changes nothing. 
 a picker opens, where you drag across the square for how vivid and how bright, and along the rainbow bar for the hue.
 The overlay follows while you drag. Esc or a click elsewhere closes the picker.
 
-![The color picker](media/prefs-color-picker.png)
+![The color picker](media/prefs-color-picker.gif)
 <!-- SHOT: D9 -->
 
 ## The sections

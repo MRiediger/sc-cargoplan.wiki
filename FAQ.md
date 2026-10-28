@@ -31,7 +31,7 @@ No. Without it you type each contract item in the editor: destination, commodity
 ## My ship isn't in the list.
 
 The list holds every ship Fleetyards has a cargo grid for. A ship without one there can't be planned yet. Ask for it with
-a [ship report](https://github.com/MRiediger/sc-cargoplan/issues/new?template=ship.yml).
+a [ship request](https://github.com/MRiediger/sc-cargoplan/issues/new?template=ship.yml).
 
 ## The racks don't match my ship.
 

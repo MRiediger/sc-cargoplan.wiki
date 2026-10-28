@@ -80,6 +80,9 @@ header; empty means typed.
 - **Delete mission** takes the selected row's mission out of the plan at once, with its crates. Nothing else moves, and
   you don't press **Plan** for it. Typed rows of one destination count as one mission.
 
+![Delete mission takes a mission out of the plan at once](media/delete-mission.gif)
+<!-- SHOT: D12 -->
+
 ## Plan
 
 **Plan** turns the rows into a new plan, shows it in the overlay, saves it and closes the editor.
