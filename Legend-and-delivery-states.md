@@ -42,7 +42,7 @@ Missions stand in the order their destinations first appear.
 A click on a line goes **planned → loaded → delivered → planned**. A click on a crate in the ship view delivers the whole
 stop, every mission's cargo for that station, and a second click takes it back.
 
-![planned, loaded and delivered lines side by side](media/legend-states.png)
+![planned, loaded and delivered lines side by side](media/legend-ct-markings.png)
 <!-- SHOT: E5 -->
 
 - **Loaded** cargo stays where it lies: **Plan**, **Re-plan**, a sync and making room for other cargo go around it. You
