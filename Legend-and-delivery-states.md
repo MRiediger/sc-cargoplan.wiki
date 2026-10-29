@@ -57,7 +57,8 @@ Every change of state is saved at once and can be taken back with **Undo**.
 
 ## When cargo leaves
 
-When cargo leaves the ship (you deliver it, ContractTracker sees the contract handed in, you delete the mission), the
+When cargo leaves the ship (you deliver it, a contract gone from ContractTracker takes its cargo out with **Remove from
+plan**, you delete the mission), the
 crates that lay on it sink straight down their column until they rest again, loaded or not. The amber line says so:
 `1 loaded crate settled · 1 planned crate moved down`. A crate that comes to rest with only part of its bottom on cargo
 stays there and shows red; drag it where it really lies.
@@ -106,6 +107,8 @@ A capture can't always read everything. The line then says so, at the stop it co
 - `⚠ duplicate?`: another mission without a tick has the same cargo for the same destinations and the same reward. Two
   real contracts: ignore it, it goes with the first tick. A second capture of the same contract: delete one in the
   editor.
+- `· gone` at the end of a mission's header: ContractTracker no longer lists the contract. It stays as it is until you
+  delete it (see [ContractTracker integration](ContractTracker-integration#handed-in-or-deleted-in-contracttracker)).
 
 ![A legend line with a mark from ContractTracker](media/legend-ct-markings.png)
 <!-- SHOT: E6 -->

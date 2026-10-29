@@ -120,8 +120,10 @@ One button per action; see [Overlay basics](Overlay-basics#hotkeys).
 
 ### ContractTracker
 
-Database path, **Detect automatically**, **Browse…** and **Auto-sync**; see
-[ContractTracker integration](ContractTracker-integration#where-the-overlay-looks).
+Database path, **Detect automatically**, **Browse…**, **Auto-sync** and **When a contract disappears from
+ContractTracker** (**Keep in plan** or **Remove from plan**); see
+[ContractTracker integration](ContractTracker-integration#where-the-overlay-looks). **Reset to defaults** sets Auto-sync
+and gone contracts back; the path keeps **Detect automatically**.
 
 ## Edit settings.json by hand
 

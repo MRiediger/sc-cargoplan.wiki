@@ -46,17 +46,33 @@ destination twice. Delete the wrong one in the editor (**Delete mission**).
 
 ### Handed in or deleted in ContractTracker
 
-- A contract whose cargo is all delivered or loaded (or that was waiting) leaves the plan as soon as you hand it in or
-  delete it in ContractTracker. Cargo that lay on its crates settles down.
-- A contract with crates on board that aren't marked loaded stays. The amber line names it:
-  `Deleted in ContractTracker, crates still on board: … Tick their stops or delete the missions in the editor.`
-- Rows you added to it by hand go with it, and the amber line says so (`Gone from ContractTracker: #37, with 1 row added
-  by hand`).
+ContractTracker can lose a contract for reasons that have nothing to do with the game: a capture it misread, a
+restart, a row deleted there. So by default **a contract that disappears from ContractTracker stays in the plan as it
+is**: crates, positions, loaded and delivered marks. Its header in the legend and its rows in the editor say **gone**
+(`From Lorville · #47 · gone`, `#47 · gone`), and the amber line says it once:
+`Contract #47 gone from ContractTracker – kept in plan`. Delete it in the editor (**Delete mission**) or start over
+with **Discard plan** when you are done with it. A gone contract that was waiting for room keeps waiting.
+
+If it shows up in ContractTracker again with the same id, the mark goes: `Contract #47 back in ContractTracker`.
+
+To have finished contracts leave by themselves, pick **Remove from plan** under **When a contract disappears from
+ContractTracker** in the settings' section **ContractTracker**. Then, when a contract disappears:
+
+- its planned and delivered cargo leaves the plan, and a contract that was waiting leaves;
+- **loaded cargo never leaves by itself**: the contract stays, marked gone, until that cargo is delivered too; then it
+  leaves at the next sync;
+- the amber line counts it: `Contract #47 gone from ContractTracker – removed 2 planned, 1 delivered, kept 1 loaded`.
+  Rows you added by hand go with it (`…, with 1 row added by hand`). Cargo that lay on its crates settles down.
+
+Either way, **if every contract disappears in one read**, nothing leaves: `All contracts gone from ContractTracker at
+once – kept in plan`. That is usually ContractTracker starting over, not you handing everything in.
 
 ### A new ContractTracker database
 
 If ContractTracker starts over with a new file (reinstalled, another path), the overlay notices and takes in everything
-in it once: `ContractTracker database looks new – all contracts imported.`
+in it once: `ContractTracker database looks new – all contracts imported.` Contracts from the old file stay, marked
+gone, and never match the new file's contracts, even with the same number. Undo starts over:
+`Undo history cleared by new ContractTracker database`.
 
 ### The first time
 

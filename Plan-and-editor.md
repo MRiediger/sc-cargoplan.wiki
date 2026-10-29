@@ -70,8 +70,10 @@ header; empty means typed.
 
 - **Add to mission**: ContractTracker missed a destination? Select a row of that contract and click it. A new row right
   below belongs to the same mission. Fill it in and press **Plan**.
-- Rows you add or change in a contract show `#37–38 ✎`. A sync leaves them alone; they go with the contract once it is
-  handed in.
+- Rows you add or change in a contract show `#37–38 ✎`. A sync leaves them alone; they go with the contract if it
+  leaves the plan.
+- A contract ContractTracker no longer lists shows `#37–38 · gone`. It stays until you delete it, or leaves by itself
+  with **Remove from plan** (see [ContractTracker integration](ContractTracker-integration#handed-in-or-deleted-in-contracttracker)).
 - **Add** always starts a typed mission of its own.
 
 ## Remove rows and missions

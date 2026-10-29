@@ -70,6 +70,9 @@ The cargo grids are drafts from Fleetyards; only the Hull A was measured in the 
 - **Part of a contract loaded:** if the rest of a contract you loaded in part finds no room around the loaded cargo,
   **Plan** in the editor refuses and names it. Unmark the loaded line or make room first.
 - **Mission numbers** (`#47`) are ContractTracker's ids, not the game's.
+- **Finished contracts stay:** a contract that disappears from ContractTracker stays in the plan, marked gone, until you
+  delete it or discard the plan. Pick **Remove from plan** in the settings to have its cargo leave; loaded cargo never
+  leaves by itself.
 - **Undo is not saved:** after a restart there is nothing to undo.
 
 ## Report a bug
