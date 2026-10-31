@@ -64,7 +64,7 @@ The cargo grids are drafts from Fleetyards; only the Hull A was measured in the 
   planned with crates the door doesn't take.
 - **Racks outside the hull:** on the Railen and the Caterpillar, the row of racks is drawn partly outside the hull
   outline.
-- **The Retaliator is missing:** there are no grid data for its cargo modules yet.
+- **The Retaliator is not included.**
 - **Small crates on large ships:** in the default overlay size the crates of a C2 or a Hull C are small. Make the
   overlay larger or zoom in.
 - **Very large ships zoomed in all the way** (such as the Hull C): the camera can stand among the racks, and parts close
