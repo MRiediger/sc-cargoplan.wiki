@@ -64,8 +64,15 @@ The cargo grids are drafts from Fleetyards; only the Hull A was measured in the 
   planned with crates the door doesn't take.
 - **Racks outside the hull:** on the Railen and the Caterpillar, the row of racks is drawn partly outside the hull
   outline.
+- **The Retaliator is missing:** there are no grid data for its cargo modules yet.
 - **Small crates on large ships:** in the default overlay size the crates of a C2 or a Hull C are small. Make the
   overlay larger or zoom in.
+- **Very large ships zoomed in all the way** (such as the Hull C): the camera can stand among the racks, and parts close
+  to it are cut off. Zoom out a little.
+- **A crate under an empty rack** in front of it can't be clicked in the ship view. Turn the view, or use its line in
+  the [legend](Legend-and-delivery-states).
+- **Hologram behind a half-transparent crate:** the parts of the hologram behind it don't show; hardly visible at the
+  default **Fill**.
 - **A ship change clears "loaded":** switching back doesn't bring the marks back.
 - **Part of a contract loaded:** if the rest of a contract you loaded in part finds no room around the loaded cargo,
   **Plan** in the editor refuses and names it. Unmark the loaded line or make room first.

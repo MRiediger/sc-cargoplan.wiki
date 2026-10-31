@@ -5,7 +5,7 @@ you make the plan follow what the cargo elevator really did.
 
 At first you see the ship from the front, from the port side and from above: the bow points to the lower left, the
 port side faces you. Long ships (more than twice as long as wide, such as the C2 or the Hull C) start seen from the port
-side; their empty racks further aft are dimmed until you zoom out. Each rack shows its number.
+side, framed on their loaded racks and the bow; their empty racks are dimmed. Each rack shows its number.
 
 - **Color** = destination. After the last color of the set, the colors repeat hatched `/`, then hatched `\`; the legend
   says so.
@@ -36,8 +36,8 @@ see its load, e.g. `Rack 3 · 6 / 16 SCU`.
 
 **Reset view** in the header and its hotkey do the same as the double-click. The view stays as you leave it, per ship:
 after a restart, and when you switch to another ship and back. How far the wheel zooms in is **Max zoom per cell** in
-the [Preferences](Preferences#ship-view) (160 pixels per cell by default). Zooming out goes far enough to see the whole
-hull.
+the [Preferences](Preferences#ship-view): 160 pixels per cell by default, measured at the middle of the view, since the
+view is in perspective and nearer cells look larger. Zooming out goes far enough to see the whole hull.
 
 ## Move a single crate
 
@@ -148,7 +148,8 @@ without an outline shows a wedge in front of the racks instead, with "Bow" on it
 ![The ship view with the outline](media/shipview-outline.png)
 <!-- SHOT: H11 -->
 
-Instead of the outline the ship's 3D hologram can stand behind the racks, true to scale: **Backdrop** in the
+Instead of the outline the ship's 3D hologram can stand around the racks, true to scale, with the racks inside its hull:
+**Backdrop** in the
 [Preferences](Preferences#ship-view). The hologram is an optional download (see
 [Ships and cargo grids](Ships-and-cargo-grids#ship-holograms)). Until it is there, or when it can't be fetched, the
 outline shows.

@@ -67,7 +67,7 @@ outline shows a wedge at the bow instead.
 
 ## Ship holograms
 
-The 3D hologram behind the racks (**Backdrop** in the [Preferences](Preferences#ship-view)) is an optional download from
+The 3D hologram around the racks (**Backdrop** in the [Preferences](Preferences#ship-view)) is an optional download from
 this project's GitHub release
 [`holo-v1`](https://github.com/MRiediger/sc-cargoplan/releases/tag/holo-v1). The holograms derive from game models (via
 Fleetyards) and may be withdrawn on request; they are not under the MIT license either, see the release's `NOTICE.md`.

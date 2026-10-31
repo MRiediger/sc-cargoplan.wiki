@@ -97,11 +97,12 @@ The stop colors are the [Okabe-Ito palette](https://jfly.uni-koeln.de/color/) an
 ### Ship view
 
 - **Backdrop**: **Outline** (the default), **Hologram – shaded**, **Hologram – flat**, **Hologram – hidden line**, or
-  **None** (racks and frame only, without any mark of the bow). The hologram is true to scale, so the crates come out
+  **None** (the racks only, without any mark of the bow). The hologram is true to scale, so the crates come out
   smaller than with the outline.
 - **Hologram opacity** (10–100 %, default 40 %), for the three hologram looks.
 - **Hull color** for the shaded and flat looks, **Edge color** for the hidden-line look.
-- **Max zoom per cell** (40–240 px, default 160): how far the wheel zooms in. A large ship zooms in as far as a small one.
+- **Max zoom per cell** (40–240 px, default 160): how far the wheel zooms in, as the size of one cell (1 SCU) at the
+  middle of the view; nearer cells look larger. A large ship zooms in as far as a small one.
 - **Download ship holograms**: see [Ships and cargo grids](Ships-and-cargo-grids#ship-holograms). **Reset to defaults**
   leaves this switch as it is; its tooltip says so: "Reset the view settings to defaults. Download ship holograms stays
   as it is."
