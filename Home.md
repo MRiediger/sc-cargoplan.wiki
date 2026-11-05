@@ -2,7 +2,7 @@ SC-CargoPlan is a load-plan overlay for Star Citizen hauling. Before you load, i
 which rack of your ship, and it shows that plan in a translucent window next to the game. At each stop you tick off
 what the cargo elevator took.
 
-**Applies to v0.1.0.**
+**Applies to v0.2.0.**
 
 ![SC-CargoPlan next to the cargo elevator](https://raw.githubusercontent.com/MRiediger/sc-cargoplan/main/docs/images/hero.gif)
 <!-- SHOT: E1 -->

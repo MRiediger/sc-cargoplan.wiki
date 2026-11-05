@@ -1,1 +1,1 @@
-Applies to SC-CargoPlan v0.1.0 · Not affiliated with Fleetyards, ContractTracker or CIG.
+Applies to SC-CargoPlan v0.2.0 · Not affiliated with Fleetyards, ContractTracker or CIG.
