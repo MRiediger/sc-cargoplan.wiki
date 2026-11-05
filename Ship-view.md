@@ -16,7 +16,8 @@ side, framed on their loaded racks and the bow; their empty racks are dimmed. Ea
 
 Each crate is one box in its shape: a 4 SCU crate is 2 × 2 × 1 cells. The plan keeps each destination's crates together,
 gives each destination a rack of its own where it can, and keeps crates off other destinations' cargo where a layout
-allows. Crates stay where the plan says, after a restart too, until you move them.
+allows. Crates stay where the plan says, after a restart too, until you move them. With **Grouping: By destination** a
+shared rack holds each destination as a block of its own ([Layout](Plan-and-editor#layout)).
 
 Hover over a crate to see what it is, e.g. `Everus Harbor · Rack 1 · port upper · 4 SCU Titanium crate (1 of 3)`, with
 `(loaded)` or `(delivered)` at the end when it applies and the rack's load in a second line. Anywhere over a rack you

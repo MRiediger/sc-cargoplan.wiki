@@ -99,10 +99,33 @@ header; empty means typed.
 
 Closing the editor without **Plan** throws away your changes to the rows, not your plan.
 
-## Fill order
+## Layout
 
-**Fill order:** next to **Plan** chooses which end of each rack the crates start from: **Bow first** or **Stern first**.
-It takes effect when you press **Plan** and is saved with the plan.
+The **Layout** line above **Plan** decides how crates lie in a rack. All four take effect when you press **Plan** and
+are saved with the plan. **Discard plan** and **Clear rows** keep them.
+
+- **Fill order:** which end of each rack the crates start from: **Bow first** or **Stern first**.
+- **Rows:** which way the rows of crates run: **Lengthwise**, bow to stern, or **Crosswise**, across the ship. Racks that
+  stack sideways, like the Hull A's plates, ignore it.
+- **Grouping:** **None** puts the largest crates first, whichever destination they are for. **By destination** gives each
+  destination a block of its own in a rack it shares, in the order of the legend. With **Lengthwise** the blocks run bow
+  to stern, with **Crosswise** across the ship; a rack that stacks sideways runs them along its length.
+- **Section gap:** **None**, **1 row** or **2 rows** left empty between blocks, so you can get at the crates with the
+  tractor beam. Only with **By destination**.
+
+The cargo always comes first: blocks never make a contract wait in a **Plan** or a **Re-plan**, and they change no rack.
+If they don't fit, the plan makes room in this order, and the last two steps say so:
+
+1. Crates turn where that takes fewer rows, smallest destination first.
+2. The gaps shrink, from 2 to 1 to none. Crates that turned stay turned.
+3. The smallest destinations share a block (`Rack 1: Melodic Fields shares a section with Faithful Dream`).
+4. If that still doesn't work, the rack lies as with **None** (`Rack 1: sections don't fit – laid as with None`).
+
+A contract ContractTracker brings in moves nothing already planned. It goes into its destination's block, or a new block
+behind the last one. If it can't, it lies in free cells and a line says so:
+`Rack 1: Riker placed outside sections (capacity)` or `Rack 1: Riker: no free section – Re-plan`. **Re-plan** builds the
+blocks anew; a contract can also wait until then, because the gaps split up the free room. Blocks are no lock: move any
+crate wherever you want, which clears a line about its destination.
 
 ## Re-plan
 
@@ -115,7 +138,7 @@ Use **Re-plan** when the plan has grown in pieces: two contracts are loaded, and
    preselected, so Enter keeps your plan.
 3. Click **Yes**. Then restack the ship at the cargo elevator as the overlay shows.
 
-Re-plan keeps your ticks, the crate sizes (split, merged or typed), the fill order, the legend's order and colors, and
+Re-plan keeps your ticks, the crate sizes (split, merged or typed), the layout, the legend's order and colors, and
 the missions. Cargo marked loaded stays where it lies. Afterwards the amber line says what happened:
 `Plan rebuilt – 4 crates moved`, `Plan unchanged`, or `Re-plan found no better layout` if a fresh layout would leave
 more waiting. A contract that still doesn't fit is named (`– Everus Harbor still doesn't fit`). **Undo** takes it back.
@@ -126,7 +149,7 @@ editing stay a draft: Re-plan works on the plan, not on the rows.
 ## Discard plan
 
 **Discard plan** empties the plan when the run is over: missions, crates and ticks go, and the overlay shows the empty
-state of the first start. It doesn't ask; **Undo** brings the plan back. The fill order stays.
+state of the first start. It doesn't ask; **Undo** brings the plan back. The layout stays.
 
 The amber line says `Plan discarded – the next sync brings every ContractTracker contract back.` With ContractTracker,
 delete the finished contracts there first (× or F5).
@@ -143,14 +166,17 @@ delete the finished contracts there first (× or F5).
 ![Importing the test plan and pressing Plan](media/editor-import-plan.gif)
 <!-- SHOT: D6 -->
 
-A mission file is plain JSON you can also write by hand. Export writes `"schemaVersion": 3` and the fill order;
-importing a file that names a fill order sets it, older files (schema 1 and 2) still import. Every field:
+A mission file is plain JSON you can also write by hand. Export writes `"schemaVersion": 4` and the layout; importing a
+file that names any of it sets it, older files (schema 1 to 3) still import. Every field:
 [mission file format](https://github.com/MRiediger/sc-cargoplan/blob/main/docs/mission-format.md).
 
 ```json
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "fillOrder": "bowFirst",
+  "fillRows": "lengthwise",
+  "grouping": "none",
+  "sectionGap": 0,
   "stops": [
     {
       "destination": "Everus Harbor",
