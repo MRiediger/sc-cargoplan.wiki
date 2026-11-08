@@ -43,6 +43,9 @@ outline come from the same models, so the racks sit where they sit in your ship.
 
 - **Racks at an angle:** where the game tilts or turns a rack, the overlay does too: the MISC Hull B, Railen, 890 Jump,
   Prowler Utility, Syulen, M80, Mustang Alpha, Mustang Alpha Vindicator and Cyclone.
+
+  ![The MISC Hull B with its tilted racks in the ship's hologram](https://raw.githubusercontent.com/MRiediger/sc-cargoplan/main/docs/images/ships-hull-b.png)
+  <!-- SHOT: H15 -->
 - **Hull A, B and C** show their spindle extended: the game model's cargo pose, as the Hull A stands at the cargo
   elevator.
 - **Whole cells:** the overlay places every rack on a grid of whole crate cells, so a rack can lie up to about half a
