@@ -30,12 +30,13 @@ No. Without it you type each contract item in the editor: destination, commodity
 
 ## My ship isn't in the list.
 
-The list holds every ship Fleetyards has a cargo grid for. A ship without one there can't be planned yet. Ask for it with
+The list holds every ship the game files give a cargo grid for, plus three from Fleetyards. A ship without one can't be
+planned yet. Ask for it with
 a [ship request](https://github.com/MRiediger/sc-cargoplan/issues/new?template=ship.yml).
 
 ## The racks don't match my ship.
 
-The grids are drafts; please report it. See
+Please report it; a wrong place is usually in the game data, and we pass it on. See
 [Ships and cargo grids](Ships-and-cargo-grids#wrong-grid-how-to-report-it).
 
 ## The elevator put a crate somewhere else.

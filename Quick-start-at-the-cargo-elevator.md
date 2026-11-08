@@ -64,7 +64,7 @@ The next sync takes in every contract still in ContractTracker, so delete the fi
 ## Without ContractTracker
 
 1. Click the pencil in the header (or **Open editor**).
-2. Type one row per contract item: **Destination**, **Commodity**, **SCU** and **Max crate** as the contract states them.
+2. Type one row per contract item: **Destination**, **Commodity**, **SCU** and **Max size** as the contract states them.
 3. Press **Plan**. The overlay shows where each crate goes.
 4. Continue with step 2 above.
 

@@ -18,7 +18,8 @@ change it with the ship name in the overlay header.
    - **Destination**, e.g. `Everus Harbor`
    - **Commodity**, e.g. `Titanium`
    - **SCU**, the whole amount
-   - **Max crate**, the "4 SCU or smaller" of the contract text
+   - **Max size**, the max crate size: the "4 SCU or smaller" of the contract text. Pick it from the drop-down with the
+     mouse or the arrow keys.
    - **Pickup** (optional), where you collect the crates, e.g. `Lorville`, or `Area18 / Lorville` for several places
 3. Press **Plan**. The overlay shows where each crate goes, the editor saves the rows and closes.
 
@@ -26,7 +27,7 @@ A contract with two commodities for one destination is two rows with the same de
 size and the pickup of the row above; the first row starts at 4.
 
 The columns, from left to right: **Stop**, **Pickup**, **Mission**, **Destination**, **Commodity**, **SCU**,
-**Max crate**, **Crates**.
+**Max size**, **Crates**.
 
 ### Mistakes show in red
 
@@ -38,19 +39,24 @@ shows in the same place and the editor stays open.
 ## The crate mix
 
 The **Crates** column shows how the cargo elevator hands the crates out: the largest allowed crate as often as it fits,
-the rest in smaller ones. 6 SCU at max 4 is `4+2`; 15 SCU at max 4 is `4+4+4+2+1`.
+the rest in smaller ones. 6 SCU at max 4 is `4+2`; 15 SCU at max 4 is `3×4+2+1`.
+
+A size that repeats shows as count × size, largest first: `6×32+16+4+2+1` is six 32 SCU crates, then one each of 16, 4,
+2 and 1. The legend writes the mix the same way. A long mix wraps in the cell.
 
 Your ship sets a limit too: no crate larger than its largest rack, or than a rack's door takes. On the Clipper, whose
-door takes crates up to 2 SCU, 8 SCU become `2+2+2+2` and the overlay says `crates capped to 2 SCU (door limit)`. On the
-Hull A a 32 SCU contract becomes `16+16` (`crates capped to 16 SCU (largest rack)`). Change the ship and the mix follows.
+door takes crates up to 2 SCU, 8 SCU become `4×2` and the overlay says `crates capped to 2 SCU (door limit)`. On the
+Hull A a 32 SCU contract becomes `2×16` (`crates capped to 16 SCU (largest rack)`). Change the ship and the mix follows.
 
 ### The kiosk delivered something else
 
 1. Click the **Crates** cell.
-2. Type what you got, crate sizes joined by `+`, e.g. `2+2+2`.
+2. Type what you got, crate sizes joined by `+`, in either form: `2x32+16` (count x size) or `32+32+16`. Spaces are
+   fine. The cell then shows it as `2×32+16`, largest first.
 
 Crates typed by hand show in *italics* and stay when you change the ship. Clear the cell to go back to the worked-out
-mix. The sizes must add up to the SCU, be crate sizes (1, 2, 4, 8, 16, 24, 32) and not be larger than the max crate.
+mix. The sizes must add up to the SCU, be crate sizes (1, 2, 4, 8, 16, 24, 32) and not be larger than the max crate
+size. If they don't add up, the row turns red and names the sum: `The crates add up to 48 SCU, not 80.`
 
 ## Order and sorting
 
@@ -105,11 +111,12 @@ The **Layout** line above **Plan** decides how crates lie in a rack. All four ta
 are saved with the plan. **Discard plan** and **Clear rows** keep them.
 
 - **Fill order:** which end of each rack the crates start from: **Bow first** or **Stern first**.
-- **Rows:** which way the rows of crates run: **Lengthwise**, bow to stern, or **Crosswise**, across the ship. Racks that
-  stack sideways, like the Hull A's plates, ignore it.
+- **Rows:** which way the rows of crates run in a rack: **Lengthwise**, along its length, or **Crosswise**, across its
+  width. In most racks the length runs bow to stern; a rack at an angle takes its own. Racks that stack sideways, like
+  the Hull A's plates, ignore it.
 - **Grouping:** **None** puts the largest crates first, whichever destination they are for. **By destination** gives each
-  destination a block of its own in a rack it shares, in the order of the legend. With **Lengthwise** the blocks run bow
-  to stern, with **Crosswise** across the ship; a rack that stacks sideways runs them along its length.
+  destination a block of its own in a rack it shares, in the order of the legend. With **Lengthwise** the blocks run
+  along the rack, with **Crosswise** across it; a rack that stacks sideways runs them along its length.
 - **Section gap:** **None**, **1 row** or **2 rows** left empty between blocks, so you can get at the crates with the
   tractor beam. Only with **By destination**.
 

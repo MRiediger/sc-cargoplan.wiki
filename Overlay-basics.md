@@ -10,7 +10,7 @@ From left to right:
 
 | Element | Tool tip | What it does |
 |---|---|---|
-| Ship name with ˅ | Your ship. Click to change it; … | Opens the ship list (see [Ships and cargo grids](Ships-and-cargo-grids)) |
+| Ship name with ˅ | Your ship. Click to change it; … | Opens the ship list with each ship's capacity (see [Ships and cargo grids](Ships-and-cargo-grids)) |
 | `56/64 · 8 free` | the numbers in words | How full the ship is (see below) |
 | Scissors | **Split crate** | Splits the selected crate (see [Ship view](Ship-view#split-and-merge-crates)) |
 | Chain links | **Merge crates** | Merges the selected crates |
@@ -31,7 +31,8 @@ When every destination is ticked off, **All stops delivered.** stands next to th
 - `· 40 ▣`: 40 SCU of it are marked loaded (see [Legend and delivery states](Legend-and-delivery-states)).
 - `· 16 waiting`: a mission of 16 SCU waits for room. That is the moment for [Re-plan](Plan-and-editor#re-plan).
 
-Delivered crates are off the ship and don't count. Hover over the numbers to read them in words, e.g.
+Large numbers get a thousands comma: `56/4,608 · 4,552 free` on a Hull C. Delivered crates are off the ship and don't
+count. Hover over the numbers to read them in words, e.g.
 `56 of 64 SCU on board · 8 free · 40 loaded · 16 waiting`. Each rack says its own load as a tool tip anywhere over it,
 e.g. `Rack 3 · 12 / 16 SCU`.
 

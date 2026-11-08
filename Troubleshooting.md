@@ -49,8 +49,9 @@ file as it was before the first change of the last run.
 
 ## A rack looks wrong
 
-The cargo grids are drafts from Fleetyards; only the Hull A was measured in the game. See
-[Ships and cargo grids](Ships-and-cargo-grids#wrong-grid-how-to-report-it).
+The racks come from the game files, and a wrong place is most likely in the game data itself; three ships are still
+drafts from Fleetyards. See [Ships and cargo grids](Ships-and-cargo-grids#ship-data) and
+[report it](Ships-and-cargo-grids#wrong-grid-how-to-report-it).
 
 ## Known issues
 
@@ -58,12 +59,12 @@ The cargo grids are drafts from Fleetyards; only the Hull A was measured in the 
   [Installation](Installation-and-first-start#install)).
 - **No auto-update:** check the [releases](https://github.com/MRiediger/sc-cargoplan/releases) for new versions.
 - **Exclusive fullscreen** hides the overlay; use Borderless.
-- **Ship data are drafts:** the grids of every ship except the MISC Hull A come from Fleetyards and aren't checked in the
-  game. On most ships the arrangement of the racks is an estimate.
-- **Door limits:** for some racks the data names no door limit, although the game may have one. A contract can then be
-  planned with crates the door doesn't take.
-- **Racks outside the hull:** on the Railen and the Caterpillar, the row of racks is drawn partly outside the hull
-  outline.
+- **Racks are placed to the nearest whole crate cell:** a rack can sit up to about half a meter off its place in the game.
+  Its size and the crates in it are not affected.
+- **Three ships are drafts:** the 135c, the 600i Executive Edition and the F7C Hornet Mk II still use Fleetyards data;
+  their racks lie in a generated row, not where they are in the ship.
+- **Door limits:** the game files describe the hold, not its door, so some racks may have a door limit the app doesn't
+  know. A contract can then be planned with crates the door doesn't take.
 - **The Retaliator is not included.**
 - **Small crates on large ships:** in the default overlay size the crates of a C2 or a Hull C are small. Make the
   overlay larger or zoom in.

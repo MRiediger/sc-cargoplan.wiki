@@ -49,7 +49,8 @@ What you see depends on whether you already have a plan and whether
 The overlay shows your ship with empty racks, the line **No plan. Open the editor to enter missions.** and an
 **Open editor** button. Next steps:
 
-1. Pick your ship: click the ship name at the left end of the header (see [Ships and cargo grids](Ships-and-cargo-grids)).
+1. Pick your ship: click the ship name at the left end of the header; the list shows each ship's capacity (see
+   [Ships and cargo grids](Ships-and-cargo-grids)).
 2. Click **Open editor** and type your contracts (see [Plan and editor](Plan-and-editor)).
 
 The settings window's **ContractTracker** section says **ContractTracker not found – set path or install**. That is
@@ -83,7 +84,7 @@ Everything is in `%LocalAppData%\SC-CargoPlan\` and is saved as soon as somethin
 | `settings.json` | Overlay position and size, your ship and the recent ships, the look, legend layout, ship view backdrop and zoom limit, each ship's view, hotkeys, tool window theme, ContractTracker path and auto-sync, hologram download switch | Everything back to the defaults, no hotkeys, ContractTracker detected automatically. Your plan stays. |
 | `settings.json.bak` | `settings.json` as it was before the first change of this run | Nothing happens; it is written again at the next change. |
 | `plan.json` | Your current plan: missions, which crate lies where, loaded and delivered marks | The overlay starts without a plan. Your settings stay. |
-| `holo\holo-v1\` | Ship holograms you downloaded | Downloaded again when you pick the ship, if downloads are on. |
+| `holo\holo-v2\` | Ship holograms you downloaded | Downloaded again when you pick the ship, if downloads are on. |
 
 If a file can't be read, the overlay starts without it and says so in an amber line at the bottom. A single setting
 out of range is corrected on its own and named in that line; the rest of `settings.json` applies. A broken file is not

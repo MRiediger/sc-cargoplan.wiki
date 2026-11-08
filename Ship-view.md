@@ -155,5 +155,9 @@ Instead of the outline the ship's 3D hologram can stand around the racks, true t
 [Ships and cargo grids](Ships-and-cargo-grids#ship-holograms)). Until it is there, or when it can't be fetched, the
 outline shows.
 
+Hull, outline and racks come from the same game model, so the racks sit where they sit in your ship. Where the game
+tilts a rack, as on the Hull B or the Railen, the view tilts it too, and crates, drag and drop and tool tips follow it
+(see [Ships and cargo grids](Ships-and-cargo-grids#ship-data)).
+
 ![The ship view with the shaded hologram](media/shipview-hologram.gif)
 <!-- SHOT: H12 -->

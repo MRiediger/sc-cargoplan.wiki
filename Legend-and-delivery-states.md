@@ -101,7 +101,7 @@ legend line stays struck through. Tick it back and it is laid into free cells.
 A capture can't always read everything. The line then says so, at the stop it concerns:
 
 - `4 SCU?`: the contract named no max crate size, so the largest crate that fits was assumed. Check the kiosk; correct
-  the **Max crate** in the editor if it differs.
+  the **Max size** in the editor if it differs.
 - `⚠ 1 of 3 destinations`: the contract lists more destinations than were read. Capture it again, or add the missing
   rows with **Add to mission** in the editor.
 - `⚠ duplicate?`: another mission without a tick has the same cargo for the same destinations and the same reward. Two
