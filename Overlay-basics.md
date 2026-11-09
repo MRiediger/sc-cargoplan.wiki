@@ -90,9 +90,12 @@ The last 100 changes can be undone. A new change drops what you could redo.
 
 ## Hotkeys
 
-Hotkeys work while Star Citizen has the focus, also while the overlay is locked. There are **none by default**: a hotkey
-takes its keys away from every other program, the game included, and any default could clash with one of your Star
-Citizen bindings.
+Hotkeys work while Star Citizen or a CargoPlan window is in front, also while the overlay is locked, but not while you
+type in one of CargoPlan's text boxes. CargoPlan reads the keys itself, so the key also reaches the game. There are
+**none by default**: any default could clash with one of your Star Citizen bindings.
+
+If you run Star Citizen as administrator, run CargoPlan as administrator too; otherwise Windows hides key presses from
+CargoPlan while the game is in front.
 
 | Settings window | `settings.json` key | Default | What it does |
 |---|---|---|---|
@@ -116,13 +119,14 @@ Citizen bindings.
 ### Which keys work
 
 - **Ctrl**, **Alt** or **Win** is required. **Shift** can be added.
-- Plus exactly one key: `A`–`Z`, `0`–`9`, `F1`–`F24` (not `F12`, Windows reserves it), `Space`, `Pause`,
-  `ScrollLock`, `Insert`, `Delete`, `Home`, `End`, `PageUp`, `PageDown`.
+- Plus exactly one key: `A`–`Z`, `0`–`9`, `F1`–`F24`, `Pause`, `ScrollLock`, `Insert`, `Delete`, `Home`, `End`,
+  `PageUp`, `PageDown`.
+- **Space** and **F12** are reserved: Space is a core Star Citizen key, and Windows keeps F12 for debuggers.
 - Two actions can't share a combination; the window says which one has it.
-- Pick a combination none of your Star Citizen bindings use, and check it in the game's keybinding settings.
+- The key also reaches the game: pick a combination none of your Star Citizen bindings use, and check it in the game's
+  keybinding settings.
 
-If a combination does nothing while you record it, Windows or another program already uses it: choose another one. More
-in [Troubleshooting](Troubleshooting#a-hotkey-does-nothing).
+If a hotkey does nothing, see [Troubleshooting](Troubleshooting#a-hotkey-does-nothing).
 
 In `settings.json` (overlay closed) a hotkey is written as text such as `"toggleLock": "Ctrl+Alt+K"`: modifiers in any
 order, the key last, `null` for none.

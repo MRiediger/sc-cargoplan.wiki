@@ -4,8 +4,8 @@ Here is what SC-CargoPlan does technically:
 
 - It is a normal window that stays on top of the game. It doesn't inject anything into Star Citizen, doesn't read or
   write the game's memory or files, and installs no hooks.
-- Its hotkeys use the normal Windows hotkey service. To record one, it reads the keys you press in its own settings
-  window.
+- For its hotkeys it asks Windows whether those keys are down, only while Star Citizen or a CargoPlan window is in
+  front; no hook. To record one, it reads the keys you press in its own settings window.
 - To know whether the game has the mouse, it asks Windows which program is in front and whether the cursor shows.
 - The only other program data it reads is ContractTracker's database, read-only.
 - Its only network access is the optional download of ship holograms from github.com, which you can turn off (see

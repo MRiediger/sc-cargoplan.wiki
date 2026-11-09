@@ -29,14 +29,17 @@ file as it was before the first change of the last run.
 
 ## A hotkey does nothing
 
-- **Nothing happens while you record it:** Windows or another program already uses that combination (`Win+L` locks the
-  PC). Choose another one.
-- **Refused when you set it:** another program has registered it. Your old hotkey stays.
-- **Works in the settings window but not later:** another program swallows the keys before Windows hands them out. Choose
-  a different combination.
-- **The game still reacts too:** a Star Citizen binding uses it. Check the game's keybinding settings.
-- A hotkey in `settings.json` that is invalid or taken shows as an amber line next to the legend; the other hotkeys
-  still work.
+- **Another program is in front:** hotkeys work only while Star Citizen or a CargoPlan window is in front, and not while
+  you type in one of CargoPlan's text boxes.
+- **Star Citizen runs as administrator:** run CargoPlan as administrator too; otherwise Windows hides key presses from
+  CargoPlan while the game is in front.
+- **Nothing happens while you record it:** Windows uses that combination itself (`Win+L` locks the PC). Choose another
+  one.
+- **A `…+Space` hotkey stopped working after v0.3.1:** Space is reserved now. An amber line next to the legend says the
+  hotkey was ignored; set it again in the settings.
+- **The game reacts too:** the key also reaches Star Citizen, so a binding of the game fires as well. Choose a
+  combination none of your bindings use; check the game's keybinding settings.
+- A hotkey in `settings.json` that is invalid shows as an amber line next to the legend; the other hotkeys still work.
 
 ## Plan or a contract doesn't fit
 
@@ -59,6 +62,8 @@ drafts from Fleetyards. See [Ships and cargo grids](Ships-and-cargo-grids#ship-d
   [Installation](Installation-and-first-start#install)).
 - **No auto-update:** check the [releases](https://github.com/MRiediger/sc-cargoplan/releases) for new versions.
 - **Exclusive fullscreen** hides the overlay; use Borderless.
+- **Star Citizen as administrator:** If you run Star Citizen as administrator, run CargoPlan as administrator too;
+  otherwise Windows hides key presses from CargoPlan while the game is in front.
 - **Racks are placed to the nearest whole crate cell:** a rack can sit up to about half a meter off its place in the game.
   Its size and the crates in it are not affected.
 - **Three ships are drafts:** the 135c, the 600i Executive Edition and the F7C Hornet Mk II still use Fleetyards data;
