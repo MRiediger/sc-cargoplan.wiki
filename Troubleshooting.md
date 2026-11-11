@@ -82,10 +82,8 @@ drafts from Fleetyards. See [Ships and cargo grids](Ships-and-cargo-grids#ship-d
 - **A ship change clears "loaded":** switching back doesn't bring the marks back.
 - **Part of a contract loaded:** if the rest of a contract you loaded in part finds no room around the loaded cargo,
   **Plan** in the editor refuses and names it. Unmark the loaded line or make room first.
-- **Mission numbers** (`#47`) are ContractTracker's ids, not the game's.
-- **Finished contracts stay:** a contract that disappears from ContractTracker stays in the plan, marked gone, until you
-  delete it or discard the plan. Pick **Remove from plan** in the settings to have its cargo leave; loaded cargo never
-  leaves by itself.
+- **Mission numbers** (`#3`) are the scan's, counted per plan, not the game's.
+- **Finished contracts stay** until you delete them in the editor or discard the plan.
 - **Undo is not saved:** after a restart there is nothing to undo.
 
 ## Report a bug
@@ -93,7 +91,7 @@ drafts from Fleetyards. See [Ships and cargo grids](Ships-and-cargo-grids#ship-d
 1. Copy the version from the footer of the settings window (e.g. `SC-CargoPlan 0.1.0+…`).
 2. Open a [bug report](https://github.com/MRiediger/sc-cargoplan/issues/new?template=bug.yml) (needs a GitHub account)
    and fill in the form.
-3. If ContractTracker contracts are involved, add what SC-CargoPlan read from them (see
-   [ContractTracker integration](ContractTracker-integration#report-a-problem-with-a-capture)).
+3. If a scan read a contract wrong, add a screenshot of the contract and its block from `scans.log` (see
+   [Scanning contracts](Scanning-contracts#report-a-wrong-scan)).
 
 Ideas and questions go to [Discussions](https://github.com/MRiediger/sc-cargoplan/discussions).

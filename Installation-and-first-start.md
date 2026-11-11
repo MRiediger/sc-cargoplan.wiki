@@ -38,34 +38,26 @@ Close the overlay and delete the `SC-CargoPlan` folder. To remove your settings 
 
 ## First start
 
-What you see depends on whether you already have a plan and whether
-[ContractTracker](ContractTracker-integration) is installed.
+What you see depends on whether you already have a plan.
 
 ![Empty overlay with the Open editor button](media/install-empty-overlay.png)
 <!-- SHOT: D2 -->
 
-### No plan, no ContractTracker
+### No plan
 
 The overlay shows your ship with empty racks, the line **No plan. Open the editor to enter missions.** and an
 **Open editor** button. Next steps:
 
 1. Pick your ship: click the ship name at the left end of the header; the list shows each ship's capacity (see
    [Ships and cargo grids](Ships-and-cargo-grids)).
-2. Click **Open editor** and type your contracts (see [Plan and editor](Plan-and-editor)).
+2. Open a contract in the mobiGlas and press **F3** (see [Scanning contracts](Scanning-contracts)), or click
+   **Open editor** and type your contracts (see [Plan and editor](Plan-and-editor)).
 
-The settings window's **ContractTracker** section says **ContractTracker not found – set path or install**. That is
-fine if you don't use it.
+### Coming from v0.3.x
 
-### No plan, ContractTracker found
-
-The overlay finds ContractTracker's database by itself and takes in **every contract that is in it** once, a moment after
-the start. If ContractTracker still holds old contracts you have finished, delete them there first (× or F5).
-
-### A plan, but the ContractTracker database is gone
-
-Your plan stays as it is; nothing is taken out. Nothing new comes in either. **Sync from ContractTracker** then says
-**ContractTracker not found at … – set the path in the settings.** Point the settings to the database again (see
-[ContractTracker integration](ContractTracker-integration#where-the-overlay-looks)).
+Your plan and settings stay. A hotkey you had set for **Sync from ContractTracker** is removed; an amber line says which
+one, once. `settings.json` is then written in the new format, the old one stays as `settings.json.bak`: to go back to
+v0.3.x, rename it to `settings.json`. ContractTracker isn't needed any more; if it still runs, it reacts to F3 too.
 
 ## Place the overlay
 
@@ -73,7 +65,7 @@ Drag the overlay by its header (next to the ship name), by the border, or by the
 Resize it with the grip in the lower right corner. Position and size are saved right away, so they survive a restart and even a crash. If you unplug a
 monitor, the overlay moves back onto the screens you have.
 
-Keep it outside ContractTracker's capture region, or ContractTracker reads the legend along with the contract.
+It may lie over the contract: a scan hides it for the moment of the picture.
 
 ## Where your data lives
 
@@ -81,7 +73,7 @@ Everything is in `%LocalAppData%\SC-CargoPlan\` and is saved as soon as somethin
 
 | File | What | Deleting it (overlay closed) |
 |---|---|---|
-| `settings.json` | Overlay position and size, your ship and the recent ships, the look, legend layout, ship view backdrop and zoom limit, each ship's view, hotkeys, tool window theme, ContractTracker path and auto-sync, hologram download switch | Everything back to the defaults, no hotkeys, ContractTracker detected automatically. Your plan stays. |
+| `settings.json` | Overlay position and size, your ship and the recent ships, the look, legend layout, ship view backdrop and zoom limit, each ship's view, hotkeys, tool window theme, hologram download switch | Everything back to the defaults, F3 as the only hotkey. Your plan stays. |
 | `settings.json.bak` | `settings.json` as it was before the first change of this run | Nothing happens; it is written again at the next change. |
 | `plan.json` | Your current plan: missions, which crate lies where, loaded and delivered marks | The overlay starts without a plan. Your settings stay. |
 | `holo\holo-v2\` | Ship holograms you downloaded | Downloaded again when you pick the ship, if downloads are on. |

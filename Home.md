@@ -28,4 +28,4 @@ destination where the ship allows it, and a legend that names every crate.
 - [Legend and delivery states](Legend-and-delivery-states): planned, loaded, delivered
 - [Preferences](Preferences): the look, presets, hotkeys
 - [Ships and cargo grids](Ships-and-cargo-grids): picking your ship, where the grids come from
-- [ContractTracker integration](ContractTracker-integration): contracts without typing
+- [Scanning contracts](Scanning-contracts): F3 on an open contract, no typing

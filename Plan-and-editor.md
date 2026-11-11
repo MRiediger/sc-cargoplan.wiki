@@ -1,5 +1,5 @@
-The mission editor is where you type contracts, and where you start over, re-plan or share a route. With
-[ContractTracker](ContractTracker-integration) most rows fill in by themselves.
+The mission editor is where you type contracts, and where you start over, re-plan or share a route. Contracts you
+[scan](Scanning-contracts) with F3 or the editor's **Scan** button fill in their rows by themselves.
 
 ## Open the editor
 
@@ -69,17 +69,15 @@ so `Riker, Shubin, Orison, Shubin` gives stops 1, 2, 3, 2. Destinations match re
   entered. Sorting only changes what you see: the plan, the stops and the colors stay. **↑** / **↓** work once the sort
   is off.
 
-## Rows from ContractTracker
+## Rows of a scanned contract
 
-The **Mission** column shows where a row came from: `#37–38` are ContractTracker's ids, the same as in the legend's
-header; empty means typed.
+The **Mission** column shows where a row came from: `#3` is the scan's number, the same as in the legend's header;
+empty means typed. A plan from before v0.4.0 shows the ids its contracts had then (`#37–38`).
 
-- **Add to mission**: ContractTracker missed a destination? Select a row of that contract and click it. A new row right
+- **Add to mission**: the scan missed a destination? Select a row of that contract and click it. A new row right
   below belongs to the same mission. Fill it in and press **Plan**.
-- Rows you add or change in a contract show `#37–38 ✎`. A sync leaves them alone; they go with the contract if it
-  leaves the plan.
-- A contract ContractTracker no longer lists shows `#37–38 · gone`. It stays until you delete it, or leaves by itself
-  with **Remove from plan** (see [ContractTracker integration](ContractTracker-integration#handed-in-or-deleted-in-contracttracker)).
+- Rows you add or change in a contract show `#3 ✎`. A later scan of the same contract leaves them alone; they go with
+  the contract if you delete it.
 - **Add** always starts a typed mission of its own.
 
 ## Remove rows and missions
@@ -128,7 +126,7 @@ If they don't fit, the plan makes room in this order, and the last two steps say
 3. The smallest destinations share a block (`Rack 1: Melodic Fields shares a section with Faithful Dream`).
 4. If that still doesn't work, the rack lies as with **None** (`Rack 1: sections don't fit – laid as with None`).
 
-A contract ContractTracker brings in moves nothing already planned. It goes into its destination's block, or a new block
+A scanned contract moves nothing already planned. It goes into its destination's block, or a new block
 behind the last one. If it can't, it lies in free cells and a line says so:
 `Rack 1: Riker placed outside sections (capacity)` or `Rack 1: Riker: no free section – Re-plan`. **Re-plan** builds the
 blocks anew; a contract can also wait until then, because the gaps split up the free room. Blocks are no lock: move any
@@ -158,8 +156,7 @@ editing stay a draft: Re-plan works on the plan, not on the rows.
 **Discard plan** empties the plan when the run is over: missions, crates and ticks go, and the overlay shows the empty
 state of the first start. It doesn't ask; **Undo** brings the plan back. The layout stays.
 
-The amber line says `Plan discarded – the next sync brings every ContractTracker contract back.` With ContractTracker,
-delete the finished contracts there first (× or F5).
+The amber line says `Plan discarded – scan your contracts to plan them again.` The scan numbers start at `#1` again.
 
 ## Next route
 
@@ -196,4 +193,4 @@ file that names any of it sets it, older files (schema 1 to 3) still import. Eve
 }
 ```
 
-A mission file holds typed missions only: ContractTracker ids don't travel with it.
+A mission file holds the missions' cargo only: scan numbers don't travel with it.

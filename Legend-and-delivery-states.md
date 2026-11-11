@@ -21,13 +21,13 @@ destination; sizes and marks always stay. Hover over a line for its whole text.
 
 ### Mission headers
 
-Once any mission names its pickup or comes from ContractTracker, the lines stand under a header per mission that says
+Once any mission names its pickup or comes from a scan, the lines stand under a header per mission that says
 where its crates are collected:
 
 - `From Lorville`, or `From Area18, Lorville` for several places
 - `From ?` where the mission doesn't say
-- `From Lorville · #47`: the number is ContractTracker's id of the capture (`#47–48` for one capture of two
-  commodities). It is ContractTracker's number, not one from the game.
+- `From Lorville · #3`: the number is the scan's, counted per plan (see [Scanning contracts](Scanning-contracts)),
+  not one from the game. A plan from before v0.4.0 shows the ids its contracts had then (`#47–48`).
 
 Missions stand in the order their destinations first appear.
 
@@ -42,10 +42,10 @@ Missions stand in the order their destinations first appear.
 A click on a line goes **planned → loaded → delivered → planned**. A click on a crate in the ship view delivers the whole
 stop, every mission's cargo for that station, and a second click takes it back.
 
-![planned, loaded and delivered lines side by side](media/legend-ct-markings.png)
+![planned, loaded and delivered lines side by side](media/legend-markings.png)
 <!-- SHOT: E5 -->
 
-- **Loaded** cargo stays where it lies: **Plan**, **Re-plan**, a sync and making room for other cargo go around it. You
+- **Loaded** cargo stays where it lies: **Plan**, **Re-plan**, a scan and making room for other cargo go around it. You
   can still drag it yourself, split or merge it; it stays loaded.
 - **Delivered** cargo is off the ship: its cells are free for new crates. Ticked back, it goes into its old cells while
   they are free, else into free cells.
@@ -57,8 +57,7 @@ Every change of state is saved at once and can be taken back with **Undo**.
 
 ## When cargo leaves
 
-When cargo leaves the ship (you deliver it, a contract gone from ContractTracker takes its cargo out with **Remove from
-plan**, you delete the mission), the
+When cargo leaves the ship (you deliver it, you delete the mission), the
 crates that lay on it sink straight down their column until they rest again, loaded or not. The amber line says so:
 `1 loaded crate settled · 1 planned crate moved down`. A crate that comes to rest with only part of its bottom on cargo
 stays there and shows red; drag it where it really lies.
@@ -83,8 +82,8 @@ A mission that doesn't fit gets a line of its own, without crates:
 
 `Riker · 16 SCU (2×8) · Gold · ⚠ doesn't fit (16 SCU, 8 free) – tick to drop`
 
-- Click the line to drop the mission (it can be undone), or wait: it is placed as soon as there is room, at the next
-  capture or with **Sync from ContractTracker**. `fits now, placed at the next sync` says there is room now.
+- Click the line to drop the mission (it can be undone), or make room: `fits now – Re-plan places it` says there is
+  room now, and **Re-plan** (header or editor), the editor's **Plan** or an undo places it.
 - The reason can also be `doesn't fit (no room for 16 SCU crates)` (there is room, only not in one piece: try
   [Re-plan](Plan-and-editor#re-plan)), `doesn't fit (no rack accepts 4 SCU crates, door limit 2 SCU)` or
   `doesn't fit (ship takes 32 SCU crates only)`.
@@ -96,21 +95,18 @@ The header shows the waiting SCU too: `· 16 waiting`.
 After a ship change, cargo you had delivered was never on the new ship: it takes no room there and isn't drawn, only its
 legend line stays struck through. Tick it back and it is laid into free cells.
 
-## Marks from ContractTracker
+## Marks from a scan
 
-A capture can't always read everything. The line then says so, at the stop it concerns:
+A scan can't always read everything. The line then says so, at the stop it concerns:
 
 - `4 SCU?`: the contract named no max crate size, so the largest crate that fits was assumed. Check the kiosk; correct
   the **Max size** in the editor if it differs.
-- `⚠ 1 of 3 destinations`: the contract lists more destinations than were read. Capture it again, or add the missing
+- `⚠ 1 of 3 destinations`: the contract lists more destinations than were read. Scan it again, or add the missing
   rows with **Add to mission** in the editor.
 - `⚠ duplicate?`: another mission without a tick has the same cargo for the same destinations and the same reward. Two
-  real contracts: ignore it, it goes with the first tick. A second capture of the same contract: delete one in the
-  editor.
-- `· gone` at the end of a mission's header: ContractTracker no longer lists the contract. It stays as it is until you
-  delete it (see [ContractTracker integration](ContractTracker-integration#handed-in-or-deleted-in-contracttracker)).
+  real contracts: ignore it, it goes with the first tick. The same contract twice: delete one in the editor.
 
-![A legend line with a mark from ContractTracker](media/legend-ct-markings.png)
+![A legend line with a mark from a scan](media/legend-markings.png)
 <!-- SHOT: E6 -->
 
 ## Long legends
