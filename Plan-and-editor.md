@@ -171,7 +171,7 @@ The amber line says `Plan discarded – scan your contracts to plan them again.`
 <!-- SHOT: D6 -->
 
 A mission file is plain JSON you can also write by hand. Export writes `"schemaVersion": 4` and the layout; importing a
-file that names any of it sets it, older files (schema 1 to 3) still import. Every field:
+file that names any of it sets it. Schema 3 files still import; schema 1 and 2 are refused. Every field:
 [mission file format](https://github.com/MRiediger/sc-cargoplan/blob/main/docs/mission-format.md).
 
 ```json

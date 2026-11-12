@@ -98,7 +98,7 @@ drafts from Fleetyards. See [Ships and cargo grids](Ships-and-cargo-grids#ship-d
 
 ## Report a bug
 
-1. Copy the version from the footer of the settings window (e.g. `SC-CargoPlan 0.1.0+…`).
+1. Copy the version from the footer of the settings window (e.g. `SC-CargoPlan 0.4.0+…`).
 2. Open a [bug report](https://github.com/MRiediger/sc-cargoplan/issues/new?template=bug.yml) (needs a GitHub account)
    and fill in the form.
 3. If a scan read a contract wrong, add a screenshot of the contract and its block from `scans.log` (see

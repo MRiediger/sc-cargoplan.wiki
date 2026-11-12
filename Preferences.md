@@ -5,7 +5,7 @@ there is no OK or Cancel. Tune the look in the game, where you can see whether t
 <!-- SHOT: D7 -->
 
 The settings window hides with the overlay, like the editor, and opens next to it. **Esc** closes it (or an open color
-picker first). Its footer shows the version, e.g. `SC-CargoPlan 0.1.0+<commit>`; select and copy it for a bug report.
+picker first). Its footer shows the version, e.g. `SC-CargoPlan 0.4.0+<commit>`; select and copy it for a bug report.
 
 ## Presets, export and import
 
