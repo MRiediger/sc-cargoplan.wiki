@@ -59,6 +59,10 @@ Your plan and settings stay. A hotkey you had set for **Sync from ContractTracke
 one, once. `settings.json` is then written in the new format, the old one stays as `settings.json.bak`: to go back to
 v0.3.x, rename it to `settings.json`. ContractTracker isn't needed any more; if it still runs, it reacts to F3 too.
 
+Contracts from ContractTracker in your plan become scan missions `#1`, `#2` …; their crates and ticks stay, and an amber
+line says so once. **Before you go back to v0.3.x, copy `plan.json`:** v0.3.x can't read the new plan format and
+overwrites the file on its first change.
+
 ## Place the overlay
 
 Drag the overlay by its header (next to the ship name), by the border, or by the amber and red lines below the legend.
