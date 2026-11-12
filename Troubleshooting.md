@@ -83,6 +83,16 @@ drafts from Fleetyards. See [Ships and cargo grids](Ships-and-cargo-grids#ship-d
 - **Part of a contract loaded:** if the rest of a contract you loaded in part finds no room around the loaded cargo,
   **Plan** in the editor refuses and names it. Unmark the loaded line or make room first.
 - **Mission numbers** (`#3`) are the scan's, counted per plan, not the game's.
+- **Scanning is checked at 3440×1440 and 1920×1080 only.** On 32:9, 16:10 or 4K a scan may miss the contract: see
+  [Report a wrong scan](Scanning-contracts#report-a-wrong-scan) for `--keep-scans`.
+- **Destinations past one mobiGlas page** are not read; the legend says `⚠ 1 of 3 destinations` when the contract tells.
+  Add the rest in the editor.
+- **ContractTracker on F3:** while it runs, both react to F3 and an amber line says so. Pick another key or close it.
+- **Two contracts with the same route and reward** count as one: the second scan updates the first. Add the second in
+  the editor.
+- **CargoPlan's windows blink** briefly during a scan when they lie over the contract.
+- **Memory:** after many scans CargoPlan uses up to about 900 MB. Clear the scan key and the contract reader doesn't
+  load ([Scanning contracts](Scanning-contracts#the-key)).
 - **Finished contracts stay** until you delete them in the editor or discard the plan.
 - **Undo is not saved:** after a restart there is nothing to undo.
 
