@@ -72,7 +72,7 @@ so `Riker, Shubin, Orison, Shubin` gives stops 1, 2, 3, 2. Destinations match re
 ## Rows of a scanned contract
 
 The **Mission** column shows where a row came from: `#3` is the scan's number, the same as in the legend's header;
-empty means typed. A plan from before v0.4.0 shows the ids its contracts had then (`#37–38`).
+empty means typed. In a plan from before v0.4.0 the contracts from ContractTracker become scan missions `#1`, `#2` …
 
 - **Add to mission**: the scan missed a destination? Select a row of that contract and click it. A new row right
   below belongs to the same mission. Fill it in and press **Plan**.

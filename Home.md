@@ -4,7 +4,7 @@ what the cargo elevator took.
 
 **Applies to v0.4.0.**
 
-![SC-CargoPlan next to the cargo elevator](https://raw.githubusercontent.com/MRiediger/sc-cargoplan/main/docs/images/hero.gif)
+![F3 on a contract in the mobiGlas: its crates appear in the racks of the MISC Hull A](https://raw.githubusercontent.com/MRiediger/sc-cargoplan/main/docs/images/hero.gif)
 <!-- SHOT: E1 -->
 
 ## Why

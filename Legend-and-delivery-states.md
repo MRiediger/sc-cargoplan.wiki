@@ -27,7 +27,11 @@ where its crates are collected:
 - `From Lorville`, or `From Area18, Lorville` for several places
 - `From ?` where the mission doesn't say
 - `From Lorville · #3`: the number is the scan's, counted per plan (see [Scanning contracts](Scanning-contracts)),
-  not one from the game. A plan from before v0.4.0 shows the ids its contracts had then (`#47–48`).
+  not one from the game. In a plan from before v0.4.0 the contracts from ContractTracker become scan missions `#1`,
+  `#2` … when it loads.
+
+![Two scanned contracts in the legend, the second updated after accepting](media/legend-scan-headers.png)
+<!-- SHOT: E7 -->
 
 Missions stand in the order their destinations first appear.
 
