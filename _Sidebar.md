@@ -8,7 +8,7 @@
 - [Legend and delivery states](Legend-and-delivery-states)
 - [Preferences](Preferences)
 - [Ships and cargo grids](Ships-and-cargo-grids)
-- [ContractTracker integration](ContractTracker-integration)
+- [Scanning contracts](Scanning-contracts)
 - [Troubleshooting](Troubleshooting)
 - [FAQ](FAQ)
 

@@ -5,7 +5,7 @@ there is no OK or Cancel. Tune the look in the game, where you can see whether t
 <!-- SHOT: D7 -->
 
 The settings window hides with the overlay, like the editor, and opens next to it. **Esc** closes it (or an open color
-picker first). Its footer shows the version, e.g. `SC-CargoPlan 0.1.0+<commit>`; select and copy it for a bug report.
+picker first). Its footer shows the version, e.g. `SC-CargoPlan 0.4.0+<commit>`; select and copy it for a bug report.
 
 ## Presets, export and import
 
@@ -16,7 +16,7 @@ On top of the window, always in reach:
   the legend layout, the ship view's **Backdrop** back to **Outline**, **Max zoom per cell** to 160 px and the tool
   window theme to **Follow Windows**. Change any value afterwards and the box says **Custom**.
 - **Export…** saves the look as you see it to a file, e.g. `my-look.cargoplan-look.json`, to share or keep.
-- **Import…** loads such a file. It changes the look only, never your hotkeys, the ContractTracker settings, where the
+- **Import…** loads such a file. It changes the look only, never your hotkeys, where the
   overlay stands, your ship and recent ships, each ship's view, or whether holograms may be downloaded.
 
 ![Switching between the three presets](media/prefs-presets.gif)
@@ -41,7 +41,7 @@ The overlay follows while you drag. Esc or a click elsewhere closes the picker.
 ## The sections
 
 The sections **Window**, **Legend**, **Legend layout**, **Crates**, **Header**, **Buttons** and **Ship view** each have
-**Reset to defaults**. **Tool windows**, **Hotkeys** and **ContractTracker** have none.
+**Reset to defaults**. **Tool windows** and **Hotkeys** have none.
 
 ### Window
 
@@ -118,13 +118,6 @@ One button per action; see [Overlay basics](Overlay-basics#hotkeys).
 
 ![The Hotkeys section](media/prefs-hotkeys.png)
 <!-- SHOT: D10 -->
-
-### ContractTracker
-
-Database path, **Detect automatically**, **Browse…**, **Auto-sync** and **When a contract disappears from
-ContractTracker** (**Keep in plan** or **Remove from plan**); see
-[ContractTracker integration](ContractTracker-integration#where-the-overlay-looks). **Reset to defaults** sets Auto-sync
-and gone contracts back; the path keeps **Detect automatically**.
 
 ## Edit settings.json by hand
 

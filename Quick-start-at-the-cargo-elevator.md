@@ -1,5 +1,5 @@
-One hauling run from contract to delivery, with [ContractTracker](ContractTracker-integration) capturing the contracts.
-Without ContractTracker, see [Without ContractTracker](#without-contracttracker) below.
+One hauling run from contract to delivery, with the [scan](Scanning-contracts) reading the contracts. To type them
+instead, see [Typing contracts](#typing-contracts) below.
 
 The game calls it the freight elevator; this wiki says cargo elevator.
 
@@ -9,16 +9,17 @@ program is in front. In flight and first person it lets every click through to t
 
 ## 1. Take the contracts in
 
-1. Accept the contracts at the terminal.
-2. Capture each one with **F3** in ContractTracker.
-3. A moment later the overlay has it: each capture becomes a mission of its own in the legend, under a header such as
-   `From Lorville · #47`. Nothing that is already on board moves.
+1. Accept the contracts and open each one under **ACCEPTED** in the mobiGlas.
+2. Press **F3** on each.
+3. A moment later the overlay has it: each contract becomes a mission of its own in the legend, under a header such as
+   `From Lorville · #3`. Nothing that is already on board moves. Scanned an offer before accepting? Scan it again after
+   accepting: the game rolls the amounts again (`Updated #3 · quantities changed`).
 
-![A capture appears in the legend a moment after F3](media/quickstart-capture-sync.gif)
+![A scanned contract appears in the legend a moment after F3](media/quickstart-capture-sync.gif)
 <!-- SHOT: E2 -->
 
-Check the legend for marks such as `4 SCU?` or `⚠ 1 of 3 destinations`: they say what the capture couldn't read for
-sure (see [Legend and delivery states](Legend-and-delivery-states#marks-from-contracttracker)).
+Check the legend for marks such as `4 SCU?` or `⚠ 1 of 3 destinations`: they say what the scan couldn't read for
+sure (see [Legend and delivery states](Legend-and-delivery-states#marks-from-a-scan)).
 
 ## 2. Load at the pickup
 
@@ -32,7 +33,7 @@ sure (see [Legend and delivery states](Legend-and-delivery-states#marks-from-con
 ## 3. Mark what is on board
 
 Click a legend line once: it turns **loaded**, ends in `▣`, and its crates get a bright white edge. Loaded cargo stays
-where it lies when the plan changes later (a new capture, **Plan**, **Re-plan**).
+where it lies when the plan changes later (a new scan, **Plan**, **Re-plan**).
 
 ![Clicking a legend line marks it loaded](media/quickstart-mark-loaded.gif)
 <!-- SHOT: E3 -->
@@ -56,12 +57,10 @@ When every destination is ticked, the header says **All stops delivered.**
 
 ## 5. Next run
 
-1. Hand the contracts in and delete them in ContractTracker (× or F5).
-2. Open the editor (pencil) and press **Discard plan**. The overlay is empty again.
+1. Hand the contracts in.
+2. Open the editor (pencil) and press **Discard plan**. The overlay is empty again; scan the next contracts.
 
-The next sync takes in every contract still in ContractTracker, so delete the finished ones there first.
-
-## Without ContractTracker
+## Typing contracts
 
 1. Click the pencil in the header (or **Open editor**).
 2. Type one row per contract item: **Destination**, **Commodity**, **SCU** and **Max size** as the contract states them.

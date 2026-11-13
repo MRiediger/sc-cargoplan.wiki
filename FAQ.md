@@ -7,10 +7,11 @@ Here is what SC-CargoPlan does technically:
 - For its hotkeys it asks Windows whether those keys are down, only while Star Citizen or a CargoPlan window is in
   front; no hook. To record one, it reads the keys you press in its own settings window.
 - To know whether the game has the mouse, it asks Windows which program is in front and whether the cursor shows.
-- The only other program data it reads is ContractTracker's database, read-only.
+- When you press the scan key (F3) it copies the contract area of the Star Citizen window from the screen, like a
+  screenshot, and reads the text with its own OCR. The picture stays on your PC (see [Scanning contracts](Scanning-contracts)).
+- It reads no other program's data.
 - Its only network access is the optional download of ship holograms from github.com, which you can turn off (see
-  [Ships and cargo grids](Ships-and-cargo-grids#ship-holograms)). The link to ContractTracker's Nexus page in the
-  settings opens your browser only when you click it.
+  [Ships and cargo grids](Ships-and-cargo-grids#ship-holograms)).
 
 ## Does it know which crate belongs where?
 
@@ -23,10 +24,15 @@ into which rack, you load by that plan, and you tick off at each stop. See
 No. The route is yours. The colors show what lies on what: a color on top of another has to come off first. See
 [Ship view](Ship-view#stacking-and-red-crates).
 
+## Do I have to type my contracts?
+
+No. Open a contract in the mobiGlas and press **F3**; SC-CargoPlan reads it (see [Scanning contracts](Scanning-contracts)).
+You can still type them in the editor: destination, commodity, SCU and max crate size (see
+[Plan and editor](Plan-and-editor)).
+
 ## Do I need ContractTracker?
 
-No. Without it you type each contract item in the editor: destination, commodity, SCU and max crate size. See
-[Plan and editor](Plan-and-editor).
+No, not since v0.4.0. If it still runs, it reacts to F3 too; close it or give the scan another key.
 
 ## My ship isn't in the list.
 
@@ -65,7 +71,7 @@ In `%LocalAppData%\SC-CargoPlan\`. See
 
 ## How do I start over after a run?
 
-Delete the finished contracts in ContractTracker, then press **Discard plan** in the editor. See
+Press **Discard plan** in the editor, then scan the next contracts. See
 [Plan and editor](Plan-and-editor#discard-plan).
 
 ## Can I share a route?

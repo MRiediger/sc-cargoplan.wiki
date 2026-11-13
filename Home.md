@@ -2,9 +2,9 @@ SC-CargoPlan is a load-plan overlay for Star Citizen hauling. Before you load, i
 which rack of your ship, and it shows that plan in a translucent window next to the game. At each stop you tick off
 what the cargo elevator took.
 
-**Applies to v0.3.0.**
+**Applies to v0.4.0.**
 
-![SC-CargoPlan next to the cargo elevator](https://raw.githubusercontent.com/MRiediger/sc-cargoplan/main/docs/images/hero.gif)
+![F3 on a contract in the mobiGlas: its crates appear in the racks of the MISC Hull A](https://raw.githubusercontent.com/MRiediger/sc-cargoplan/main/docs/images/hero.gif)
 <!-- SHOT: E1 -->
 
 ## Why
@@ -28,4 +28,4 @@ destination where the ship allows it, and a legend that names every crate.
 - [Legend and delivery states](Legend-and-delivery-states): planned, loaded, delivered
 - [Preferences](Preferences): the look, presets, hotkeys
 - [Ships and cargo grids](Ships-and-cargo-grids): picking your ship, where the grids come from
-- [ContractTracker integration](ContractTracker-integration): contracts without typing
+- [Scanning contracts](Scanning-contracts): F3 on an open contract, no typing

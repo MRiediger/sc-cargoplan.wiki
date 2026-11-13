@@ -84,15 +84,15 @@ start too. See [Ship view](Ship-view#turn-zoom-and-move-the-view).
 
 The last 100 changes can be undone. A new change drops what you could redo.
 
-- A sync from ContractTracker isn't undone: a contract that came in after a move is still there when you undo the move.
+- A [scan](Scanning-contracts) is a step of its own: **Undo** takes a scanned contract out again.
 - Changing the ship empties the history (the amber line says `Undo history cleared by ship change`).
 - Closing the overlay empties it too: undo is not saved.
 
 ## Hotkeys
 
 Hotkeys work while Star Citizen or a CargoPlan window is in front, also while the overlay is locked, but not while you
-type in one of CargoPlan's text boxes. CargoPlan reads the keys itself, so the key also reaches the game. There are
-**none by default**: any default could clash with one of your Star Citizen bindings.
+type in one of CargoPlan's text boxes. CargoPlan reads the keys itself, so the key also reaches the game. Only the scan
+has one by default, **F3**; the others are **not set**: any default could clash with one of your Star Citizen bindings.
 
 If you run Star Citizen as administrator, run CargoPlan as administrator too; otherwise Windows hides key presses from
 CargoPlan while the game is in front.
@@ -101,7 +101,7 @@ CargoPlan while the game is in front.
 |---|---|---|---|
 | **Lock / unlock** | `toggleLock` | `null` | Switches the padlock |
 | **Hide / show overlay** | `toggleOverlay` | `null` | Hides the overlay and brings it back where it was; hidden, it also leaves the taskbar |
-| **Sync from ContractTracker** | `syncContractTracker` | `null` | Takes new captures in, without opening the editor |
+| **Scan contract** | `scanContracts` | `"F3"` | Reads the contract open in the mobiGlas into the plan, like the editor's **Scan** (see [Scanning contracts](Scanning-contracts)) |
 | **Re-plan** | `replan` | `null` | Like ↻, asks first |
 | **Discard plan** | `discardPlan` | `null` | Empties the plan, like the editor's button |
 | **Undo** | `undo` | `null` | Like ↶ |
@@ -118,7 +118,8 @@ CargoPlan while the game is in front.
 
 ### Which keys work
 
-- **Ctrl**, **Alt** or **Win** is required. **Shift** can be added.
+- **Ctrl**, **Alt** or **Win** is required, except for the F keys `F1`–`F11` and `F13`–`F24`, which work alone.
+  **Shift** can be added.
 - Plus exactly one key: `A`–`Z`, `0`–`9`, `F1`–`F24`, `Pause`, `ScrollLock`, `Insert`, `Delete`, `Home`, `End`,
   `PageUp`, `PageDown`.
 - **Space** and **F12** are reserved: Space is a core Star Citizen key, and Windows keeps F12 for debuggers.
