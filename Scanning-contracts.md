@@ -39,7 +39,7 @@ the [editor](Plan-and-editor#rows-of-a-scanned-contract).
 ([Overlay basics](Overlay-basics#hotkeys)). The key reaches the game too: if F3 does something in your Star Citizen key
 bindings, pick another one. ContractTracker also reacts to F3; while it runs, an amber line says so.
 
-**Turn scanning off** by clearing the key. CargoPlan then doesn't load its contract reader at start: about 90 MB less
+**Clear the key** and CargoPlan doesn't load its contract reader at start: about 90 MB less
 memory right after the start, and none of the growth that comes with scans. The editor's **Scan** button still works;
 its first press loads the reader, which takes a moment (`OCR is still warming up`).
 

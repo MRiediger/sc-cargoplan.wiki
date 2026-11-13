@@ -92,7 +92,7 @@ drafts from Fleetyards. See [Ships and cargo grids](Ships-and-cargo-grids#ship-d
   the editor.
 - **CargoPlan's windows blink** briefly during a scan when they lie over the contract.
 - **Memory:** after many scans CargoPlan uses up to about 900 MB. Clear the scan key and the contract reader doesn't
-  load ([Scanning contracts](Scanning-contracts#the-key)).
+  load at start ([Scanning contracts](Scanning-contracts#the-key)).
 - **Finished contracts stay** until you delete them in the editor or discard the plan.
 - **Undo is not saved:** after a restart there is nothing to undo.
 
