@@ -107,6 +107,11 @@ The stop colors are the [Okabe-Ito palette](https://jfly.uni-koeln.de/color/) an
   leaves this switch as it is; its tooltip says so: "Reset the view settings to defaults. Download ship holograms stays
   as it is."
 
+### Updates
+
+**Check for updates on startup** (on by default), a skipped version with **Clear**, and **Check now**. See
+[Updates](Updates#settings--updates).
+
 ### Tool windows
 
 **Theme**: **Follow Windows** (the default), **Light** or **Dark**, for the settings window and the mission editor. The

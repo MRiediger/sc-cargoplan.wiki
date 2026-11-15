@@ -134,7 +134,7 @@ order, the key last, `null` for none.
 
 ## Start switches
 
-`CargoPlan.App.exe` takes two optional switches, e.g. in a shortcut:
+`SC-CargoPlan.exe` takes two optional switches, e.g. in a shortcut:
 
 | Switch | What it does |
 |---|---|

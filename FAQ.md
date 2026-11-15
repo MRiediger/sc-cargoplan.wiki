@@ -10,8 +10,9 @@ Here is what SC-CargoPlan does technically:
 - When you press the scan key (F3) it copies the contract area of the Star Citizen window from the screen, like a
   screenshot, and reads the text with its own OCR. The picture stays on your PC (see [Scanning contracts](Scanning-contracts)).
 - It reads no other program's data.
-- Its only network access is the optional download of ship holograms from github.com, which you can turn off (see
-  [Ships and cargo grids](Ships-and-cargo-grids#ship-holograms)).
+- It goes online for two things, both to github.com and each with its own switch: the optional download of ship
+  holograms (see [Ships and cargo grids](Ships-and-cargo-grids#ship-holograms)) and, once per start, the check for a
+  new version (see [Updates](Updates#what-it-sends)). Nothing about you or your PC is sent.
 
 ## Does it know which crate belongs where?
 
