@@ -58,12 +58,35 @@ drafts from Fleetyards. See [Ships and cargo grids](Ships-and-cargo-grids#ship-d
 
 ## Known issues
 
-- **Unsigned:** Windows warns at the first start of every new version (see
+- **Unsigned:** Windows warns the first time you start a downloaded ZIP (see
   [Installation](Installation-and-first-start#install)).
-- **No auto-update:** check the [releases](https://github.com/MRiediger/sc-cargoplan/releases) for new versions.
 - **Exclusive fullscreen** hides the overlay; use Borderless.
 - **Star Citizen as administrator:** If you run Star Citizen as administrator, run CargoPlan as administrator too;
-  otherwise Windows hides key presses from CargoPlan while the game is in front.
+  otherwise Windows hides key presses from CargoPlan while the game is in front. An update starts CargoPlan again the
+  way you started it; after the Windows prompt from a `Program Files` folder it runs without administrator rights, so
+  start it again as administrator.
+
+Updating itself is new in v0.5.0 (see [Updates](Updates)):
+
+- **Going back to v0.4.0** after v0.5.0 saved your settings: v0.4.0 starts with default settings and says so. To keep
+  yours, close the overlay first, open `%LocalAppData%\SC-CargoPlan\settings.json` and delete the `"updates": { … }`
+  block at its end and the comma at the end of the line before it.
+- **A folder below `Program Files`:** the update asks Windows for administrator rights. After the swap CargoPlan runs as
+  before, not as administrator. Say No and the old version comes back with `Update failed · cancelled`; **Retry** asks
+  again without downloading again.
+- **The first update downloads the whole version** (about 90 MB). Small updates come only after that, and only if you
+  are exactly one version behind.
+- **Pinned shortcuts and taskbar icons** of v0.4.0 point to the old folder: unpin them and pin the new
+  `SC-CargoPlan.exe`. The taskbar groups CargoPlan anew.
+- **Velopack, the update tool, keeps its own log** in `%LocalAppData%\velopack\velopack_CargoPlan.log`, also with
+  `--data-dir`.
+- **Locked overlay:** the update line shows only its text while the overlay is locked, also while the game has the
+  mouse. Unlock it to click **Update**, **Retry** or **Skip this version**.
+- **Rows in the editor you haven't planned** are lost when you click **Update**, as when you close CargoPlan.
+- **Files you changed in the program folder** (for example a ship file in `current\ships`) are replaced by an update.
+
+Everything else:
+
 - **Racks are placed to the nearest whole crate cell:** a rack can sit up to about half a meter off its place in the game.
   Its size and the crates in it are not affected.
 - **Three ships are drafts:** the 135c, the 600i Executive Edition and the F7C Hornet Mk II still use Fleetyards data;
@@ -98,10 +121,13 @@ drafts from Fleetyards. See [Ships and cargo grids](Ships-and-cargo-grids#ship-d
 
 ## Report a bug
 
-1. Copy the version from the footer of the settings window (e.g. `SC-CargoPlan 0.4.0+…`).
+1. Copy the version from the footer of the settings window (e.g. `SC-CargoPlan 0.5.0+…`).
 2. Open a [bug report](https://github.com/MRiediger/sc-cargoplan/issues/new?template=bug.yml) (needs a GitHub account)
-   and fill in the form.
-3. If a scan read a contract wrong, add a screenshot of the contract and its block from `scans.log` (see
+   and fill in the form. It asks how you installed: a freshly extracted ZIP, or CargoPlan's own update from which
+   version.
+3. If an update went wrong, attach `%LocalAppData%\SC-CargoPlan\cargoplan.log` and
+   `%LocalAppData%\velopack\velopack_CargoPlan.log` (see [Updates](Updates#for-bug-reports)).
+4. If a scan read a contract wrong, add a screenshot of the contract and its block from `scans.log` (see
    [Scanning contracts](Scanning-contracts#report-a-wrong-scan)).
 
 Ideas and questions go to [Discussions](https://github.com/MRiediger/sc-cargoplan/discussions).

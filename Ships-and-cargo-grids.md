@@ -94,7 +94,8 @@ this project's GitHub release
 
 - One file per ship, about 0.3 MB, is downloaded from github.com when you pick the ship. The app asks for the list of
   holograms at most once a day. Nothing else is sent.
-- **Download ship holograms** off (Preferences, **Ship view**) means no network access at all. Holograms already
+- **Download ship holograms** off (Preferences, **Ship view**) means no hologram downloads at all; the update check
+  has its own switch ([Updates](Updates#what-it-sends)). Holograms already
   downloaded stay in `%LocalAppData%\SC-CargoPlan\holo\holo-v2\`.
 - **Coming from v0.1 or v0.2:** the holograms of v0.3.0 come from the same models as the racks, so each ship downloads
   its hologram once more when first shown. The overlay says so once:
