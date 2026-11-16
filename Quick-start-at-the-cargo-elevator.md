@@ -53,7 +53,8 @@ To tick off only one mission's crates for a station, click its legend line inste
 Clicked the wrong one? **Undo** (↶ in the header) takes it back. Every tick is saved at once, so a game crash between
 two stops keeps your plan.
 
-When every destination is ticked, the header says **All stops delivered.**
+When every destination is ticked, the header says **All stops delivered.** (on a narrow overlay in the tool tip over
+the numbers).
 
 ## 5. Next run
 
