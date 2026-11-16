@@ -88,7 +88,7 @@ outline shows a wedge at the bow instead.
 
 The 3D hologram around the racks (**Backdrop** in the [Preferences](Preferences#ship-view)) is an optional download from
 this project's GitHub release
-[`holo-v2`](https://github.com/MRiediger/sc-cargoplan/releases/tag/holo-v2). The holograms derive from the game models
+[`holo-v3`](https://github.com/MRiediger/sc-cargoplan/releases/tag/holo-v3). The holograms derive from the game models
 (via Motherlode) and may be withdrawn on request; they are not under the MIT license either, see the release's
 `NOTICE.md`.
 
@@ -96,11 +96,11 @@ this project's GitHub release
   holograms at most once a day. Nothing else is sent.
 - **Download ship holograms** off (Preferences, **Ship view**) means no hologram downloads at all; the update check
   has its own switch ([Updates](Updates#what-it-sends)). Holograms already
-  downloaded stay in `%LocalAppData%\SC-CargoPlan\holo\holo-v2\`.
-- **Coming from v0.1 or v0.2:** the holograms of v0.3.0 come from the same models as the racks, so each ship downloads
-  its hologram once more when first shown. The overlay says so once:
+  downloaded stay in `%LocalAppData%\SC-CargoPlan\holo\holo-v3\`.
+- **Coming from an older version:** v0.5.1 reads the holograms of game build 4.10.3 (new: Galaxy, Liberator,
+  Retaliator), so each ship downloads its hologram once more when first shown. The overlay says so once:
   `Ship holograms updated to match the new rack data – each ship re-downloads when first shown`. The old holograms
-  (`holo\holo-v1`, about 65 MB) are deleted.
+  (`holo\holo-v2`, or `holo\holo-v1` from v0.1 and v0.2) are deleted.
 - Until a hologram is there, and when it can't be fetched, the outline shows. The first failure of a run says why in an
   amber line: `Ship hologram not available: no answer from github.com within 5 s – showing the outline`.
 
