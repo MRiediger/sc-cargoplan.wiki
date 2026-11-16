@@ -22,7 +22,8 @@ From left to right:
 | X | **Exit** | Closes SC-CargoPlan |
 | Padlock | **Unlocked** / **Locked – clicks pass through** | Locks the overlay click-through (see below) |
 
-When every destination is ticked off, **All stops delivered.** stands next to the numbers.
+When every destination is ticked off, **All stops delivered.** stands at the right end of the header, next to the
+buttons.
 
 ### How full is the ship?
 
@@ -31,10 +32,25 @@ When every destination is ticked off, **All stops delivered.** stands next to th
 - `· 40 ▣`: 40 SCU of it are marked loaded (see [Legend and delivery states](Legend-and-delivery-states)).
 - `· 16 waiting`: a mission of 16 SCU waits for room. That is the moment for [Re-plan](Plan-and-editor#re-plan).
 
+On a narrow overlay the numbers turn short: `56/64`, and `56/64 +16` while 16 SCU wait for room. The `+16` is the
+waiting cargo, the same 16 as in `· 16 waiting`: crates that have no place in the ship yet.
+
 Large numbers get a thousands comma: `56/4,608 · 4,552 free` on a Hull C. Delivered crates are off the ship and don't
 count. Hover over the numbers to read them in words, e.g.
 `56 of 64 SCU on board · 8 free · 40 loaded · 16 waiting`. Each rack says its own load as a tool tip anywhere over it,
 e.g. `Rack 3 · 12 / 16 SCU`.
+
+### On a narrow overlay
+
+The ship name matters most, so it always stands in full. When the header runs short of room:
+
+1. **All stops delivered.** goes. Its words stay in the tool tip over the numbers.
+2. The numbers turn short: `56/64`, or `56/64 +16` while 16 SCU wait for room.
+3. The tool buttons (scissors to reset view) move to a second line, at its left end in the same order. Gear, X and
+   the padlock stay where they are.
+
+While the overlay is locked, the header buttons are gone and so is the second line. The overlay can't be made narrower
+than every ship name with its short numbers needs.
 
 ### Exit
 
@@ -61,7 +77,8 @@ unlocked.
 
 While the overlay is locked (by hand or by itself):
 
-- The header buttons are hidden. The ship name and the numbers stay.
+- The header buttons are hidden, and the ship name and the numbers take their room (see
+  [On a narrow overlay](#on-a-narrow-overlay)).
 - The ship view takes no mouse input, and the mouse wheel doesn't scroll the legend.
 - Crates you selected stay marked, so you can select what you look for, lock, and keep the marks in view at the
   elevator.
