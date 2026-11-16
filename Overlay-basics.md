@@ -39,14 +39,14 @@ e.g. `Rack 3 · 12 / 16 SCU`.
 
 ### On a narrow overlay
 
-The ship name matters most, so it gives way last. When the header runs short of room:
+The ship name matters most, so it always stands in full. When the header runs short of room:
 
 1. **All stops delivered.** goes. Its words stay in the tool tip over the numbers.
 2. The numbers turn short: `56/64`, or `56/64 +16` while 16 SCU wait for room.
-3. Only then the ship name ends in `…`. The short numbers stay.
+3. The buttons move to a second line, right below where they stood. The padlock stays where it is.
 
-While the overlay is locked, the header buttons are gone and their room goes to the ship name and the numbers. Unlocked
-at its narrowest, the buttons take the whole header and the name disappears behind them: widen the overlay or lock it.
+While the overlay is locked, the header buttons are gone and so is the second line. The overlay can't be made narrower
+than every ship name with its short numbers needs.
 
 ### Exit
 
