@@ -1,4 +1,4 @@
-SC-CargoPlan knows 105 ships with cargo racks, plus one cargo module configuration. Pick the one you fly; the plan
+SC-CargoPlan knows 109 ships and one cargo module configuration. Pick the one you fly; the plan
 follows its racks, door sizes and grid.
 
 ## Pick your ship
@@ -36,10 +36,28 @@ A ship whose cargo module changes its hold has a line of its own: **Aurora Mk II
 
 ## Ship data
 
-The racks of 102 ships come from the game files: cargo grid data and ship models from
-[cryon.rocks (Motherlode)](https://cryon.rocks/ops/cargo), extracted from the Star Citizen game files (build
-`4.10.2-LIVE.12913470`). Size, place and stacking direction of every rack are the game's, and the hull hologram and the
-outline come from the same models, so the racks sit where they sit in your ship.
+The racks of all but two ships come from the game files: cargo grid data and ship models from
+[cryon.rocks (Motherlode)](https://cryon.rocks/ops/cargo), extracted from the Star Citizen game files (ship data
+`2026.11.1`, build `4.10.3-LIVE.13165946`). Size, place and stacking direction of every rack are the game's, and the
+hull hologram and the outline come from the same models, so the racks sit where they sit in your ship. Newest: the
+GAMA Hyun (32 SCU), and the F7C Hornet Mk II now from the game files too.
+
+### Ship data updates
+
+The ship data are built in a repository of their own,
+[sc-cargoplan-shipdata](https://github.com/MRiediger/sc-cargoplan-shipdata), once a month from Motherlode's data. If
+anything changed, there is a new data release, named by month (`ships-2026.12`). The ZIP brings the data of its day, so
+CargoPlan works without a network.
+
+1. Once per start CargoPlan asks for the latest data release. If it is newer than yours, the overlay's bottom line says
+   `Ship data update available · 2026.12`, with **Update** and **Skip this version**.
+2. **Update** downloads about 100 KB, checks every file and restarts CargoPlan (`Ship data updated · restarting`). Your
+   plan and ticks stay. A saved plan for a ship whose racks changed is planned anew, and the overlay says so:
+   `Plan was made for other racks, re-planned for …`.
+3. **Skip this version** hides the line until a newer data release comes.
+
+Which data you run on, the switch and **Check now**: [Preferences › Ship data](Preferences#ship-data). Messages and what
+is sent: [Updates › Ship data](Updates#ship-data).
 
 - **Racks at an angle:** where the game tilts or turns a rack, the overlay does too: the MISC Hull B, Railen, 890 Jump,
   Prowler Utility, Syulen, M80, Mustang Alpha, Mustang Alpha Vindicator and Cyclone.
@@ -50,11 +68,11 @@ outline come from the same models, so the racks sit where they sit in your ship.
   elevator.
 - **Whole cells:** the overlay places every rack on a grid of whole crate cells, so a rack can lie up to about half a
   meter off its place in the game. Its size and its crates are not affected.
-- **Three ships still use data from [fleetyards.net](https://fleetyards.net):** the 135c, the 600i Executive Edition and
-  the F7C Hornet Mk II. Their grids, hologram and outline are drafts, and their racks lie in a generated row.
+- **Two ships still use data from [fleetyards.net](https://fleetyards.net):** the 135c and the 600i Executive Edition.
+  Their grids, hologram and outline are drafts, and their racks lie in a generated row.
 
 If a rack lies somewhere else in your ship, it is most likely in the game data itself. Report it (below); we pass it on
-to Motherlode, and the next update brings the fix to everyone.
+to Motherlode, and the next data release brings the fix to everyone.
 
 ### Door limits
 
@@ -80,27 +98,31 @@ up, the ARGO CSV-SM 4 SCU and up. A contract with smaller crates waits:
 ## Ship outlines
 
 The outline under the racks is the top view of the ship's game model, at true size (from Fleetyards' renders for the
-three ships above). These silhouettes are not under SC-CargoPlan's MIT license; see
-[`outlines/NOTICE.md`](https://github.com/MRiediger/sc-cargoplan/blob/main/outlines/NOTICE.md). A ship without an
-outline shows a wedge at the bow instead.
+two ships above). These silhouettes are not under SC-CargoPlan's MIT license; see
+[`NOTICE.md`](https://github.com/MRiediger/sc-cargoplan-shipdata/blob/main/NOTICE.md) of the ship data (also
+`ship-data\NOTICE.md` next to the app). A ship without an outline shows a wedge at the bow instead.
 
 ## Ship holograms
 
-The 3D hologram around the racks (**Backdrop** in the [Preferences](Preferences#ship-view)) is an optional download from
-this project's GitHub release
-[`holo-v3`](https://github.com/MRiediger/sc-cargoplan/releases/tag/holo-v3). The holograms derive from the game models
-(via Motherlode) and may be withdrawn on request; they are not under the MIT license either, see the release's
-`NOTICE.md`.
+The 3D hologram around the racks (**Backdrop** in the [Preferences](Preferences#ship-view)) is an optional download
+from the [data release](https://github.com/MRiediger/sc-cargoplan-shipdata/releases) your ship data come from. The
+holograms derive from the game models (via Motherlode) and may be withdrawn on request; they are not under the MIT
+license either, see [`NOTICE.md`](https://github.com/MRiediger/sc-cargoplan-shipdata/blob/main/NOTICE.md).
 
-- One file per ship, about 0.3 MB, is downloaded from github.com when you pick the ship. The app asks for the list of
-  holograms at most once a day. Nothing else is sent.
-- **Download ship holograms** off (Preferences, **Ship view**) means no hologram downloads at all; the update check
-  has its own switch ([Updates](Updates#what-it-sends)). Holograms already
-  downloaded stay in `%LocalAppData%\SC-CargoPlan\holo\holo-v3\`.
-- **Coming from an older version:** v0.5.1 reads the holograms of game build 4.10.3 (new: Galaxy, Liberator,
-  Retaliator), so each ship downloads its hologram once more when first shown. The overlay says so once:
-  `Ship holograms updated to match the new rack data – each ship re-downloads when first shown`. The old holograms
-  (`holo\holo-v2`, or `holo\holo-v1` from v0.1 and v0.2) are deleted.
+- One file per ship, about 0.3 MB, is downloaded from GitHub when you pick the ship. The list of holograms comes with
+  the ship data, so nothing else is asked for and nothing else is sent.
+- **Download ship holograms** off (Preferences, **Ship view**) means no hologram downloads at all; the update check and
+  the ship data check have their own switches ([Updates](Updates#what-it-sends)). Holograms already downloaded stay in
+  `%LocalAppData%\SC-CargoPlan\holo\<ship data>\`, e.g. `holo\ships-2026.11.1\`.
+- **New ship data, new holograms:** each data release brings its own; after a ship data update each ship downloads its
+  hologram once more when first shown, and the old folder is deleted.
+- **Coming from v0.5.x:** the holograms of `holo\holo-v3` are deleted once, and the overlay says so:
+  `Ship holograms updated to match the new rack data – each ship re-downloads when first shown`.
+- **Holograms withdrawn:** if a data release offers no holograms, every ship shows its outline, and the Preferences say
+  so under **Download ship holograms** (`Holograms: not offered by ship data …`).
+- **Old ship data:** only the last two data releases keep their holograms on GitHub. If you run on older ship data
+  (updates skipped, or the check off), a ship whose hologram you haven't downloaded yet shows its outline. Update the
+  ship data to get it back.
 - Until a hologram is there, and when it can't be fetched, the outline shows. The first failure of a run says why in an
   amber line: `Ship hologram not available: no answer from github.com within 5 s – showing the outline`.
 
@@ -112,7 +134,10 @@ rack, a crate that fits in the game but not in the plan):
 1. Note the ship, the rack number and what differs. A screenshot of the hold in the hangar and one of the overlay help.
 2. Open a [ship correction](https://github.com/MRiediger/sc-cargoplan/issues/new?template=ship-correction.yml) (needs a
    GitHub account) and fill in the form: the ship as the list names it, the rack, what is wrong (place, size, stacking
-   direction or door limit), the screenshots and the Star Citizen version.
+   direction or door limit), the screenshots and the Star Citizen version. An issue in
+   [sc-cargoplan-shipdata](https://github.com/MRiediger/sc-cargoplan-shipdata/issues) works too.
+3. We check it and pass a game-data error on to Motherlode; the next data release brings the fix to everyone.
 
-Can write JSON? A ship is one file in the `ships` folder; a pull request with the corrected file is even better, see
-[CONTRIBUTING.md](https://github.com/MRiediger/sc-cargoplan/blob/main/CONTRIBUTING.md#contribute-a-ship).
+Can write JSON? A ship is one file in the `ships` folder of
+[sc-cargoplan-shipdata](https://github.com/MRiediger/sc-cargoplan-shipdata); a pull request there with the corrected file
+is even better, see [CONTRIBUTING.md](https://github.com/MRiediger/sc-cargoplan/blob/main/CONTRIBUTING.md#contribute-a-ship).

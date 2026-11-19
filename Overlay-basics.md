@@ -56,6 +56,17 @@ than every ship name with its short numbers needs.
 
 The **X** closes SC-CargoPlan at once, without asking. Plan, ticks, position and look are saved before it closes.
 
+## Update lines at the bottom
+
+At the bottom of the overlay, up to two lines offer something new, each with **Update** and **Skip this version**:
+
+- `Update available · v0.6.1`: a new version of CargoPlan (see [Updates](Updates)).
+- `Ship data update available · 2026.12`: new ship data, without a new version (see [Updates › Ship data](Updates#ship-data)).
+
+When both come, the ship data line stands below the update line. While the overlay is locked, the lines show only
+their text; unlock it to click. A line goes when you skip it; after **Update** CargoPlan restarts with your plan and
+ticks.
+
 ## Lock and click-through
 
 ### By itself

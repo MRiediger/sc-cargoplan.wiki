@@ -10,9 +10,10 @@ Here is what SC-CargoPlan does technically:
 - When you press the scan key (F3) it copies the contract area of the Star Citizen window from the screen, like a
   screenshot, and reads the text with its own OCR. The picture stays on your PC (see [Scanning contracts](Scanning-contracts)).
 - It reads no other program's data.
-- It goes online for two things, both to github.com and each with its own switch: the optional download of ship
-  holograms (see [Ships and cargo grids](Ships-and-cargo-grids#ship-holograms)) and, once per start, the check for a
-  new version (see [Updates](Updates#what-it-sends)). Nothing about you or your PC is sent.
+- It goes online for three things, all downloads from GitHub and each with its own switch: once per start the check
+  for a new version, once per start the check for new ship data, and the optional download of ship holograms. GitHub
+  sees your IP address and the User-Agent, as with any download; nothing else is sent (see
+  [Updates › What it sends](Updates#what-it-sends)).
 
 ## Does it know which crate belongs where?
 
@@ -37,8 +38,9 @@ No, not since v0.4.0. If it still runs, it reacts to F3 too; close it or give th
 
 ## My ship isn't in the list.
 
-The list holds every ship the game files give a cargo grid for, plus three from Fleetyards. A ship without one can't be
-planned yet. Ask for it with
+The list holds every ship the game files give a cargo grid for, plus two from Fleetyards. New ships come with the next
+monthly ship data release, without a new version (see [Ships and cargo grids](Ships-and-cargo-grids#ship-data-updates)).
+A ship without a cargo grid can't be planned yet. Ask for it with
 a [ship request](https://github.com/MRiediger/sc-cargoplan/issues/new?template=ship.yml).
 
 ## The racks don't match my ship.
