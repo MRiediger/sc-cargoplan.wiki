@@ -33,7 +33,8 @@ where its crates are collected:
 ![Two scanned contracts in the legend, the second updated after accepting](media/legend-scan-headers.png)
 <!-- SHOT: E7 -->
 
-Missions stand in the order their destinations first appear.
+Missions stand in the order you scanned them, the latest at the bottom; missions you typed in the editor stand behind
+the scanned ones. Re-plan, ticks, undo and a restart keep the order.
 
 ## Planned, loaded, delivered
 
