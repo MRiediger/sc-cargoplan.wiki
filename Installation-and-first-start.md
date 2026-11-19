@@ -5,7 +5,8 @@ network either: the ship data are in the ZIP, and going online for updates and h
 ## Install
 
 1. Download `SC-CargoPlan-v<version>-win-x64.zip` from the
-   [latest release](https://github.com/MRiediger/sc-cargoplan/releases/latest).
+   [latest release](https://github.com/MRiediger/sc-cargoplan/releases/latest). Also on
+   [Nexus Mods](https://www.nexusmods.com/starcitizen/mods/52) – the same ZIP; updates still come from GitHub.
 2. Right-click the ZIP → **Extract All** into a **new** folder; Windows suggests one named like the ZIP. Pick a folder
    you can write to, such as one in `Documents`, not `Program Files` (see [Updates](Updates#a-folder-below-program-files)).
    The ZIP has no folder of its own, so never extract it over an older version.
