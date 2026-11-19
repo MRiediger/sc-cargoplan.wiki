@@ -99,18 +99,33 @@ The stop colors are the [Okabe-Ito palette](https://jfly.uni-koeln.de/color/) an
 - **Backdrop**: **Outline** (the default), **Hologram – shaded**, **Hologram – flat**, **Hologram – hidden line**, or
   **None** (the racks only, without any mark of the bow). The hologram is true to scale, so the crates come out
   smaller than with the outline.
-- **Hologram opacity** (10–100 %, default 40 %), for the three hologram looks.
+- **Hologram opacity** (1–100 %, default 40 %), for the three hologram looks.
 - **Hull color** for the shaded and flat looks, **Edge color** for the hidden-line look.
 - **Max zoom per cell** (40–240 px, default 160): how far the wheel zooms in, as the size of one cell (1 SCU) at the
   middle of the view; nearer cells look larger. A large ship zooms in as far as a small one.
-- **Download ship holograms**: see [Ships and cargo grids](Ships-and-cargo-grids#ship-holograms). **Reset to defaults**
-  leaves this switch as it is; its tooltip says so: "Reset the view settings to defaults. Download ship holograms stays
-  as it is."
+- **Download ship holograms** (on by default): one file per ship from the data release your ship data come from, when
+  you pick a ship with a hologram look; off means no hologram downloads at all, holograms already downloaded still show.
+  See [Ships and cargo grids](Ships-and-cargo-grids#ship-holograms). **Reset to defaults** leaves this switch as it is;
+  its tooltip says so: "Reset the view settings to defaults. Download ship holograms stays as it is."
+- Under the switch, only when it applies: `Holograms: not offered by ship data 2026.12` (the data release has no
+  holograms, for example because they were withdrawn; every ship shows its outline) or
+  `Holograms: ship data 2026.12 needs a newer app (hologram format 3)` (update CargoPlan to see them).
 
 ### Updates
 
 **Check for updates on startup** (on by default), a skipped version with **Clear**, and **Check now**. See
 [Updates](Updates#settings--updates).
+
+### Ship data
+
+- `In use: 2026.11.1 (built in)`: the ship data the overlay runs on, from its ZIP, or `(downloaded)` after a ship data
+  update.
+- **Check for ship data updates on startup** (on by default): off means CargoPlan never asks for new ship data on its
+  own.
+- `Skipped: 2026.12` with **Clear**: shows only after you skipped a data release. **Clear** offers it again.
+- **Check now** asks right away, also with the switch off; one found shows at the bottom of the overlay.
+
+See [Updates › Ship data](Updates#ship-data) and [Ships and cargo grids](Ships-and-cargo-grids#ship-data-updates).
 
 ### Tool windows
 

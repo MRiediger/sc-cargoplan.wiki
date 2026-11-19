@@ -52,7 +52,7 @@ file as it was before the first change of the last run.
 
 ## A rack looks wrong
 
-The racks come from the game files, and a wrong place is most likely in the game data itself; three ships are still
+The racks come from the game files, and a wrong place is most likely in the game data itself; two ships are still
 drafts from Fleetyards. See [Ships and cargo grids](Ships-and-cargo-grids#ship-data) and
 [report it](Ships-and-cargo-grids#wrong-grid-how-to-report-it).
 
@@ -70,7 +70,7 @@ Updating itself is new in v0.5.0 (see [Updates](Updates)):
 
 - **Going back to v0.4.0** after v0.5.0 saved your settings: v0.4.0 starts with default settings and says so. To keep
   yours, close the overlay first, open `%LocalAppData%\SC-CargoPlan\settings.json` and delete the `"updates": { … }`
-  block at its end and the comma at the end of the line before it.
+  block (and `"shipData": { … }`, if there) and the comma at the end of the line before each.
 - **A folder below `Program Files`:** the update asks Windows for administrator rights. After the swap CargoPlan runs as
   before, not as administrator. Say No and the old version comes back with `Update failed · cancelled`; **Retry** asks
   again without downloading again.
@@ -83,17 +83,26 @@ Updating itself is new in v0.5.0 (see [Updates](Updates)):
 - **Locked overlay:** the update line shows only its text while the overlay is locked, also while the game has the
   mouse. Unlock it to click **Update**, **Retry** or **Skip this version**.
 - **Rows in the editor you haven't planned** are lost when you click **Update**, as when you close CargoPlan.
-- **Files you changed in the program folder** (for example a ship file in `current\ships`) are replaced by an update.
+- **Files you changed in the program folder** (for example a ship file in `current\ship-data`) are replaced by an update.
+
+Ship data update themselves since v0.6.0 (see [Updates › Ship data](Updates#ship-data)):
+
+- **Going back to v0.5.x** after v0.6.0 saved your settings: v0.5.x starts with default settings and says so. To keep
+  yours, close the overlay first, open `%LocalAppData%\SC-CargoPlan\settings.json` and delete the `"shipData": { … }`
+  block and the comma at the end of the line before it. v0.5.x also downloads its holograms again.
+- **Old ship data lose their holograms:** only the last two data releases keep their holograms on GitHub. If you skip
+  ship data updates for months, or switch the check off, ships whose hologram you haven't downloaded yet show their
+  outline. **Update** the ship data (bottom line, or **Check now** in the settings) to get them back.
+- **Rows in the editor you haven't planned** are lost with a ship data update too, as when you close CargoPlan.
 
 Everything else:
 
 - **Racks are placed to the nearest whole crate cell:** a rack can sit up to about half a meter off its place in the game.
   Its size and the crates in it are not affected.
-- **Three ships are drafts:** the 135c, the 600i Executive Edition and the F7C Hornet Mk II still use Fleetyards data;
-  their racks lie in a generated row, not where they are in the ship.
+- **Two ships are drafts:** the 135c and the 600i Executive Edition still use Fleetyards data; their racks lie in a
+  generated row, not where they are in the ship.
 - **Door limits:** the game files describe the hold, not its door, so some racks may have a door limit the app doesn't
   know. A contract can then be planned with crates the door doesn't take.
-- **The Retaliator is not included.**
 - **Small crates on large ships:** in the default overlay size the crates of a C2 or a Hull C are small. Make the
   overlay larger or zoom in.
 - **Very large ships zoomed in all the way** (such as the Hull C): the camera can stand among the racks, and parts close

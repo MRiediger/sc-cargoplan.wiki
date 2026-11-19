@@ -1,5 +1,6 @@
 From v0.5.0 on, SC-CargoPlan updates itself from its GitHub releases. Coming from v0.4.0 or older, get v0.5.0 by hand
-once: [Installation › Coming from v0.4.0](Installation-and-first-start#coming-from-v040-or-older).
+once: [Installation › Coming from v0.4.0](Installation-and-first-start#coming-from-v040-or-older). From v0.6.0 on, its
+ship data update themselves too, without a new version: [Ship data](#ship-data).
 
 ## How it works
 
@@ -39,9 +40,18 @@ shows nothing; you just aren't told about a new version this time.
 
 ## What it sends
 
-One request per check to the release list of this project on GitHub. Nothing about you or your PC is sent. With
-**Check for updates on startup** off, CargoPlan makes no request until you click **Check now**. The other network access,
-ship holograms, has its own switch: [Ships and cargo grids](Ships-and-cargo-grids#ship-holograms).
+CargoPlan makes three kinds of requests, all of them downloads (GET) from GitHub, without an account or a token. As with
+any download, GitHub sees your IP address and the User-Agent: `SC-CargoPlan/<version>` for ship data and holograms,
+`Velopack/<version>` (the update tool) for the update check. Nothing else is sent. Each has its own switch:
+
+| Request | When | Switch |
+|---|---|---|
+| Update check: the release list of this project | once per start; the new version only on **Update** | **Updates › Check for updates on startup** |
+| Ship data check: `manifest.json` of the latest data release, about 130 KB | once per start; `ships.zip` (about 100 KB) only on **Update** | **Ship data › Check for ship data updates on startup** |
+| Ship holograms: one file per ship, about 0.3 MB | when you pick a ship while a hologram look is on | **Ship view › Download ship holograms** ([more](Ships-and-cargo-grids#ship-holograms)) |
+
+With a switch off, CargoPlan makes no such request on its own; **Check now** still asks once when you click it. Without
+a network CargoPlan works as before.
 
 ## When an update fails
 
@@ -65,6 +75,37 @@ folder of your own, such as `Documents`.
 
 The first update after you extracted a ZIP downloads the whole version, about 90 MB. After that, a small update package
 is enough if you are exactly one version behind; otherwise CargoPlan downloads the whole version again.
+
+## Ship data
+
+The ships CargoPlan knows come as data releases of their own, from
+[sc-cargoplan-shipdata](https://github.com/MRiediger/sc-cargoplan-shipdata), rebuilt once a month
+([Ships and cargo grids › Ship data updates](Ships-and-cargo-grids#ship-data-updates)). The ZIP brings the data of its
+day; newer ones come like a new version:
+
+- Once per start, after the update check, CargoPlan asks for the latest data release. If it is newer than yours, a
+  second bottom line says `Ship data update available · 2026.12`, below the update line when both come.
+- **Update:** `Downloading ship data`, then `Ship data updated · restarting`. CargoPlan restarts with the new ships;
+  plan, ticks and view stay. No administrator prompt: the data go to `%LocalAppData%\SC-CargoPlan\ships`.
+- **Skip this version** hides that data release; a newer one is offered again.
+- A data release made for a newer CargoPlan isn't offered; instead the overlay says
+  `Ship data 2026.12 needs an app update`. Update CargoPlan first.
+- Downloaded ship data that can't be read never stop CargoPlan: it says
+  `Downloaded ship data 2026.12 not loaded – using the built-in 2026.11.1.` and runs on the data in its ZIP.
+
+In the settings, section **Ship data** ([Preferences › Ship data](Preferences#ship-data)): **Check now** says
+`Up to date · 2026.11.1`, `Ship data update available: 2026.12`, `2026.12 is skipped` or
+`Check failed · see cargoplan.log`.
+
+When a ship data update fails, the line says `Ship data update failed · <reason>` with **Retry**; your ship data stay
+as they were.
+
+| Reason | What to do |
+|---|---|
+| `no network` | Check your connection, then **Retry**. |
+| `download damaged` | A file didn't match its checksum. **Retry**; if it stays, [report a bug](Troubleshooting#report-a-bug). |
+| `folder not writable` | `%LocalAppData%\SC-CargoPlan` can't be written. Check its permissions or your virus scanner. |
+| `see cargoplan.log` | Something else. **Retry** later; if it stays, [report a bug](Troubleshooting#report-a-bug). |
 
 ## For bug reports
 

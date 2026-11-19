@@ -1,4 +1,6 @@
-SC-CargoPlan needs nothing installed: .NET comes with it. Windows 10/11 x64 (tested on Windows 11).
+SC-CargoPlan needs nothing installed: .NET comes with it. Windows 10/11 x64 (tested on Windows 11). It needs no
+network either: the ship data are in the ZIP, and going online for updates and holograms is optional (see
+[Updates › What it sends](Updates#what-it-sends)).
 
 ## Install
 
@@ -33,14 +35,19 @@ $zip = Get-Item .\SC-CargoPlan-*.zip; (Get-FileHash $zip).Hash -eq (Get-Content 
 |---|---|
 | `SC-CargoPlan.exe` | Starts CargoPlan. Start switches go here too, e.g. `SC-CargoPlan.exe --keep-scans`. |
 | `Update.exe` | Swaps CargoPlan for a new version. |
-| `current\` | The app itself, the ship files and the command-line tool `CargoPlan.Cli.exe`. An update replaces all of it. |
+| `current\` | The app itself, the ship data it came with (`ship-data\`) and the command-line tool `CargoPlan.Cli.exe`. An update replaces all of it. |
 | `packages\` | Appears after the first update: the downloaded version. |
 
 ### Update
 
-CargoPlan updates itself: once per start it checks GitHub and offers a new version at the bottom of the overlay. See
-[Updates](Updates). Your settings and your plan stay: they don't live in the program folder (see
+CargoPlan updates itself: once per start it checks GitHub and offers a new version at the bottom of the overlay, and
+below it newer ship data, when there are any (see [Overlay basics › Update lines](Overlay-basics#update-lines-at-the-bottom)
+and [Updates](Updates)). Your settings and your plan stay: they don't live in the program folder (see
 [Where your data lives](#where-your-data-lives)).
+
+**Going back to v0.5.x** after v0.6.0 saved your settings: v0.5.x starts with default settings and says so. To keep
+yours, close the overlay first, open `%LocalAppData%\SC-CargoPlan\settings.json` and delete the `"shipData": { … }`
+block and the comma at the end of the line before it. v0.5.x downloads its holograms again.
 
 ### Uninstall
 
@@ -79,8 +86,8 @@ v0.4.0 and older can't update themselves, so get the new version by hand once:
    new one. The taskbar groups CargoPlan anew.
 
 From then on CargoPlan updates itself ([Updates](Updates)). **Going back to v0.4.0:** it starts with default settings
-and says so. To keep yours, close the overlay first, open `settings.json` and delete the `"updates": { … }` block at
-its end and the comma at the end of the line before it.
+and says so. To keep yours, close the overlay first, open `settings.json` and delete the `"updates": { … }` and
+`"shipData": { … }` blocks and the comma at the end of the line before each.
 
 Coming from v0.3.x, read the next section too.
 
@@ -108,10 +115,11 @@ Everything is in `%LocalAppData%\SC-CargoPlan\` and is saved as soon as somethin
 
 | File | What | Deleting it (overlay closed) |
 |---|---|---|
-| `settings.json` | Overlay position and size, your ship and the recent ships, the look, legend layout, ship view backdrop and zoom limit, each ship's view, hotkeys, tool window theme, hologram download switch, update check and a skipped version | Everything back to the defaults, F3 as the only hotkey. Your plan stays. |
+| `settings.json` | Overlay position and size, your ship and the recent ships, the look, legend layout, ship view backdrop and zoom limit, each ship's view, hotkeys, tool window theme, hologram download switch, update check and a skipped version, ship data check and a skipped data release | Everything back to the defaults, F3 as the only hotkey. Your plan stays. |
 | `settings.json.bak` | `settings.json` as it was before the first change of this run | Nothing happens; it is written again at the next change. |
 | `plan.json` | Your current plan: missions, which crate lies where, loaded and delivered marks | The overlay starts without a plan. Your settings stay. |
-| `holo\holo-v3\` | Ship holograms you downloaded | Downloaded again when you pick the ship, if downloads are on. |
+| `ships\ships-2026.12\` | Ship data from a ship data update (older ones are deleted at the start) | The overlay runs on the ship data of its ZIP and offers the newer ones again. |
+| `holo\ships-2026.11.1\` | Ship holograms you downloaded, in a folder named after the ship data in use; another one is deleted | Downloaded again when you pick the ship, if downloads are on. |
 
 If a file can't be read, the overlay starts without it and says so in an amber line at the bottom. A single setting
 out of range is corrected on its own and named in that line; the rest of `settings.json` applies. A broken file is not
