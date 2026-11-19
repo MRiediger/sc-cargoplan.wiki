@@ -138,6 +138,6 @@ rack, a crate that fits in the game but not in the plan):
    [sc-cargoplan-shipdata](https://github.com/MRiediger/sc-cargoplan-shipdata/issues) works too.
 3. We check it and pass a game-data error on to Motherlode; the next data release brings the fix to everyone.
 
-Can write JSON? A ship is one file in the `ships` folder of
-[sc-cargoplan-shipdata](https://github.com/MRiediger/sc-cargoplan-shipdata); a pull request there with the corrected file
-is even better, see [CONTRIBUTING.md](https://github.com/MRiediger/sc-cargoplan/blob/main/CONTRIBUTING.md#contribute-a-ship).
+The ship files are rebuilt each month from the game files, so a hand-edited file would be overwritten: they take no pull
+requests, an issue is the way. A ship that isn't in the list yet: open a
+[ship request](https://github.com/MRiediger/sc-cargoplan/issues/new?template=ship.yml), and we pass it on to Motherlode.
