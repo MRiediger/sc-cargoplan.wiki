@@ -126,8 +126,10 @@ If they don't fit, the plan makes room in this order, and the last two steps say
 3. The smallest destinations share a block (`Rack 1: Melodic Fields shares a section with Faithful Dream`).
 4. If that still doesn't work, the rack lies as with **None** (`Rack 1: sections don't fit – laid as with None`).
 
-A scanned contract moves nothing already planned. It goes into its destination's block, or a new block
-behind the last one. If it can't, it lies in free cells and a line says so:
+A scanned contract for a destination that already has a block lays that block anew with the new crates, so it stays
+closed; a block it shares with another destination is laid anew whole. Other blocks don't move, and neither does a crate
+ticked **loaded** or **delivered**: if those leave a gap, a line says so (`Rack 1: Riker has a gap – loaded crates`).
+A new destination gets a new block behind the last one. If it can't, it lies in free cells and a line says so:
 `Rack 1: Riker placed outside sections (capacity)` or `Rack 1: Riker: no free section – Re-plan`. **Re-plan** builds the
 blocks anew; a contract can also wait until then, because the gaps split up the free room. Blocks are no lock: move any
 crate wherever you want, which clears a line about its destination.
