@@ -166,7 +166,7 @@ its outer edge inwards. On an odd width, like the Asgard's five cells, the middl
 - On ships without racks on both sides, sides decide only where crates lie in a rack, never which rack or whether a
   contract fits: the plan is the same as with **None** but for the cells.
 - A rack under four cells wide, or one that stacks sideways like the Hull A's plates, keeps its whole width
-  (`Rack 1: lanes need a rack at least 4 wide`).
+  (`Rack 1: lanes need a rack at least 4 wide`); on ships with racks on both sides that goes without saying.
 - Moving a crate by hand ignores the sides, as it ignores blocks.
 
 ## Re-plan
