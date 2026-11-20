@@ -105,7 +105,7 @@ Closing the editor without **Plan** throws away your changes to the rows, not yo
 
 ## Layout
 
-The **Layout** line above **Plan** decides how crates lie in a rack. All four take effect when you press **Plan** and
+The **Layout** line above **Plan** decides how crates lie in a rack. All six take effect when you press **Plan** and
 are saved with the plan. **Discard plan** and **Clear rows** keep them.
 
 - **Fill order:** which end of each rack the crates start from: **Bow first** or **Stern first**.
@@ -117,6 +117,10 @@ are saved with the plan. **Discard plan** and **Clear rows** keep them.
   along the rack, with **Crosswise** across it; a rack that stacks sideways runs them along its length.
 - **Section gap:** **None**, **1 row** or **2 rows** left empty between blocks, so you can get at the crates with the
   tractor beam. Only with **By destination**.
+- **Sides:** **None**, **Port first** or **Starboard first**. With a side chosen, each rack's width splits into two
+  halves, and one half fills completely before the other, see [Sides](#sides).
+- **Side overflow:** **Cross over** or **Wait**, with a side and **By destination**: what happens to a destination that
+  doesn't fit the rest of the first half.
 
 The cargo always comes first: blocks never make a contract wait in a **Plan** or a **Re-plan**, and they change no rack.
 If they don't fit, the plan makes room in this order, and the last two steps say so:
@@ -133,6 +137,28 @@ A new destination gets a new block behind the last one. If it can't, it lies in 
 `Rack 1: Riker placed outside sections (capacity)` or `Rack 1: Riker: no free section – Re-plan`. **Re-plan** builds the
 blocks anew; a contract can also wait until then, because the gaps split up the free room. Blocks are no lock: move any
 crate wherever you want, which clears a line about its destination.
+
+### Sides
+
+For flat cargo decks like the RAFT's, the Perseus's or the C2's: load one side full first, then the other. With
+**Port first** the port half of each rack fills completely, both layers, before any crate goes to the starboard half;
+**Starboard first** is the mirror image. Each half fills like a rack of its own, with **Fill order** and **Rows**, from
+its outer edge inwards. On an odd width, like the Asgard's five cells, the middle column comes last and takes only
+1 SCU crates and 2s lying lengthwise. No crate ever lies across the middle line.
+
+- With **By destination** the blocks line up on the first side in the order of the legend, then on the second. A gap
+  lies between blocks of one side, not at the start of the second.
+- **Cross over:** a destination that doesn't fit the rest of the first side continues on the second, each part a block
+  of its own. **Wait:** every destination lies whole on one side, in the first that has room, so a small one can still
+  go back to the first side. One that fits neither side waits, even if there are free cells, and a line says so
+  (`Rack 1: lanes full – a mission waits (side overflow off)`).
+- Sides decide only where crates lie in a rack, never which rack or whether a contract fits: the plan is the same as
+  with **None** but for the cells.
+- A rack under four cells wide, or one that stacks sideways like the Hull A's plates, keeps its whole width
+  (`Rack 1: lanes need a rack at least 4 wide`). On ships with racks on both sides, like the Carrack or the Hull B,
+  each rack splits on its own; filling the port racks before the starboard ones comes later
+  (`lanes apply per rack – side-first rack order is not available yet`).
+- Moving a crate by hand ignores the sides, as it ignores blocks.
 
 ## Re-plan
 
@@ -172,17 +198,19 @@ The amber line says `Plan discarded – scan your contracts to plan them again.`
 ![Importing the test plan and pressing Plan](media/editor-import-plan.gif)
 <!-- SHOT: D6 -->
 
-A mission file is plain JSON you can also write by hand. Export writes `"schemaVersion": 4` and the layout; importing a
-file that names any of it sets it. Schema 3 files still import; schema 1 and 2 are refused. Every field:
+A mission file is plain JSON you can also write by hand. Export writes `"schemaVersion": 5` and the layout; importing a
+file that names any of it sets it. Schema 3 and 4 files still import; schema 1 and 2 are refused. Every field:
 [mission file format](https://github.com/MRiediger/sc-cargoplan/blob/main/docs/mission-format.md).
 
 ```json
 {
-  "schemaVersion": 4,
+  "schemaVersion": 5,
   "fillOrder": "bowFirst",
   "fillRows": "lengthwise",
   "grouping": "none",
   "sectionGap": 0,
+  "sides": "none",
+  "sideOverflow": true,
   "stops": [
     {
       "destination": "Everus Harbor",
