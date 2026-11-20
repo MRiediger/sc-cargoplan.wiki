@@ -117,8 +117,9 @@ are saved with the plan. **Discard plan** and **Clear rows** keep them.
   along the rack, with **Crosswise** across it; a rack that stacks sideways runs them along its length.
 - **Section gap:** **None**, **1 row** or **2 rows** left empty between blocks, so you can get at the crates with the
   tractor beam. Only with **By destination**.
-- **Sides:** **None**, **Port first** or **Starboard first**. With a side chosen, each rack's width splits into two
-  halves, and one half fills completely before the other, see [Sides](#sides).
+- **Sides:** **None**, **Port first** or **Starboard first**. With a side chosen, the racks of that side fill first on
+  ships with racks left and right, and each rack's width splits into two halves, one filled before the other, see
+  [Sides](#sides).
 - **Side overflow:** **Cross over** or **Wait**, with a side and **By destination**: what happens to a destination that
   doesn't fit the rest of the first half.
 
@@ -156,12 +157,16 @@ its outer edge inwards. On an odd width, like the Asgard's five cells, the middl
   it on one side or lets it wait.
 - Blocks take whole rows, and crates over 1 SCU are two cells long, so rows fill in pairs: on the RAFT two contracts of
   40 SCU take all 12 rows of the port side, and a third goes to starboard whole although single cells are still free.
-- Sides decide only where crates lie in a rack, never which rack or whether a contract fits: the plan is the same as
-  with **None** but for the cells.
+- **Racks by side:** on ships with racks left and right, like the Hull B, the Hull A, the Carrack or the Hermes, every
+  rack of the first side fills before a rack of the other; racks across the middle line come last. Contracts take the
+  sides in the order of the legend, and **Cross over** and **Wait** work between the sides as within a rack. With
+  **Wait**, a contract that fits neither side whole waits (`Rack 3: sides full – a mission waits (side overflow off)`),
+  unless some of it is already loaded (`Rack 3: Riker crosses sides – side overflow off`). Within a side the racks fill
+  as with **None**, and a rack wide enough still splits into its two halves.
+- On ships without racks on both sides, sides decide only where crates lie in a rack, never which rack or whether a
+  contract fits: the plan is the same as with **None** but for the cells.
 - A rack under four cells wide, or one that stacks sideways like the Hull A's plates, keeps its whole width
-  (`Rack 1: lanes need a rack at least 4 wide`). On ships with racks on both sides, like the Carrack or the Hull B,
-  each rack splits on its own; filling the port racks before the starboard ones comes later
-  (`lanes apply per rack – side-first rack order is not available yet`).
+  (`Rack 1: lanes need a rack at least 4 wide`).
 - Moving a crate by hand ignores the sides, as it ignores blocks.
 
 ## Re-plan
