@@ -151,7 +151,11 @@ its outer edge inwards. On an odd width, like the Asgard's five cells, the middl
 - **Cross over:** a destination that doesn't fit the rest of the first side continues on the second, each part a block
   of its own. **Wait:** every destination lies whole on one side, in the first that has room, so a small one can still
   go back to the first side. One that fits neither side waits, even if there are free cells, and a line says so
-  (`Rack 1: lanes full – a mission waits (side overflow off)`).
+  (`Rack 1: lanes full – a mission waits (side overflow off)`). A contract you scan with **Wait** that fits no side
+  whole still comes in, outside the blocks (`placed outside sections (capacity)`); the next **Plan** or **Re-plan** puts
+  it on one side or lets it wait.
+- Blocks take whole rows, and crates over 1 SCU are two cells long, so rows fill in pairs: on the RAFT two contracts of
+  40 SCU take all 12 rows of the port side, and a third goes to starboard whole although single cells are still free.
 - Sides decide only where crates lie in a rack, never which rack or whether a contract fits: the plan is the same as
   with **None** but for the cells.
 - A rack under four cells wide, or one that stacks sideways like the Hull A's plates, keeps its whole width
