@@ -85,6 +85,13 @@ Updating itself is new in v0.5.0 (see [Updates](Updates)):
 - **Rows in the editor you haven't planned** are lost when you click **Update**, as when you close CargoPlan.
 - **Files you changed in the program folder** (for example a ship file in `current\ship-data`) are replaced by an update.
 
+Plan files are schema 11 since v0.7.0 (see [Installation › Coming from v0.6.0](Installation-and-first-start#coming-from-v060)):
+
+- **Going back to v0.6.0** after v0.7.0: v0.6.0 can't read the plan and starts without one
+  (`Plan not loaded (…). The next save keeps the file aside, it is never overwritten.`); the first change keeps the file
+  as `plan.json.unreadable-<date>-<time>`. Back on v0.7.0, close the overlay and rename that file to `plan.json`, or
+  copy `plan.json` before you go back. v0.6.0 refuses mission files of schema 5.
+
 Ship data update themselves since v0.6.0 (see [Updates › Ship data](Updates#ship-data)):
 
 - **Going back to v0.5.x** after v0.6.0 saved your settings: v0.5.x starts with default settings and says so. To keep

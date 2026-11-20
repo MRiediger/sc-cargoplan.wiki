@@ -50,6 +50,9 @@ and [Updates](Updates)). Your settings and your plan stay: they don't live in th
 yours, close the overlay first, open `%LocalAppData%\SC-CargoPlan\settings.json` and delete the `"shipData": { … }`
 block and the comma at the end of the line before it. v0.5.x downloads its holograms again.
 
+**Going back to v0.6.0** after v0.7.0: v0.6.0 can't read the plan file of v0.7.0, see
+[Coming from v0.6.0](#coming-from-v060).
+
 ### Uninstall
 
 Close the overlay and delete the CargoPlan folder. To remove your settings and plan too, delete
@@ -72,6 +75,22 @@ The overlay shows your ship with empty racks, the line **No plan. Open the edito
    [Ships and cargo grids](Ships-and-cargo-grids)).
 2. Open a contract in the mobiGlas and press **F3** (see [Scanning contracts](Scanning-contracts)), or click
    **Open editor** and type your contracts (see [Plan and editor](Plan-and-editor)).
+
+### Coming from v0.6.0
+
+Click **Update** in the bottom line (see [Updates](Updates)); your plan, ticks and settings stay.
+
+- **Plan file:** v0.7.0 reads `plan.json` and saves it as schema 11 right after loading, with two new layout fields,
+  `sides` and `sideOverflow`. A plan from v0.6.0 gets **None** and **Cross over**, so it lies as before until you pick
+  a side (see [Plan and editor › Sides](Plan-and-editor#sides)).
+- **Mission files** you export are schema 5 now; schema 3 and 4 files still import.
+- **Legend:** missions stand in the order you scanned them, the latest at the bottom.
+- **Going back to v0.6.0:** v0.6.0 can't read a schema 11 `plan.json`. It starts without a plan and says
+  `Plan not loaded (…). The next save keeps the file aside, it is never overwritten.`; the first change keeps the file
+  as `plan.json.unreadable-<date>-<time>` next to it. Back on v0.7.0, close the overlay and rename that file to
+  `plan.json`. Simpler: copy `%LocalAppData%\SC-CargoPlan\plan.json` before you go back, or start the old version with
+  a data folder of its own (`SC-CargoPlan.exe --data-dir <full path>`). v0.6.0 refuses mission files of schema 5.
+  Settings stay readable both ways.
 
 ### Coming from v0.4.0 or older
 

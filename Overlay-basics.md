@@ -60,7 +60,7 @@ The **X** closes SC-CargoPlan at once, without asking. Plan, ticks, position and
 
 At the bottom of the overlay, up to two lines offer something new, each with **Update** and **Skip this version**:
 
-- `Update available · v0.6.1`: a new version of CargoPlan (see [Updates](Updates)).
+- `Update available · v0.7.1`: a new version of CargoPlan (see [Updates](Updates)).
 - `Ship data update available · 2026.12`: new ship data, without a new version (see [Updates › Ship data](Updates#ship-data)).
 
 When both come, the ship data line stands below the update line. While the overlay is locked, the lines show only
