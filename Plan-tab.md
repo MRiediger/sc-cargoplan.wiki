@@ -43,7 +43,8 @@ close CargoPlan. Recipe and Loops plan the stellar contracts; the other areas sh
 
 ## Matrix
 
-<!-- SHOT: P1 – Matrix, Stanton, Stellar, Hull B -->
+![The Plan tab's matrix: Stanton, Stellar, pickups in rows, destinations in columns, each cell contracts and aUEC](media/plan-matrix.png)
+<!-- SHOT: P1 -->
 
 Pickups in the rows, destinations in the columns. Each cell counts the contracts between the two and adds up their
 rewards: `13 · 1.1M`. `●` marks a pair you have seen in your own scans. Hover over a cell (or click it) for its
@@ -56,7 +57,8 @@ templates: title, reward, SCU from–to, and `observed 3× · last 24 Nov` for t
 
 ## Recipe
 
-<!-- SHOT: P2 – Recipe, Everus Harbor, Hull B -->
+![The recipe of Everus Harbor for a MISC Hull B: bulk, direct, small contracts, the ways back and the sum line](media/plan-recipe.png)
+<!-- SHOT: P2 -->
 
 What to take from one hub with your ship at once: the bulk first, then direct contracts, then the small ones, at most 10
 contracts (the game's limit), each checked against your ship with the planner's own packing, at the largest amount
@@ -71,7 +73,8 @@ every contract can roll. Pick the hub with the **Hub** button.
 
 ## Loops
 
-<!-- SHOT: P3 – Loops, Hull B, sorted by ~aUEC/h -->
+![The loop list for a MISC Hull B, sorted by ~aUEC/h: hub rings first, then direct runs](media/plan-loops.png)
+<!-- SHOT: P3 -->
 
 Which loop pays best, also away from where you are. The list compares:
 
@@ -96,7 +99,8 @@ settings, **Use my measured loop times (3+ runs)**.
 
 ## Map
 
-<!-- SHOT: P4 – Map, Stanton, Hull B, Everus Harbor -->
+![The map of Stanton: stations around the star, lines by aUEC and rank, dashed for game data only](https://raw.githubusercontent.com/MRiediger/sc-cargoplan/main/docs/images/plan-map.png)
+<!-- SHOT: P4 -->
 
 The same contracts as the matrix, under the same filters, as lines between places, true to scale around the star; the
 crowded stations near a hub are spread a little. A place is a station or a planet's surface (`Hurston (surface)`, its
@@ -144,7 +148,8 @@ plan still needs says ` · plan: bulk`. **Undo** takes a scan back and opens its
 
 ## The station bar
 
-<!-- SHOT: P5 – Cargo tab with the block Plan and the station bar, Hull B, Everus -->
+![The Cargo tab after Start plan: the station bar at Everus Harbor and the block Plan with its lines](media/plan-cargo-bar.png)
+<!-- SHOT: P5 -->
 
 Above the block, one line for where you are:
 
