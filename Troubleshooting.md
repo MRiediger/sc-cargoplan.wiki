@@ -20,6 +20,13 @@ file as it was before the first change of the last run.
 - **The header buttons are gone.** They hide while the overlay is locked; see
   [Overlay basics](Overlay-basics#lock-and-click-through).
 
+## The game doesn't react to keys
+
+- **You clicked the Plan tab:** while unlocked it takes the keyboard focus, so its scroll bars and the mouse wheel work
+  over the game. Click the game, or switch to **Cargo**, which never takes the focus. Locked, the overlay takes nothing.
+- Scrolling or focus behaves oddly over the game? Start `SC-CargoPlan.exe --log-input`: `cargoplan.log` then records
+  each activation, click and wheel step, which helps a [bug report](#report-a-bug).
+
 ## The overlay doesn't show
 
 - **Exclusive fullscreen** covers every other window. Run Star Citizen in **Borderless**.
@@ -92,6 +99,23 @@ Plan files are schema 11 since v0.7.0 (see [Installation › Coming from v0.6.0]
   as `plan.json.unreadable-<date>-<time>`. Back on v0.7.0, close the overlay and rename that file to `plan.json`, or
   copy `plan.json` before you go back. v0.6.0 refuses mission files of schema 5.
 
+The Plan tab is new in v0.8.0 (see [Plan tab](Plan-tab)):
+
+- **Going back to v0.7.0** after v0.8.0 saved your settings: v0.7.0 starts with default settings and says so
+  (`… The JSON property 'routes' could not be mapped …`). To keep yours, close the overlay first, open
+  `%LocalAppData%\SC-CargoPlan\settings.json` and delete the `"routes": { … }` block and the comma at the end of the
+  line before it. Plan and mission files read in both versions.
+- **Red Wind without reward:** Red Wind templates carry no reward; a Red Wind row shows `– aUEC` until you scan one of
+  its contracts.
+- **Red Wind's regional contracts** in Pyro are not shown yet; the matrix says so under its cells.
+- **Headhunters and CFP** offer twin Red Wind contracts that a scan can't tell apart; both share what you scanned. Pick
+  your side with the faction filter.
+- **The planner assumes every contract exists:** it plans with all templates of the board. Which ones are on the
+  terminal right now, only the terminal shows.
+- **~aUEC/h is an estimate** from your times per landing, crate and long jump, until a loop has three measured rounds.
+- **The Plan tab takes the focus** while unlocked: click the game to give it back (see
+  [The game doesn't react to keys](#the-game-doesnt-react-to-keys)).
+
 Ship data update themselves since v0.6.0 (see [Updates › Ship data](Updates#ship-data)):
 
 - **Going back to v0.5.x** after v0.6.0 saved your settings: v0.5.x starts with default settings and says so. To keep
@@ -132,7 +156,7 @@ Everything else:
 - **CargoPlan's windows blink** briefly during a scan when they lie over the contract.
 - **Memory:** after many scans CargoPlan uses up to about 900 MB. Clear the scan key and the contract reader doesn't
   load at start ([Scanning contracts](Scanning-contracts#the-key)).
-- **Finished contracts stay** until you delete them in the editor or discard the plan.
+- **Finished contracts stay** until you delete them in the editor or discard the cargo.
 - **Undo is not saved:** after a restart there is nothing to undo.
 
 ## Report a bug

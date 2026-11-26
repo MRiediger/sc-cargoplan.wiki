@@ -1,5 +1,6 @@
 The overlay is a normal, borderless window that stays on top of the game. Clicking it doesn't take the focus from
-Star Citizen, so a terminal keeps working while you tick off cargo.
+Star Citizen, so a terminal keeps working while you tick off cargo. The one exception is the [Plan tab](Plan-tab)
+while unlocked: it takes the focus, so its scroll bars work over the game (see [Cargo and Plan](#cargo-and-plan)).
 
 ## The header
 
@@ -56,11 +57,22 @@ than every ship name with its short numbers needs.
 
 The **X** closes SC-CargoPlan at once, without asking. Plan, ticks, position and look are saved before it closes.
 
+## Cargo and Plan
+
+Under the header, the tab strip **Cargo | Plan** switches between the overlay as you know it (ship, crates, legend) and
+the [Plan tab](Plan-tab), which plans a run before you fly it. The selected tab is underlined and kept for the next
+start.
+
+- With **Plan** selected, F3 on an offer only notes the contract for the planner: `Observed (Plan tab): … – cargo
+  unchanged`. Accepted contracts go into the cargo in both tabs.
+- The Plan tab takes the focus while unlocked; click the game to give it back. The Cargo tab never takes it.
+- Locked, the strip stays in view but can't be clicked.
+
 ## Update lines at the bottom
 
 At the bottom of the overlay, up to two lines offer something new, each with **Update** and **Skip this version**:
 
-- `Update available · v0.7.1`: a new version of CargoPlan (see [Updates](Updates)).
+- `Update available · v0.8.1`: a new version of CargoPlan (see [Updates](Updates)).
 - `Ship data update available · 2026.12`: new ship data, without a new version (see [Updates › Ship data](Updates#ship-data)).
 
 When both come, the ship data line stands below the update line. While the overlay is locked, the lines show only
@@ -107,7 +119,7 @@ start too. See [Ship view](Ship-view#turn-zoom-and-move-the-view).
 **Undo** (↶) and **Redo** (↷) in the header, or their hotkeys, go back and forward through your changes to the plan:
 
 - moving crates and legend lines, turning a crate, split and merge
-- **Re-plan**, **Plan** in the editor, **Delete mission**, **Discard plan**
+- **Re-plan**, **Plan** in the editor, **Delete mission**, **Discard cargo**
 - every click that loads, delivers or takes back a delivery
 
 The last 100 changes can be undone. A new change drops what you could redo.
@@ -131,7 +143,7 @@ CargoPlan while the game is in front.
 | **Hide / show overlay** | `toggleOverlay` | `null` | Hides the overlay and brings it back where it was; hidden, it also leaves the taskbar |
 | **Scan contract** | `scanContracts` | `"F3"` | Reads the contract open in the mobiGlas into the plan, like the editor's **Scan** (see [Scanning contracts](Scanning-contracts)) |
 | **Re-plan** | `replan` | `null` | Like ↻, asks first |
-| **Discard plan** | `discardPlan` | `null` | Empties the plan, like the editor's button |
+| **Discard cargo** | `discardPlan` | `null` | Empties the cargo, like the editor's button |
 | **Undo** | `undo` | `null` | Like ↶ |
 | **Redo** | `redo` | `null` | Like ↷ |
 | **Reset view** | `resetView` | `null` | Like the header's **Reset view** |
