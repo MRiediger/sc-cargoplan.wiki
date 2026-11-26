@@ -74,8 +74,14 @@ In `%LocalAppData%\SC-CargoPlan\`. See
 
 ## How do I start over after a run?
 
-Press **Discard plan** in the editor, then scan the next contracts. See
-[Plan and editor](Plan-and-editor#discard-plan).
+Press **Discard cargo** in the editor, then scan the next contracts. See
+[Plan and editor](Plan-and-editor#discard-cargo).
+
+## Which contracts pay best?
+
+The [Plan tab](Plan-tab) compares the loops from every hub by aUEC per hour, shows what fits your ship at once, and
+takes you through the stops of the one you pick. It assumes every contract of the board exists; which ones the terminal
+offers right now, only the terminal shows.
 
 ## Can I share a route?
 

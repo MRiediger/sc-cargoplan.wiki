@@ -106,7 +106,7 @@ Closing the editor without **Plan** throws away your changes to the rows, not yo
 ## Layout
 
 The **Layout** line above **Plan** decides how crates lie in a rack. All six take effect when you press **Plan** and
-are saved with the plan. **Discard plan** and **Clear rows** keep them.
+are saved with the plan. **Discard cargo** and **Clear rows** keep them.
 
 - **Fill order:** which end of each rack the crates start from: **Bow first** or **Stern first**.
 - **Rows:** which way the rows of crates run in a rack: **Lengthwise**, along its length, or **Crosswise**, across its
@@ -188,12 +188,13 @@ more waiting. A contract that still doesn't fit is named (`– Everus Harbor sti
 The buttons are grayed out while no undelivered cargo is on board (**Re-plan: no cargo on board**). Rows you are
 editing stay a draft: Re-plan works on the plan, not on the rows.
 
-## Discard plan
+## Discard cargo
 
-**Discard plan** empties the plan when the run is over: missions, crates and ticks go, and the overlay shows the empty
-state of the first start. It doesn't ask; **Undo** brings the plan back. The layout stays.
+**Discard cargo** (called Discard plan before v0.8.0) empties the plan when the run is over: missions, crates and ticks
+go, and the overlay shows the empty state of the first start. It doesn't ask; **Undo** brings the plan back. The layout
+stays. A plan of the [Plan tab](Plan-tab) stays as well; **End plan** ends it.
 
-The amber line says `Plan discarded – scan your contracts to plan them again.` The scan numbers start at `#1` again.
+The amber line says `Cargo discarded – scan your contracts to plan them again.` The scan numbers start at `#1` again.
 
 ## Next route
 

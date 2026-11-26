@@ -22,7 +22,7 @@ An offer you don't take: **Undo** (↶) takes the scan back.
 |---|---|
 | `Scanned #3 · …` | A new mission. Several destinations show as one sum (`20 SCU to 3 destinations`). |
 | `Updated #3 · quantities changed` | The same contract again, with other amounts; only this mission is planned anew. |
-| `Already in plan (#2)` | Nothing new. |
+| `Already in cargo (#2)` | Nothing new. |
 | `Scan #3 not applied: …` | It doesn't fit with loaded cargo kept; the reason follows. |
 | `Contract text still loading – scan again` | The contract was still being drawn. |
 | `No contract in frame` | No hauling contract open (or a salvage or bounty contract). |
@@ -32,6 +32,19 @@ An offer you don't take: **Undo** (↶) takes the scan back.
 Marks such as `4 SCU?` or `⚠ 1 of 3 destinations` say what the scan couldn't read for sure (see
 [Legend and delivery states](Legend-and-delivery-states#marks-from-a-scan)). A destination it missed: **Add to mission** in
 the [editor](Plan-and-editor#rows-of-a-scanned-contract).
+
+## With the Plan tab
+
+Every scan CargoPlan can read also teaches the [Plan tab](Plan-tab) where a contract really goes and what it pays.
+
+- **Plan selected, an offer:** it stays out of your cargo.
+  `Observed (Plan tab): Covalex Junior Small · 50,250 aUEC – cargo unchanged`; when its title or reward can't be read,
+  `Not observed (Plan tab): title unreadable – cargo unchanged`. **Cargo** selected: as above.
+- **An accepted contract** goes into the cargo in both tabs.
+- **While a plan runs**, the notice adds where the contract stands in it: ` · plan: bulk ✓ 1/10` (it filled a line of
+  the plan), ` · not in plan (extra)`, or for an offer the plan still needs ` · plan: bulk`.
+- **Before you accept**, with Plan selected: ` · fits as bulk` or ` · too big for MISC Hull B (…)` in the `Observed`
+  line says whether the offer fits with what the hub's recipe takes.
 
 ## The key
 

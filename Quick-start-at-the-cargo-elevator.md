@@ -59,7 +59,9 @@ the numbers).
 ## 5. Next run
 
 1. Hand the contracts in.
-2. Open the editor (pencil) and press **Discard plan**. The overlay is empty again; scan the next contracts.
+2. Open the editor (pencil) and press **Discard cargo**. The overlay is empty again; scan the next contracts.
+
+To pick the contracts of the next run before you fly, see the [Plan tab](Plan-tab).
 
 ## Typing contracts
 

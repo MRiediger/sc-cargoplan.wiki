@@ -41,7 +41,7 @@ The overlay follows while you drag. Esc or a click elsewhere closes the picker.
 ## The sections
 
 The sections **Window**, **Legend**, **Legend layout**, **Crates**, **Header**, **Buttons** and **Ship view** each have
-**Reset to defaults**. **Tool windows** and **Hotkeys** have none.
+**Reset to defaults**. **Tool windows**, **Hotkeys** and **Plan tab** have none.
 
 ### Window
 
@@ -110,6 +110,22 @@ The stop colors are the [Okabe-Ito palette](https://jfly.uni-koeln.de/color/) an
 - Under the switch, only when it applies: `Holograms: not offered by ship data 2026.12` (the data release has no
   holograms, for example because they were withdrawn; every ship shows its outline) or
   `Holograms: ship data 2026.12 needs a newer app (hologram format 3)` (update CargoPlan to see them).
+
+### Plan tab
+
+For the [Plan tab](Plan-tab):
+
+- **Your rank** (Trainee to Master, default Master): the boards show every contract up to your rank. The tab's rank
+  button sets the same value.
+- **Your faction**: **Both sides** (the default), **Headhunters** or **Citizens for Prosperity**; Red Wind in Pyro offers
+  each side its own contracts.
+- **Per landing** (1–60 min, default 10), **Per crate** (5–120 s, default 20), **Per long jump** (1–30 min, default 4,
+  a quantum jump over 10 Gm): the times behind ~aUEC/h in **Loops**.
+- **Use my measured loop times (3+ runs)** (on by default): a loop you finished three times or more with this ship uses
+  your median time instead of the values above. The line under it says how many loops your ship has measured, e.g.
+  `No loop measured yet with MISC Hull B – finish a plan 3 times.`
+- **Map legend height** (10–90 %, default 50 %): how much of the overlay's height the bar of your own plan under the
+  map takes before it scrolls.
 
 ### Updates
 

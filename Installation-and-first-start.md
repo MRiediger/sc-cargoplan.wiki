@@ -53,6 +53,9 @@ block and the comma at the end of the line before it. v0.5.x downloads its holog
 **Going back to v0.6.0** after v0.7.0: v0.6.0 can't read the plan file of v0.7.0, see
 [Coming from v0.6.0](#coming-from-v060).
 
+**Going back to v0.7.0** after v0.8.0: v0.7.0 doesn't know the Plan tab's settings, see
+[Coming from v0.7.0](#coming-from-v070).
+
 ### Uninstall
 
 Close the overlay and delete the CargoPlan folder. To remove your settings and plan too, delete
@@ -66,15 +69,31 @@ What you see depends on whether you already have a plan.
 ![Empty overlay with the Open editor button](media/install-empty-overlay.png)
 <!-- SHOT: D2 -->
 
-### No plan
+### No cargo
 
-The overlay shows your ship with empty racks, the line **No plan. Open the editor to enter missions.** and an
+The overlay shows your ship with empty racks, the line **No cargo. Open the editor to enter missions.** and an
 **Open editor** button. Next steps:
 
 1. Pick your ship: click the ship name at the left end of the header; the list shows each ship's capacity (see
    [Ships and cargo grids](Ships-and-cargo-grids)).
 2. Open a contract in the mobiGlas and press **F3** (see [Scanning contracts](Scanning-contracts)), or click
    **Open editor** and type your contracts (see [Plan and editor](Plan-and-editor)).
+
+### Coming from v0.7.0
+
+Click **Update** in the bottom line (see [Updates](Updates)); your plan, ticks and settings stay.
+
+- **New:** the tab strip **Cargo | Plan** under the header and the [Plan tab](Plan-tab). The overlay starts in
+  **Cargo**, as before.
+- **New file:** `routes.json` next to `plan.json`, written from the first scan on (see
+  [Where your data lives](#where-your-data-lives)). `plan.json` keeps schema 11, mission files schema 5.
+- **Words:** **Discard plan** is **Discard cargo** now, the empty overlay says **No cargo. …**, and
+  `Already in cargo (#2)` replaces `Already in plan`. The hotkey keeps its key in `settings.json`, `discardPlan`.
+- **Going back to v0.7.0:** once v0.8.0 has saved your settings (any change, the tab you pick included), v0.7.0 starts
+  with default settings and says so: `Settings not loaded, using defaults (The JSON property 'routes' could not be
+  mapped …)`. To keep yours, close the overlay first, open `%LocalAppData%\SC-CargoPlan\settings.json` and delete the
+  `"routes": { … }` block and the comma at the end of the line before it. Your plan reads in both versions; v0.7.0
+  leaves `routes.json` alone.
 
 ### Coming from v0.6.0
 
@@ -135,9 +154,10 @@ Everything is in `%LocalAppData%\SC-CargoPlan\` and is saved as soon as somethin
 
 | File | What | Deleting it (overlay closed) |
 |---|---|---|
-| `settings.json` | Overlay position and size, your ship and the recent ships, the look, legend layout, ship view backdrop and zoom limit, each ship's view, hotkeys, tool window theme, hologram download switch, update check and a skipped version, ship data check and a skipped data release | Everything back to the defaults, F3 as the only hotkey. Your plan stays. |
+| `settings.json` | Overlay position and size, your ship and the recent ships, the look, legend layout, ship view backdrop and zoom limit, each ship's view, hotkeys, tool window theme, hologram download switch, update check and a skipped version, ship data check and a skipped data release, the Plan tab's settings and the tab you picked | Everything back to the defaults, F3 as the only hotkey. Your plan stays. |
 | `settings.json.bak` | `settings.json` as it was before the first change of this run | Nothing happens; it is written again at the next change. |
 | `plan.json` | Your current plan: missions, which crate lies where, loaded and delivered marks | The overlay starts without a plan. Your settings stay. |
+| `routes.json` | What the [Plan tab](Plan-tab) learned from your scans, the plan you started there, your finished rounds (since v0.8.0) | The Plan tab starts from the game data alone; no measured times. Your cargo stays. |
 | `ships\ships-2026.12\` | Ship data from a ship data update (older ones are deleted at the start) | The overlay runs on the ship data of its ZIP and offers the newer ones again. |
 | `holo\ships-2026.11.1\` | Ship holograms you downloaded, in a folder named after the ship data in use; another one is deleted | Downloaded again when you pick the ship, if downloads are on. |
 

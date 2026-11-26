@@ -126,6 +126,18 @@ license either, see [`NOTICE.md`](https://github.com/MRiediger/sc-cargoplan-ship
 - Until a hologram is there, and when it can't be fetched, the outline shows. The first failure of a run says why in an
   amber line: `Ship hologram not available: no answer from github.com within 5 s – showing the outline`.
 
+## Hauling data
+
+The same data releases carry the hauling contract templates of Covalex and Red Wind Linehaul and the positions of
+stations, planets and the places the templates name, for the [Plan tab](Plan-tab). They come from the Star Citizen game
+files, extracted with [octfx/ScDataDumper](https://github.com/octfx/ScDataDumper) and published by the Star Citizen Wiki
+as [StarCitizenWiki/scunpacked-data](https://github.com/StarCitizenWiki/scunpacked-data), the same extraction
+[api.star-citizen.wiki](https://api.star-citizen.wiki) serves. v0.8.0 comes with those of `ships-2026.11.2` (game
+build 4.10.3); a ship data update brings newer ones on the same click. Nothing is estimated: a template without a fixed SCU
+band is left out. Like the ships, they are not under the MIT license, see
+[`NOTICE.md`](https://github.com/MRiediger/sc-cargoplan-shipdata/blob/main/NOTICE.md), and may be withdrawn on request;
+without them the Plan tab says `No hauling data in ship data … – update ship data`, and everything else works as before.
+
 ## Wrong grid? How to report it
 
 If a rack in the overlay doesn't match your ship in the game (wrong place, wrong size, stacks the other way, a missing

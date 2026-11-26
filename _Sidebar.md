@@ -9,6 +9,7 @@
 - [Preferences](Preferences)
 - [Ships and cargo grids](Ships-and-cargo-grids)
 - [Scanning contracts](Scanning-contracts)
+- [Plan tab](Plan-tab)
 - [Updates](Updates)
 - [Troubleshooting](Troubleshooting)
 - [FAQ](FAQ)
