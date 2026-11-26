@@ -38,8 +38,14 @@ the [editor](Plan-and-editor#rows-of-a-scanned-contract).
 Every scan CargoPlan can read also teaches the [Plan tab](Plan-tab) where a contract really goes and what it pays.
 
 - **Plan selected, an offer:** it stays out of your cargo.
-  `Observed (Plan tab): Covalex Junior Small · 50,250 aUEC – cargo unchanged`; when its title or reward can't be read,
-  `Not observed (Plan tab): title unreadable – cargo unchanged`. **Cargo** selected: as above.
+  `Observed (Plan tab): Covalex Junior Small · 50,250 aUEC – cargo unchanged`. When the planner can't use it, the line
+  says why, and the cargo stays as it is:
+  - `Not observed (Plan tab): title unreadable – cargo unchanged` (or `reward unreadable`, `title and reward
+    unreadable`): the scan couldn't read it; scan again.
+  - `Not observed (Plan tab): no hauling template form – cargo unchanged`: the contract was read, but it is another
+    contractor's (e.g. Ling Family Hauling) without a hauling title of Covalex or Red Wind, so no template matches it.
+
+  **Cargo** selected: as above.
 - **An accepted contract** goes into the cargo in both tabs.
 - **While a plan runs**, the notice adds where the contract stands in it: ` · plan: bulk ✓ 1/10` (it filled a line of
   the plan), ` · not in plan (extra)`, or for an offer the plan still needs ` · plan: bulk`.
