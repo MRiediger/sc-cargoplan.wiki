@@ -96,7 +96,8 @@ treats every SteamVR program as "the game", CargoPlan too
   **Don't create a CargoPlan profile in VRto3D:** while CargoPlan is connected, it would replace Star Citizen's depth and
   convergence. If you saved one by accident (VRto3D's menu saves for the program it holds for the game), delete it.
 - **About 12 s after VR connects, VRto3D recenters once** – the game's view too, and the profile name shows briefly.
-  Turn VR on before you settle in, or recenter Star Citizen afterwards.
+  It comes 12 s after VR connects even if you turn VR off or close CargoPlan sooner. Turn VR on before you settle in,
+  or recenter Star Citizen afterwards.
 - **Freeze on closing:** before v0.9.0, the headset froze when CargoPlan closed or VR went off. v0.9.0 handles it: on
   disconnect CargoPlan reconnects briefly so VRto3D resumes. With an older build, start CargoPlan again.
 
