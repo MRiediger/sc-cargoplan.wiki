@@ -10,6 +10,7 @@
 - [Ships and cargo grids](Ships-and-cargo-grids)
 - [Scanning contracts](Scanning-contracts)
 - [Plan tab](Plan-tab)
+- [VR mode](VR-mode)
 - [Updates](Updates)
 - [Troubleshooting](Troubleshooting)
 - [FAQ](FAQ)

@@ -10,6 +10,8 @@ Here is what SC-CargoPlan does technically:
 - When you press the scan key (F3) it copies the contract area of the Star Citizen window from the screen, like a
   screenshot, and reads the text with its own OCR. The picture stays on your PC (see [Scanning contracts](Scanning-contracts)).
 - It reads no other program's data.
+- The [VR mode](VR-mode), if you turn it on, talks only to SteamVR on your PC, through Valve's OpenVR library: it hands
+  SteamVR a picture of the overlay window. Nothing goes into the game.
 - It goes online for three things, all downloads from GitHub and each with its own switch: once per start the check
   for a new version, once per start the check for new ship data, and the optional download of ship holograms. GitHub
   sees your IP address and the User-Agent, as with any download; nothing else is sent (see
@@ -82,6 +84,11 @@ Press **Discard cargo** in the editor, then scan the next contracts. See
 The [Plan tab](Plan-tab) compares the loops from every hub by aUEC per hour, shows what fits your ship at once, and
 takes you through the stops of the one you pick. It assumes every contract of the board exists; which ones the terminal
 offers right now, only the terminal shows.
+
+## Can I see the overlay in VR?
+
+Yes, on Windows 11 with SteamVR: the [VR mode](VR-mode) mirrors the overlay into your headset, next to your view. You
+still work it at the desktop window, in the game's ESC menu.
 
 ## Can I share a route?
 

@@ -74,7 +74,8 @@ folder of your own, such as `Documents`.
 ## Size
 
 The first update after you extracted a ZIP downloads the whole version, about 90 MB. After that, a small update package
-is enough if you are exactly one version behind; otherwise CargoPlan downloads the whole version again.
+is enough if you are exactly one version behind; otherwise CargoPlan downloads the whole version again. The update from
+v0.8.0 to v0.9.0 is larger once, about 8 MB: the VR mode brings a Windows component along.
 
 ## Ship data
 
