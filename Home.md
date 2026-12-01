@@ -2,7 +2,7 @@ SC-CargoPlan is a load-plan overlay for Star Citizen hauling. Before you load, i
 which rack of your ship, and it shows that plan in a translucent window next to the game. At each stop you tick off
 what the cargo elevator took.
 
-**Applies to v0.8.0.** New: the [Plan tab](Plan-tab) plans a run before you fly it.
+**Applies to v0.9.0.** New: the [VR mode](VR-mode) shows the overlay in your SteamVR headset.
 
 ![F3 on a contract in the mobiGlas: its crates appear in the racks of the MISC Hull A](https://raw.githubusercontent.com/MRiediger/sc-cargoplan/main/docs/images/hero.gif)
 <!-- SHOT: E1 -->
@@ -30,4 +30,5 @@ destination where the ship allows it, and a legend that names every crate.
 - [Ships and cargo grids](Ships-and-cargo-grids): picking your ship, where the grids come from
 - [Scanning contracts](Scanning-contracts): F3 on an open contract, no typing
 - [Plan tab](Plan-tab): which contracts pay, what fits your ship, loops by aUEC per hour, the map, a plan with its stops
+- [VR mode](VR-mode): the overlay in your SteamVR headset, placing it, hotkeys, VRto3D
 - [Updates](Updates): how CargoPlan updates itself, the switch, what to do when it fails

@@ -40,8 +40,8 @@ The overlay follows while you drag. Esc or a click elsewhere closes the picker.
 
 ## The sections
 
-The sections **Window**, **Legend**, **Legend layout**, **Crates**, **Header**, **Buttons** and **Ship view** each have
-**Reset to defaults**. **Tool windows**, **Hotkeys** and **Plan tab** have none.
+The sections **Window**, **Legend**, **Legend layout**, **Crates**, **Header**, **Buttons**, **Ship view** and **VR** each
+have **Reset to defaults**. **Tool windows**, **Hotkeys** and **Plan tab** have none.
 
 ### Window
 
@@ -130,6 +130,20 @@ For the [Plan tab](Plan-tab):
   `No loop measured yet with MISC Hull B – finish a plan 3 times.`
 - **Map legend height** (10–90 %, default 50 %): how much of the overlay's height the bar of your own plan under the
   map takes before it scrolls.
+
+### VR
+
+For the [VR mode](VR-mode) (Windows 11; below it the section says `VR mode requires Windows 11.`):
+
+- **Show the overlay in VR** (off by default): turns VR on and off, like the **VR on / off** hotkey, and is kept for the
+  next start. It unchecks itself when SteamVR isn't running or closes.
+- **Yaw** (−90° to 90°, default 28° right), **Pitch** (−60° to 60°, default 1° up), **Distance** (0.3–5 m, default
+  1.45 m), **Height** (−1 to 1 m, default 0.10 m above eye height), **Width** (0.1–3 m, default 0.60 m), **Opacity**
+  (10–100 %, default 100 %): where the overlay hangs relative to your head, applied at once in the headset.
+- **Place in 3 s**: click, then look where the overlay should hang; it follows your head for three seconds and stays.
+- The three VR hotkeys, **VR on / off**, **Recenter in VR** and **Place in VR (hold)**: numpad keys work without Ctrl,
+  Alt or Win (see [VR mode › Hotkeys](VR-mode#hotkeys)).
+- **Reset to defaults** sets the six placement values back; on / off and the hotkeys stay.
 
 ### Updates
 

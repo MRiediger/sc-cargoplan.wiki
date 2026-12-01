@@ -147,6 +147,9 @@ CargoPlan while the game is in front.
 | **Undo** | `undo` | `null` | Like ↶ |
 | **Redo** | `redo` | `null` | Like ↷ |
 | **Reset view** | `resetView` | `null` | Like the header's **Reset view** |
+| **VR on / off** | `toggleVr` | not set | Turns the [VR mode](VR-mode) on and off; set in the section **VR** |
+| **Recenter in VR** | `recenterVr` | not set | Puts the overlay in the headset back where it belongs, relative to your view |
+| **Place in VR (hold)** | `placeVr` | not set | Hold, look where the overlay should hang, release |
 
 ### Set a hotkey
 
@@ -158,10 +161,13 @@ CargoPlan while the game is in front.
 
 ### Which keys work
 
-- **Ctrl**, **Alt** or **Win** is required, except for the F keys `F1`–`F11` and `F13`–`F24`, which work alone.
-  **Shift** can be added.
-- Plus exactly one key: `A`–`Z`, `0`–`9`, `F1`–`F24`, `Pause`, `ScrollLock`, `Insert`, `Delete`, `Home`, `End`,
-  `PageUp`, `PageDown`.
+- **Ctrl**, **Alt** or **Win** is required, except for the F keys `F1`–`F11` and `F13`–`F24` and the numpad keys,
+  which work alone. **Shift** can be added, but not to a numpad key alone: Windows turns that into the key with NumLock
+  off.
+- Plus exactly one key: `A`–`Z`, `0`–`9`, `F1`–`F24`, `Num0`–`Num9`, `NumAdd`, `NumSubtract`, `NumMultiply`,
+  `NumDivide`, `NumDecimal`, `Pause`, `ScrollLock`, `Insert`, `Delete`, `Home`, `End`, `PageUp`, `PageDown`.
+- **Numpad:** `Num5` works with NumLock on and off; the other digits and `NumDecimal` need NumLock on, since with it
+  off they are the arrow and navigation keys.
 - **Space** and **F12** are reserved: Space is a core Star Citizen key, and Windows keeps F12 for debuggers.
 - Two actions can't share a combination; the window says which one has it.
 - The key also reaches the game: pick a combination none of your Star Citizen bindings use, and check it in the game's

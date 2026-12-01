@@ -99,6 +99,22 @@ Plan files are schema 11 since v0.7.0 (see [Installation › Coming from v0.6.0]
   as `plan.json.unreadable-<date>-<time>`. Back on v0.7.0, close the overlay and rename that file to `plan.json`, or
   copy `plan.json` before you go back. v0.6.0 refuses mission files of schema 5.
 
+The VR mode is new in v0.9.0 (see [VR mode › Known issues](VR-mode#known-issues)):
+
+- **Going back to v0.8.0** after you set up VR or hid the Plan tab: v0.8.0 starts with default settings and says so
+  (`… The JSON property 'vr' could not be mapped …`). To keep yours, close the overlay first, open
+  `%LocalAppData%\SC-CargoPlan\settings.json` and delete the `"vr": { … }` block, the lines `"toggleVr"`,
+  `"recenterVr"` and `"placeVr"` in `"hotkeys"` and the line `"showPlanTab": false`, each with the comma at the end of
+  the line before it. Without VR and with the Plan tab shown, v0.9.0 writes none of them, and v0.8.0 reads the file.
+- **Windows 11 only.**
+- **Only the overlay window is mirrored:** tool tips, the ship list, menus, the padlock, the editor and the settings
+  window don't show in the headset.
+- **The cursor** shows in the headset only over the CargoPlan window; open the ESC menu and move the mouse there.
+- **F3 in VR** reads the game's desktop mirror and can cut off destination names: one station turns into two stops.
+  Look at the reward and the contract text when you press F3, and check the plan.
+- **VRto3D** beeps "no profile" when VR connects and recenters the game's view once about 12 s later; don't create a
+  CargoPlan profile (see [VR mode › VRto3D](VR-mode#vrto3d)).
+
 The Plan tab is new in v0.8.0 (see [Plan tab](Plan-tab)):
 
 - **Going back to v0.7.0** after v0.8.0 saved your settings: v0.7.0 starts with default settings and says so
