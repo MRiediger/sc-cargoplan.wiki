@@ -51,9 +51,10 @@ Set them in the section **VR** of the settings window. None is set by default.
 |---|---|---|
 | **VR on / off** | `toggleVr` | `NumDivide` (Numpad /) |
 | **Recenter in VR** | `recenterVr` | `Num5` |
-| **Place in VR (hold)** | `placeVr` | a free numpad key, e.g. `Num0` |
+| **Place in VR (hold)** | `placeVr` | `NumMultiply` (Numpad *) |
 
 Numpad 5 and Numpad / are the same keys Star Citizen uses, so both switch together: the key reaches the game too.
+Numpad * is free in Star Citizen, and like Numpad 5 and Numpad / it works with NumLock on and off.
 
 - Numpad keys work **without** Ctrl, Alt or Win. Not with Shift alone: Windows turns that into the key with NumLock off.
 - **Num5 works with NumLock on and off**, and so do Numpad /, *, - and +. The other numpad digits and the decimal key
