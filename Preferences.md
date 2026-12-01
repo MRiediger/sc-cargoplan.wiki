@@ -115,6 +115,10 @@ The stop colors are the [Okabe-Ito palette](https://jfly.uni-koeln.de/color/) an
 
 For the [Plan tab](Plan-tab):
 
+- **Show the Plan tab** (on by default): off hides the **Cargo | Plan** strip, and F3 on an offer goes into the cargo.
+  Your scans and plans stay. While a plan is running the box stays checked and greyed out, with
+  `Shown while a plan is running – end the plan first`; a plan ending with the switch off takes the tab away and says
+  `Plan tab hidden. Turn it on again in Settings › Plan tab.`
 - **Your rank** (Trainee to Master, default Master): the boards show every contract up to your rank. The tab's rank
   button sets the same value.
 - **Your faction**: **Both sides** (the default), **Headhunters** or **Citizens for Prosperity**; Red Wind in Pyro offers

@@ -19,6 +19,9 @@ shows the planner. The tab you pick is kept for the next start.
   wheel work over the game. Click the game to give the focus back. The Cargo tab never takes the focus.
 - **Locked:** the strip stays in view and shows where F3 on an offer goes, but you can't switch tabs while the overlay
   is locked.
+- **Don't need it?** Turn off **Show the Plan tab** in the settings window (section **Plan tab**): the strip goes and the
+  overlay is the cargo view alone, F3 on an offer goes into the cargo again. Your scans and plans stay; turn it on and
+  the tab is back as you left it. While a plan is running the tab stays, and the switch waits until you end the plan.
 
 ## The filter row
 
