@@ -87,6 +87,9 @@ While Star Citizen is in front and has hidden the cursor (flight, first person),
 to the game, so it never catches a tractor-beam click. As soon as the cursor shows (mobiGlas, terminals, Esc menu) or
 another program is in front, you can use the overlay again: hover, zoom, drag, tick.
 
+In VR the mobiGlas and the terminals keep the cursor hidden, so the overlay stays locked there; a key of yours unlocks
+it in the mobiGlas (see [VR mode › VR edit](VR-mode#edit-in-the-mobiglas-vr-edit)).
+
 While the game has the mouse, an open mission editor or settings window hides as well and comes back with the cursor.
 
 ### By hand: the padlock
@@ -150,6 +153,7 @@ CargoPlan while the game is in front.
 | **VR on / off** | `toggleVr` | not set | Turns the [VR mode](VR-mode) on and off; set in the section **VR** |
 | **Recenter in VR** | `recenterVr` | not set | Puts the overlay in the headset back where it belongs, relative to your view |
 | **Place in VR (hold)** | `placeVr` | not set | Hold, look where the overlay should hang, release |
+| **Edit in VR on / off** | `editVr` | not set | In VR, unlocks the overlay while the cursor is over it; suggested F1, your mobiGlas key (see [VR edit](VR-mode#edit-in-the-mobiglas-vr-edit)) |
 
 ### Set a hotkey
 
@@ -171,7 +175,8 @@ CargoPlan while the game is in front.
 - **Space** and **F12** are reserved: Space is a core Star Citizen key, and Windows keeps F12 for debuggers.
 - Two actions can't share a combination; the window says which one has it.
 - The key also reaches the game: pick a combination none of your Star Citizen bindings use, and check it in the game's
-  keybinding settings.
+  keybinding settings. Some VR hotkeys share a game key on purpose, **Edit in VR** the mobiGlas key (see
+  [VR mode › Hotkeys](VR-mode#hotkeys)).
 
 If a hotkey does nothing, see [Troubleshooting](Troubleshooting#a-hotkey-does-nothing).
 

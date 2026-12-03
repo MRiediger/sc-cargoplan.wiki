@@ -72,6 +72,21 @@ drafts from Fleetyards. See [Ships and cargo grids](Ships-and-cargo-grids#ship-d
   otherwise Windows hides key presses from CargoPlan while the game is in front. An update starts CargoPlan again the
   way you started it; after the Windows prompt from a `Program Files` folder it runs without administrator rights, so
   start it again as administrator.
+- **GAMA Hyun twice in the ship list** after the ship data update `ships-2026.12`: once as **GAMA Hyun**, once as
+  **GAMA Hyūn**, with the same cargo grid; pick either. The next data release removes the duplicate.
+
+VR edit and tool windows that keep their place are new in v0.9.1:
+
+- **Going back to v0.9.0** after you set **Edit in VR on / off**: v0.9.0 starts with default settings and says so
+  (`… The JSON property 'editVr' could not be mapped …`). To keep yours, clear the key in the settings, section **VR**,
+  before you go back; or close the overlay, open `%LocalAppData%\SC-CargoPlan\settings.json` and delete the line
+  `"editVr"` in `"hotkeys"` and the comma at the end of the line before it. Where the tool windows stood is no problem:
+  v0.9.0 keeps it and opens them as before.
+- **At the cargo elevator terminal in VR** the overlay stays locked: you use the terminal with F, and nothing there
+  switches VR edit. Open the ESC menu instead: Star Citizen shows its cursor there, and the overlay unlocks.
+- **VR edit needs the overlay inside the game window:** the bottom line says
+  `VR edit: move the overlay into the game window, Star Citizen keeps the cursor there.` Move the overlay's desktop
+  window into the Star Citizen window.
 
 Updating itself is new in v0.5.0 (see [Updates](Updates)):
 
@@ -109,7 +124,8 @@ The VR mode is new in v0.9.0 (see [VR mode › Known issues](VR-mode#known-issue
 - **Windows 11 only.**
 - **Only the overlay window is mirrored:** tool tips, the ship list, menus, the padlock, the editor and the settings
   window don't show in the headset.
-- **The cursor** shows in the headset only over the CargoPlan window; open the ESC menu and move the mouse there.
+- **The cursor** shows in the headset only over the CargoPlan window; open the ESC menu and move the mouse there, or
+  use [VR edit](VR-mode#edit-in-the-mobiglas-vr-edit) in the mobiGlas, which puts it there.
 - **F3 in VR** reads the game's desktop mirror and can cut off destination names: one station turns into two stops.
   Look at the reward and the contract text when you press F3, and check the plan.
 - **VRto3D** beeps "no profile" when VR connects and recenters the game's view once about 12 s later; don't create a

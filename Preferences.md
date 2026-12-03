@@ -4,7 +4,8 @@ there is no OK or Cancel. Tune the look in the game, where you can see whether t
 ![The settings window](media/prefs-window.png)
 <!-- SHOT: D7 -->
 
-The settings window hides with the overlay, like the editor, and opens next to it. **Esc** closes it (or an open color
+The settings window hides with the overlay, like the editor. The first time it opens next to the overlay; after that
+where you left it, with the size you gave it (see [Tool windows](#tool-windows)). **Esc** closes it (or an open color
 picker first). Its footer shows the version, e.g. `SC-CargoPlan 0.4.0+<commit>`; select and copy it for a bug report.
 
 ## Presets, export and import
@@ -141,8 +142,9 @@ For the [VR mode](VR-mode) (Windows 11; below it the section says `VR mode requi
   1.45 m), **Height** (−1 to 1 m, default 0.10 m above eye height), **Width** (0.1–3 m, default 0.60 m), **Opacity**
   (10–100 %, default 100 %): where the overlay hangs relative to your head, applied at once in the headset.
 - **Place in 3 s**: click, then look where the overlay should hang; it follows your head for three seconds and stays.
-- The three VR hotkeys, **VR on / off**, **Recenter in VR** and **Place in VR (hold)**: numpad keys work without Ctrl,
-  Alt or Win (see [VR mode › Hotkeys](VR-mode#hotkeys)).
+- The four VR hotkeys, **VR on / off**, **Recenter in VR**, **Place in VR (hold)** and **Edit in VR on / off**:
+  numpad keys work without Ctrl, Alt or Win (see [VR mode › Hotkeys](VR-mode#hotkeys)). For **Edit in VR** the section
+  suggests your mobiGlas key, F1 (see [VR mode › VR edit](VR-mode#edit-in-the-mobiglas-vr-edit)).
 - **Reset to defaults** sets the six placement values back; on / off and the hotkeys stay.
 
 ### Updates
@@ -165,6 +167,11 @@ See [Updates › Ship data](Updates#ship-data) and [Ships and cargo grids](Ships
 
 **Theme**: **Follow Windows** (the default), **Light** or **Dark**, for the settings window and the mission editor. The
 overlay keeps the look you set above.
+
+**Where they open** (since v0.9.1): the settings window and the mission editor open where you left them, with the size
+you gave it; the first time, the settings window opens next to the overlay and the editor in the middle of it. A
+minimized or maximized window keeps its last normal place. If that place is off your screens now (a monitor unplugged
+or moved), the window opens at the edge of the screens you have. A look file (**Export…**, **Import…**) doesn't carry it.
 
 ### Hotkeys
 

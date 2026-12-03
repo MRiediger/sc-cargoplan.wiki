@@ -88,7 +88,8 @@ offers right now, only the terminal shows.
 ## Can I see the overlay in VR?
 
 Yes, on Windows 11 with SteamVR: the [VR mode](VR-mode) mirrors the overlay into your headset, next to your view. You
-still work it at the desktop window, in the game's ESC menu.
+still work it at the desktop window: in the game's ESC menu, or in the mobiGlas with
+[VR edit](VR-mode#edit-in-the-mobiglas-vr-edit), a key that unlocks it there.
 
 ## Can I share a route?
 
