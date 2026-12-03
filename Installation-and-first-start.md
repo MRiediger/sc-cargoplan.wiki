@@ -59,6 +59,9 @@ block and the comma at the end of the line before it. v0.5.x downloads its holog
 **Going back to v0.8.0** after v0.9.0: v0.8.0 doesn't know the VR settings and **Show the Plan tab**, see
 [Coming from v0.8.0](#coming-from-v080).
 
+**Going back to v0.9.0** after v0.9.1: v0.9.0 doesn't know the hotkey **Edit in VR on / off**, see
+[Coming from v0.9.0](#coming-from-v090).
+
 ### Uninstall
 
 Close the overlay and delete the CargoPlan folder. To remove your settings and plan too, delete
@@ -81,6 +84,18 @@ The overlay shows your ship with empty racks, the line **No cargo. Open the edit
    [Ships and cargo grids](Ships-and-cargo-grids)).
 2. Open a contract in the mobiGlas and press **F3** (see [Scanning contracts](Scanning-contracts)), or click
    **Open editor** and type your contracts (see [Plan and editor](Plan-and-editor)).
+
+### Coming from v0.9.0
+
+Click **Update** in the bottom line (see [Updates](Updates)); your plan, ticks and settings stay.
+
+- **New:** [VR edit](VR-mode#edit-in-the-mobiglas-vr-edit): in VR a key of yours, best your mobiGlas key F1, unlocks
+  the overlay in the mobiGlas. Settings section **VR**, **Edit in VR on / off**; not set until you set it.
+- **New:** the settings window and the mission editor open where you left them (see
+  [Preferences › Tool windows](Preferences#tool-windows)).
+- **Going back to v0.9.0:** if you set **Edit in VR on / off**, v0.9.0 starts with default settings and says so. Clear
+  the key before you go back, or see [Troubleshooting › Known issues](Troubleshooting#known-issues). Where the tool
+  windows stood is no problem for v0.9.0. Plan, mission files and `routes.json` read in both versions.
 
 ### Coming from v0.8.0
 
@@ -170,7 +185,7 @@ Everything is in `%LocalAppData%\SC-CargoPlan\` and is saved as soon as somethin
 
 | File | What | Deleting it (overlay closed) |
 |---|---|---|
-| `settings.json` | Overlay position and size, your ship and the recent ships, the look, legend layout, ship view backdrop and zoom limit, each ship's view, hotkeys, tool window theme, hologram download switch, update check and a skipped version, ship data check and a skipped data release, the Plan tab's settings and the tab you picked, the VR settings | Everything back to the defaults, F3 as the only hotkey. Your plan stays. |
+| `settings.json` | Overlay position and size, your ship and the recent ships, the look, legend layout, ship view backdrop and zoom limit, each ship's view, hotkeys, tool window theme and where the tool windows stood, hologram download switch, update check and a skipped version, ship data check and a skipped data release, the Plan tab's settings and the tab you picked, the VR settings | Everything back to the defaults, F3 as the only hotkey. Your plan stays. |
 | `settings.json.bak` | `settings.json` as it was before the first change of this run | Nothing happens; it is written again at the next change. |
 | `plan.json` | Your current plan: missions, which crate lies where, loaded and delivered marks | The overlay starts without a plan. Your settings stay. |
 | `routes.json` | What the [Plan tab](Plan-tab) learned from your scans, the plan you started there, your finished rounds (since v0.8.0) | The Plan tab starts from the game data alone; no measured times. Your cargo stays. |

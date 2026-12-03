@@ -2,7 +2,8 @@ SC-CargoPlan is a load-plan overlay for Star Citizen hauling. Before you load, i
 which rack of your ship, and it shows that plan in a translucent window next to the game. At each stop you tick off
 what the cargo elevator took.
 
-**Applies to v0.9.0.** New: the [VR mode](VR-mode) shows the overlay in your SteamVR headset.
+**Applies to v0.9.1.** New: [VR edit](VR-mode#edit-in-the-mobiglas-vr-edit) unlocks the overlay in the mobiGlas
+in VR, and the settings window and the editor open where you left them.
 
 ![F3 on a contract in the mobiGlas: its crates appear in the racks of the MISC Hull A](https://raw.githubusercontent.com/MRiediger/sc-cargoplan/main/docs/images/hero.gif)
 <!-- SHOT: E1 -->
