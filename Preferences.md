@@ -41,8 +41,8 @@ The overlay follows while you drag. Esc or a click elsewhere closes the picker.
 
 ## The sections
 
-The sections **Window**, **Legend**, **Legend layout**, **Crates**, **Header**, **Buttons**, **Ship view** and **VR** each
-have **Reset to defaults**. **Tool windows**, **Hotkeys** and **Plan tab** have none.
+The sections **Window**, **Legend**, **Legend layout**, **Crates**, **Header**, **Buttons**, **Ship view**, **Plan tab**
+and **VR** each have **Reset to defaults**. **Tool windows** and **Hotkeys** have none.
 
 ### Window
 
@@ -131,6 +131,13 @@ For the [Plan tab](Plan-tab):
   `No loop measured yet with MISC Hull B – finish a plan 3 times.`
 - **Map legend height** (10–90 %, default 50 %): how much of the overlay's height the bar of your own plan under the
   map takes before it scrolls.
+- **Plan block**: how the block **Plan** above the legend starts. **Auto** (the default) opens it at **Start plan** and
+  folds it when you leave the hub; **Always open** and **Always folded** keep it so at every start and at **Start plan**.
+  A click on the block's head still opens or folds it.
+- **Plan: open**, **Plan: seen**, **Plan: filled**: the colours of the plan's lines – no offer scanned yet (grey),
+  offer scanned at the terminal (pale green), contract accepted (white). They are part of the look: presets and look
+  files carry them.
+- **Reset to defaults** sets all of the above back, colours included; **Show the Plan tab** stays as it is.
 
 ### VR
 
