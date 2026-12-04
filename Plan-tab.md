@@ -38,7 +38,7 @@ first button picks the view: **Matrix**, **Recipe**, **Loops** or **Map**.
 | Faction | Any faction, Headhunters, CFP | Matrix, Map; also in the settings |
 | XS S M L B | contract sizes, all on | Matrix, Map |
 | Hub | Everus Harbor, Seraphim Station, Baijini Point, Port Tressler | Recipe |
-| Sort | ~aUEC/h, aUEC/loop, aUEC/landing | Loops |
+| Sort | ~aUEC/h, aUEC/loop, aUEC/landing, aUEC/crate | Loops |
 | **Start plan** | starts a plan, see [below](#start-a-plan) | Recipe, Loops, Map |
 
 Rank, faction, hub and sort are kept for the next start; the other filters, the view and the map's zoom last until you
@@ -88,13 +88,17 @@ Which loop pays best, also away from where you are. The list compares:
 - **A Pyro station's ring**: its stations and contracts; its aUEC come from your scans, because Red Wind templates carry
   no reward.
 
-Each row: the loop's name, then `… /loop · ~… /h · … /landing`, then landings, crates, jumps (and how many are long),
-the travel there, and where its numbers come from. The stations follow the shortest round trip. Hover over a row for
+Each row: its type (`ring`, `direct` or `system` for the LEO ring) and the loop's name, then
+`… /loop · ~… /h · … /landing · … /crate`, then landings, crates, jumps (and how many are long), the travel there, and
+where its numbers come from. The stations follow the shortest round trip. Hover over a row for
 the stops and its contracts. A click on a row of a Stanton hub shows that hub's recipe, until you close CargoPlan.
 
 **~aUEC/h is an estimate.** It counts a time per landing, per crate and per long quantum jump (over 10 Gm), set in the
 settings (**Plan tab**: 10 min, 20 s and 4 min by default) and shown in the filter row. The travel to the loop's start
 is a column of its own and not in the figure.
+
+**aUEC/crate** helps when loading and unloading take most of your time. It ignores landings and jumps, so a far direct
+run with a few large crates can top it while paying less per hour.
 
 **Measured times:** finish the same loop three times with the same ship (see [Finish plan](#the-station-bar)) and its row
 uses the median of your last seven times instead: `measured 3× · 1 h 20 min`, without `~`. Switch it off in the
