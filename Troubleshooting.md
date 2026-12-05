@@ -38,8 +38,10 @@ file as it was before the first change of the last run.
 
 - **Another program is in front:** hotkeys work only while Star Citizen or a CargoPlan window is in front, and not while
   you type in one of CargoPlan's text boxes.
-- **Star Citizen runs as administrator:** run CargoPlan as administrator too; otherwise Windows hides key presses from
-  CargoPlan while the game is in front.
+- **F3 works while CargoPlan is in front, but not over the game:** Star Citizen runs as administrator and CargoPlan
+  doesn't, so Windows hides key presses from CargoPlan while the game is in front. Star Citizen gets administrator
+  rights also from the RSI Launcher: a launcher started as administrator, or by a shortcut or script that asks for
+  them, starts the game as administrator too. Start both the same way; easiest is both normally, without administrator.
 - **Nothing happens while you record it:** Windows uses that combination itself (`Win+L` locks the PC). Choose another
   one.
 - **A `…+Space` hotkey stopped working after v0.3.1:** Space is reserved now. An amber line next to the legend says the
@@ -68,10 +70,11 @@ drafts from Fleetyards. See [Ships and cargo grids](Ships-and-cargo-grids#ship-d
 - **Unsigned:** Windows warns the first time you start a downloaded ZIP (see
   [Installation](Installation-and-first-start#install)).
 - **Exclusive fullscreen** hides the overlay; use Borderless.
-- **Star Citizen as administrator:** If you run Star Citizen as administrator, run CargoPlan as administrator too;
-  otherwise Windows hides key presses from CargoPlan while the game is in front. An update starts CargoPlan again the
-  way you started it; after the Windows prompt from a `Program Files` folder it runs without administrator rights, so
-  start it again as administrator.
+- **Star Citizen as administrator:** Start Star Citizen and CargoPlan the same way, easiest both normally; otherwise
+  Windows hides key presses from CargoPlan while the game is in front. If the RSI Launcher runs as administrator, it
+  starts the game as administrator too ([A hotkey does nothing](#a-hotkey-does-nothing)). An update starts CargoPlan
+  again the way you started it; after the Windows prompt from a `Program Files` folder it runs without administrator
+  rights, so start it again as administrator.
 - **GAMA Hyun twice in the ship list** after the ship data update `ships-2026.12`: once as **GAMA Hyun**, once as
   **GAMA Hyūn**, with the same cargo grid; pick either. The next data release removes the duplicate.
 
