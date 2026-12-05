@@ -77,7 +77,7 @@ every contract can roll. Pick the hub with the **Hub** button.
 
 ## Loops
 
-![The loop list for a MISC Hull B, sorted by ~aUEC/h: hub rings first, then direct runs](media/plan-loops.png)
+![The loop list for a MISC Hull B, sorted by ~aUEC/h: hub rings first, then direct runs, each row with its type and aUEC per crate](media/plan-loops.png)
 <!-- SHOT: P3 -->
 
 Which loop pays best, also away from where you are. The list compares:
