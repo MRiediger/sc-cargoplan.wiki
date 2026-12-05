@@ -59,8 +59,8 @@ Every scan CargoPlan can read also teaches the [Plan tab](Plan-tab) where a cont
 bindings, pick another one. ContractTracker also reacts to F3; while it runs, an amber line says so.
 
 **F3 does nothing over the game, but works while CargoPlan is in front?** Star Citizen runs as administrator and
-CargoPlan doesn't. Start both normally, the RSI Launcher too
-([Troubleshooting](Troubleshooting#a-hotkey-does-nothing)).
+CargoPlan doesn't; an amber line says so. Start both without administrator rights, the RSI Launcher too (or run
+CargoPlan as administrator too; [Troubleshooting](Troubleshooting#a-hotkey-does-nothing)).
 
 **Clear the key** and CargoPlan doesn't load its contract reader at start: about 90 MB less
 memory right after the start, and none of the growth that comes with scans. The editor's **Scan** button still works;
