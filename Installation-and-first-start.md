@@ -62,6 +62,9 @@ block and the comma at the end of the line before it. v0.5.x downloads its holog
 **Going back to v0.9.0** after v0.9.1: v0.9.0 doesn't know the hotkey **Edit in VR on / off**, see
 [Coming from v0.9.0](#coming-from-v090).
 
+**Going back to v0.9.1** after v0.9.2: end a running plan first; v0.9.1 doesn't know the plan colours and the plan
+block's start either, see [Coming from v0.9.1](#coming-from-v091).
+
 ### Uninstall
 
 Close the overlay and delete the CargoPlan folder. To remove your settings and plan too, delete
@@ -84,6 +87,22 @@ The overlay shows your ship with empty racks, the line **No cargo. Open the edit
    [Ships and cargo grids](Ships-and-cargo-grids)).
 2. Open a contract in the mobiGlas and press **F3** (see [Scanning contracts](Scanning-contracts)), or click
    **Open editor** and type your contracts (see [Plan and editor](Plan-and-editor)).
+
+### Coming from v0.9.1
+
+Click **Update** in the bottom line (see [Updates](Updates)); your plan, ticks and settings stay.
+
+- **New:** while a plan runs, F3 on an offer marks its line **seen** and leaves the cargo as it is; F3 on the accepted
+  contract fills the line (see [Plan tab › At the terminal](Plan-tab#at-the-terminal)). The colours of the three
+  states and how the block **Plan** starts are in the settings, section **Plan tab** (see [Preferences](Preferences)).
+- **New:** the loop list sorts by aUEC per crate too, and each row starts with its type: `ring`, `direct` or `system`
+  (see [Plan tab › Loops](Plan-tab#loops)).
+- **New:** an amber line when Star Citizen runs as administrator and CargoPlan doesn't (see
+  [Troubleshooting › A hotkey does nothing](Troubleshooting#a-hotkey-does-nothing)).
+- **Going back to v0.9.1:** click **End plan** first if you scanned an offer of the running plan; otherwise v0.9.1
+  can't read `routes.json` and shows no plan, no `●` in the matrix and no measured loop times. Your own plan colours
+  or a **Plan block** other than **Auto** make v0.9.1 start with default settings. Details:
+  [Troubleshooting › Known issues](Troubleshooting#known-issues). Plan and mission files read in both versions.
 
 ### Coming from v0.9.0
 
