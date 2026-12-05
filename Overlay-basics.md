@@ -137,8 +137,9 @@ Hotkeys work while Star Citizen or a CargoPlan window is in front, also while th
 type in one of CargoPlan's text boxes. CargoPlan reads the keys itself, so the key also reaches the game. Only the scan
 has one by default, **F3**; the others are **not set**: any default could clash with one of your Star Citizen bindings.
 
-If you run Star Citizen as administrator, run CargoPlan as administrator too; otherwise Windows hides key presses from
-CargoPlan while the game is in front.
+Start Star Citizen and CargoPlan without administrator rights (or run CargoPlan as administrator too). If only the game
+runs as administrator, Windows hides key presses from CargoPlan while the game is in front, and an amber line says so.
+If the RSI Launcher runs as administrator, it starts the game as administrator too.
 
 | Settings window | `settings.json` key | Default | What it does |
 |---|---|---|---|

@@ -38,8 +38,11 @@ file as it was before the first change of the last run.
 
 - **Another program is in front:** hotkeys work only while Star Citizen or a CargoPlan window is in front, and not while
   you type in one of CargoPlan's text boxes.
-- **Star Citizen runs as administrator:** run CargoPlan as administrator too; otherwise Windows hides key presses from
-  CargoPlan while the game is in front.
+- **F3 works while CargoPlan is in front, but not over the game:** Star Citizen runs as administrator and CargoPlan
+  doesn't, so Windows hides key presses from CargoPlan while the game is in front; since v0.9.2 an amber line says so.
+  Star Citizen gets administrator rights also from the RSI Launcher: a launcher started as administrator, or by a
+  shortcut or script that asks for them, starts the game as administrator too. Start the launcher, the game and
+  CargoPlan without administrator rights (or run CargoPlan as administrator too).
 - **Nothing happens while you record it:** Windows uses that combination itself (`Win+L` locks the PC). Choose another
   one.
 - **A `…+Space` hotkey stopped working after v0.3.1:** Space is reserved now. An amber line next to the legend says the
@@ -68,12 +71,30 @@ drafts from Fleetyards. See [Ships and cargo grids](Ships-and-cargo-grids#ship-d
 - **Unsigned:** Windows warns the first time you start a downloaded ZIP (see
   [Installation](Installation-and-first-start#install)).
 - **Exclusive fullscreen** hides the overlay; use Borderless.
-- **Star Citizen as administrator:** If you run Star Citizen as administrator, run CargoPlan as administrator too;
-  otherwise Windows hides key presses from CargoPlan while the game is in front. An update starts CargoPlan again the
-  way you started it; after the Windows prompt from a `Program Files` folder it runs without administrator rights, so
-  start it again as administrator.
+- **Star Citizen as administrator:** Start Star Citizen and CargoPlan without administrator rights (or run CargoPlan as
+  administrator too); otherwise Windows hides key presses from CargoPlan while the game is in front, and an amber line
+  says so. If the RSI Launcher runs as administrator, it starts the game as administrator too
+  ([A hotkey does nothing](#a-hotkey-does-nothing)). If you run CargoPlan as administrator: an update starts it again
+  the way you started it; after the Windows prompt from a `Program Files` folder it runs without administrator rights,
+  so start it again as administrator.
 - **GAMA Hyun twice in the ship list** after the ship data update `ships-2026.12`: once as **GAMA Hyun**, once as
   **GAMA Hyūn**, with the same cargo grid; pick either. The next data release removes the duplicate.
+
+Seen lines in the plan and the loop sort by aUEC per crate are new in v0.9.2:
+
+- **Going back to v0.9.1 while a plan runs:** once you scanned an offer of the plan, `routes.json` holds it, and v0.9.1
+  can't read the file: it shows no plan, no `●` in the matrix and no measured loop times, and says so only in
+  `cargoplan.log` (`… The JSON property 'seenBy' could not be mapped …`). Its first scan or **Start plan** moves the
+  file aside as `routes.json.unreadable-<date>-<time>` and starts a new one. Click **End plan** before you go back:
+  without a running plan v0.9.1 reads the file. To get the old file back in v0.9.2, close the overlay, delete
+  `routes.json` and rename the `.unreadable-…` file to `routes.json`; what v0.9.1 noted in between is lost.
+- **Going back to v0.9.1** after you changed a **Plan:** colour or the **Plan block**: v0.9.1 starts with default
+  settings and says so (`… The JSON property 'plan' could not be mapped …` or `… 'planBlockStart' …`). To keep yours,
+  click **Reset to defaults** in the settings, section **Plan tab** (it resets rank, faction, times and the map legend too), before you
+  go back; or close the overlay, open `%LocalAppData%\SC-CargoPlan\settings.json` and delete the `"plan": { … }` block
+  in `"appearance"` and the line `"planBlockStart"` in `"routes"`, each with the comma at the end of the line before it.
+- **Sort: aUEC/crate in v0.9.1:** v0.9.1 sorts by ~aUEC/h instead and says
+  `settings.json: routes.loopsSort "crate" is not hour, loop or landing, using hour.`; your other settings stay.
 
 VR edit and tool windows that keep their place are new in v0.9.1:
 

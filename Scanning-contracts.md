@@ -58,6 +58,10 @@ Every scan CargoPlan can read also teaches the [Plan tab](Plan-tab) where a cont
 ([Overlay basics](Overlay-basics#hotkeys)). The key reaches the game too: if F3 does something in your Star Citizen key
 bindings, pick another one. ContractTracker also reacts to F3; while it runs, an amber line says so.
 
+**F3 does nothing over the game, but works while CargoPlan is in front?** Star Citizen runs as administrator and
+CargoPlan doesn't; an amber line says so. Start both without administrator rights, the RSI Launcher too (or run
+CargoPlan as administrator too; [Troubleshooting](Troubleshooting#a-hotkey-does-nothing)).
+
 **Clear the key** and CargoPlan doesn't load its contract reader at start: about 90 MB less
 memory right after the start, and none of the growth that comes with scans. The editor's **Scan** button still works;
 its first press loads the reader, which takes a moment (`OCR is still warming up`).

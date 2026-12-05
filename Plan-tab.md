@@ -14,7 +14,8 @@ shows the planner. The tab you pick is kept for the next start.
 
 - **F3 on an offer while Plan is selected** only notes the contract for the planner and leaves your cargo as it is:
   `Observed (Plan tab): Covalex Junior Small · 50,250 aUEC – cargo unchanged`. An accepted contract goes into the cargo
-  as always, whatever tab is selected. With **Cargo** selected, F3 does what it always did.
+  as always, whatever tab is selected. With **Cargo** selected, F3 does what it always did – except while a plan is
+  running: then an offer stays out of the cargo in both tabs (see [At the terminal](#at-the-terminal)).
 - **Focus:** the Plan tab, while unlocked, takes the keyboard focus when you click it, so its scroll bars and the mouse
   wheel work over the game. Click the game to give the focus back. The Cargo tab never takes the focus.
 - **Locked:** the strip stays in view and shows where F3 on an offer goes, but you can't switch tabs while the overlay
@@ -38,7 +39,7 @@ first button picks the view: **Matrix**, **Recipe**, **Loops** or **Map**.
 | Faction | Any faction, Headhunters, CFP | Matrix, Map; also in the settings |
 | XS S M L B | contract sizes, all on | Matrix, Map |
 | Hub | Everus Harbor, Seraphim Station, Baijini Point, Port Tressler | Recipe |
-| Sort | ~aUEC/h, aUEC/loop, aUEC/landing | Loops |
+| Sort | ~aUEC/h, aUEC/loop, aUEC/landing, aUEC/crate | Loops |
 | **Start plan** | starts a plan, see [below](#start-a-plan) | Recipe, Loops, Map |
 
 Rank, faction, hub and sort are kept for the next start; the other filters, the view and the map's zoom last until you
@@ -76,7 +77,7 @@ every contract can roll. Pick the hub with the **Hub** button.
 
 ## Loops
 
-![The loop list for a MISC Hull B, sorted by ~aUEC/h: hub rings first, then direct runs](media/plan-loops.png)
+![The loop list for a MISC Hull B, sorted by ~aUEC/h: hub rings first, then direct runs, each row with its type and aUEC per crate](media/plan-loops.png)
 <!-- SHOT: P3 -->
 
 Which loop pays best, also away from where you are. The list compares:
@@ -88,13 +89,17 @@ Which loop pays best, also away from where you are. The list compares:
 - **A Pyro station's ring**: its stations and contracts; its aUEC come from your scans, because Red Wind templates carry
   no reward.
 
-Each row: the loop's name, then `… /loop · ~… /h · … /landing`, then landings, crates, jumps (and how many are long),
-the travel there, and where its numbers come from. The stations follow the shortest round trip. Hover over a row for
+Each row: its type (`ring`, `direct` or `system` for the LEO ring) and the loop's name, then
+`… /loop · ~… /h · … /landing · … /crate`, then landings, crates, jumps (and how many are long), the travel there, and
+where its numbers come from. The stations follow the shortest round trip. Hover over a row for
 the stops and its contracts. A click on a row of a Stanton hub shows that hub's recipe, until you close CargoPlan.
 
 **~aUEC/h is an estimate.** It counts a time per landing, per crate and per long quantum jump (over 10 Gm), set in the
 settings (**Plan tab**: 10 min, 20 s and 4 min by default) and shown in the filter row. The travel to the loop's start
 is a column of its own and not in the figure.
+
+**aUEC/crate** helps when loading and unloading take most of your time. It ignores landings and jumps, so a far direct
+run with a few large crates can top it while paying less per hour.
 
 **Measured times:** finish the same loop three times with the same ship (see [Finish plan](#the-station-bar)) and its row
 uses the median of your last seven times instead: `measured 3× · 1 h 20 min`, without `~`. Switch it off in the
@@ -133,10 +138,11 @@ The plan starts at the hub of the **Hub** button; contracts another hub's termin
 ## Start a plan
 
 **Start plan** takes the loop row you clicked last (otherwise the top row with figures, or in Recipe the hub's ring) or
-your own plan from the map, and switches to the **Cargo** tab. There, a grey block **Plan** stands above the legend:
+your own plan from the map, and switches to the **Cargo** tab. There, a block **Plan** stands above the legend:
 
-- `▾ Plan: Everus Harbor ring · 0/10 filled · Σ … out · +… back`, then one line per contract to accept, open ones grey.
-  No crates show in the ship for them yet.
+- `▾ Plan: Everus Harbor ring · 0/10 filled · Σ … out · +… back`, then one line per contract to accept, coloured by its
+  state: **grey** open, **pale green** seen at the terminal, **white** filled (`✓ #3 · …`). No crates show in the ship
+  for them yet. The colours are yours to change in the settings window, section **Plan tab**.
 - Covalex contracts you had accepted and scanned before that fit exactly one line fill it right away; the others
   count as extras.
 - **End plan** in the block's head ends it: the lines go, your cargo stays. A second **Start plan** asks
@@ -144,10 +150,19 @@ your own plan from the map, and switches to the **Cargo** tab. There, a grey blo
 
 ## At the terminal
 
-Find each contract of the plan on the terminal, accept it, open it under **ACCEPTED** and press F3. The scan fills the
-first open line of that contract: ` · plan: bulk ✓ 1/10`, and its crates go into the ship as usual. A contract the plan
-didn't list is added as an extra (` · not in plan (extra)`) and counts for the round. F3 on an offer of a contract the
-plan still needs says ` · plan: bulk`. **Undo** takes a scan back and opens its line again.
+While a plan is running, **only an accepted contract goes into the cargo**. At the terminal:
+
+1. **F3 on an offer** you want: its line turns **seen** (pale green), the cargo stays as it is:
+   `Offer seen: Covalex Junior Small · 50,250 aUEC · plan: small – cargo unchanged`. An offer the plan has no line for
+   says `Offer not in plan: … – cargo unchanged`, one whose lines are all filled ` · plan ✓`. Seen lines stay seen across
+   a restart. Two offers of the same contract for one line: the last one you scanned marks it.
+2. **Accept it**, open it under **ACCEPTED** and press F3: the scan fills the line the offer marked (or the first open
+   line of that contract): ` · plan: bulk ✓ 1/10`, and its crates go into the ship as usual.
+
+A contract the plan didn't list is added as an extra (` · not in plan (extra)`) and counts for the round. **Undo** takes
+an accepted scan back: its crates go and the line is seen again. If the scan can't tell offer from accepted, it says
+`View unclear (offer or accepted?) – cargo unchanged while a plan runs`; scan again. Without a plan, F3 works as it
+always did.
 
 ## The station bar
 
@@ -161,7 +176,8 @@ Above the block, one line for where you are:
   ` · too big (64 SCU in 16s)`, and what to collect.
 - **‹ ›** move it by hand; ticking the last line of a station moves it on by itself. It stays where it was across a
   restart.
-- The block folds when you leave the hub: the bar lists what you need. Click the block's head to open it again.
+- The block folds when you leave the hub: the bar lists what you need. Click the block's head to open it again. To keep
+  it always open or always folded, set **Plan block** in the settings window, section **Plan tab**.
 - Back at the hub: **Finish plan** keeps the round (aUEC and the time since you left) and ends the plan:
   `Plan finished: Everus Harbor ring · … aUEC · 1 h 20 min`. Your cargo stays; tick what is left as usual.
 
