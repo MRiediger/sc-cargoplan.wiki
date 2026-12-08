@@ -116,8 +116,10 @@ moons included).
 
 - A thicker line carries more aUEC; solid with `●` means seen in your scans, dashed means game data only; the colour is
   the highest rank on it. Hover over a line for the distance and its contracts.
+- Lines bend a little, so lines between stations in a row (such as the L points of a planet) lie apart; the bend is
+  only for drawing, no flight path. Stations close together are easiest to pick zoomed in.
 - **Click a station:** only what leaves there and comes back stays in full, the rest fades. Click it again for all.
-- **Mouse wheel** zooms about the cursor (0.5× to 6×), **drag** moves the map, a **double-click** fits it again.
+- **Mouse wheel** zooms about the cursor (0.5× to 24×), **drag** moves the map, a **double-click** fits it again.
 - Your active plan stands out in violet.
 
 ### Your own plan on the map
