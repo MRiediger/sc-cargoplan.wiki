@@ -114,11 +114,15 @@ The same contracts as the matrix, under the same filters, as lines between place
 crowded stations near a hub are spread a little. A place is a station or a planet's surface (`Hurston (surface)`, its
 moons included).
 
-- A thicker line carries more aUEC; solid with `●` means seen in your scans, dashed means game data only; the colour is
-  the highest rank on it. Hover over a line for the distance and its contracts.
+- At rest every line is thin and faint, so the map stays readable. **Point at a station** and its lines there and back
+  light up, **point at a line** and it does; lit, a thicker line carries more aUEC. Solid with `●` means seen in your
+  scans, dashed means game data only; the colour is the highest rank on it. Hover over a line for the distance and its
+  contracts.
 - Lines bend a little, so lines between stations in a row (such as the L points of a planet) lie apart; the bend is
   only for drawing, no flight path. Stations close together are easiest to pick zoomed in.
 - **Click a station:** only what leaves there and comes back stays in full, the rest fades. Click it again for all.
+  Pointing still lights a station or line that has faded. A locked overlay takes no pointer: click a station before
+  you lock it.
 - **Mouse wheel** zooms about the cursor (0.5× to 24×), **drag** moves the map, a **double-click** fits it again.
 - Your active plan stands out in violet.
 
