@@ -146,8 +146,8 @@ For the [Plan tab's map](Plan-tab#map) (the height of the bar below the map is *
 - **Lines at rest** (10–100 %, default 40 %): how strong every line is while nothing is pointed at, no station is in
   focus and no plan runs. Locked over the game this is all you see of the map: raise it until you can read it from
   your seat.
-- **Lines dimmed** (10–100 %, default 25 %): the lines a station in focus, a plan or the pointer leaves out. Keep it
-  below **Lines at rest**, so what you point at stands out.
+- **Lines dimmed** (10–100 %, default 40 %): the lines a station in focus, a plan or the pointer leaves out. What you
+  point at always lights up in full; set this below **Lines at rest** and the rest fades as well.
 - **Panel background**, **Panel text**: the colours of the panel a clicked line opens and of the bar below the map.
 - All four are part of the look: presets and look files carry them. **Reset to defaults** sets them back; the Plan
   tab's reset leaves them.
