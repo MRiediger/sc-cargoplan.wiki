@@ -124,8 +124,9 @@ For the [Plan tab](Plan-tab):
   button sets the same value.
 - **Your faction**: **Both sides** (the default), **Headhunters** or **Citizens for Prosperity**; Red Wind in Pyro offers
   each side its own contracts.
-- **Per landing** (1–60 min, default 10), **Per crate** (5–120 s, default 20), **Per long jump** (1–30 min, default 4,
-  a quantum jump over 10 Gm): the times behind ~aUEC/h in **Loops**.
+- **Per landing** (1–60 min, default 10), **Per surface landing** (1–60 min, default 7: an outpost, a landing zone or a
+  moon), **Per crate** (5–120 s, default 20), **Per long jump** (1–30 min, default 4, a quantum jump over 10 Gm): the
+  times behind ~aUEC/h in **Loops**.
 - **Use my measured loop times (3+ runs)** (on by default): a loop you finished three times or more with this ship uses
   your median time instead of the values above. The line under it says how many loops your ship has measured, e.g.
   `No loop measured yet with MISC Hull B – finish a plan 3 times.`

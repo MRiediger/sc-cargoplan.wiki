@@ -99,9 +99,10 @@ the stops and its contracts. A click on a row of a Stanton hub shows that hub's 
 click on a shuttle shows its own contracts instead, `Shuttle: Port Tressler ⇄ MIC-L2 (from Loops)`: what goes out, then
 under **Back** what you accept at the station. The **Type** button shows one kind of loop only.
 
-**~aUEC/h is an estimate.** It counts a time per landing, per crate and per long quantum jump (over 10 Gm), set in the
-settings (**Plan tab**: 10 min, 20 s and 4 min by default) and shown in the filter row. The travel to the loop's start
-is a column of its own and not in the figure.
+**~aUEC/h is an estimate.** It counts a time per landing at a station, per landing on a surface, per crate and per long
+quantum jump (over 10 Gm), set in the settings (**Plan tab**: 10 min, 7 min, 20 s and 4 min by default) and shown in the
+filter row (`10/7 min · 20 s · 4 min`). A row that lands on a surface says so: `3 landings (1 surface)`.
+The travel to the loop's start is a column of its own and not in the figure.
 
 **aUEC/crate** helps when loading and unloading take most of your time. It ignores landings and jumps, so a far direct
 run with a few large crates can top it while paying less per hour.
@@ -109,6 +110,22 @@ run with a few large crates can top it while paying less per hour.
 **Measured times:** finish the same loop three times with the same ship (see [Finish plan](#the-station-bar)) and its row
 uses the median of your last seven times instead: `measured 3× · 1 h 20 min`, without `~`. Switch it off in the
 settings, **Use my measured loop times (3+ runs)**.
+
+## Planetary
+
+Covalex's planetary contracts (from and to outposts, landing zones and moons of one planet) are on the board of that
+planet's hub. **Scan them on the surface first:** the game data leave one side of most of them empty, and no hub stands
+in for it, so the planner only knows where they go from your scans (or where the data name five places or fewer).
+After a scan:
+
+- **Loops** show them as direct runs and shuttles from where they start, `direct Lorville → Ita · Junior Direct Small`,
+  with `(2 surface)` in the details. A click on such a row shows no recipe: none stands at an outpost.
+- **Recipe**: under **Planetary (surface)** what your scans saw leave the hub for the surface, a trip of its own with
+  its own sum line. F3 on a planetary offer says `fits as …` against that trip, not against the stellar contracts.
+- **Your own plan on the map** takes them too; it starts at the outpost when your first mission starts there.
+
+The planner tells the planet from the places on the card, so a scan needs at least one place it knows. A planetary
+contract never joins a hub's ring.
 
 ## Map
 
@@ -211,7 +228,7 @@ Above the block, one line for where you are:
 
 ## Settings
 
-Section **Plan tab** in the settings window (see [Preferences](Preferences#plan-tab)): your rank and faction, the three
+Section **Plan tab** in the settings window (see [Preferences](Preferences#plan-tab)): your rank and faction, the four
 times for ~aUEC/h, measured loop times, and the height of the bar under the map.
 
 Your scans, the plan and the finished rounds are kept in `%LocalAppData%\SC-CargoPlan\routes.json`, next to your
