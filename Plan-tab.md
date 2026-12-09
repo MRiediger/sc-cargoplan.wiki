@@ -119,6 +119,11 @@ moons included).
   lines are at rest and faded is yours to set ([Preferences, Map](Preferences#map)). Solid with `●` means seen in your
   scans, dashed means game data only; the colour is the highest rank on it. Hover over a line for the distance and its
   contracts.
+- **Zoomed out** (below 2×, no station clicked, no plan), each planet's board is one dot: its hub, L points and surface,
+  labelled `Hurston · 6 · 126 inside` (stations, contracts within the board). Hover over it for the aUEC inside;
+  **click it** to zoom in on it. A line between two boards carries every contract between them; click it for the list.
+  Zooming back out past about 1.4× folds the boards again. In Pyro only Terminus and Bloom fold, the other stations
+  belong to no planet.
 - Lines bend a little, so lines between stations in a row (such as the L points of a planet) lie apart; the bend is
   only for drawing, no flight path. Stations close together are easiest to pick zoomed in.
 - **Click a station:** what leaves there and comes back lights up in full, the rest stays faint. Click it again for
