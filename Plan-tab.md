@@ -79,7 +79,7 @@ every contract can roll. Pick the hub with the **Hub** button.
 
 ## Loops
 
-![The loop list for a MISC Hull B with Type: direct, sorted by ~aUEC/h: each row with its type, aUEC per landing and per crate, and where its figures come from](media/plan-loops.png)
+![The loop list for a MISC Hull B with Type: shuttle, sorted by ~aUEC/h, Port Tressler ⇄ MIC-L2 on top: each row with its type, aUEC per landing and per crate, and where its figures come from](media/plan-loops.png)
 <!-- SHOT: P3 -->
 
 Which loop pays best, also away from where you are. The list compares:
@@ -153,7 +153,7 @@ shuttle needs one scan each way.
 
 ## Map
 
-![The map of Stanton zoomed in: stations around the star, contracts as faint arcs coloured by rank, dashed for game data only](https://raw.githubusercontent.com/MRiediger/sc-cargoplan/main/docs/images/plan-map.png)
+![The map of Stanton at fit: one dot per planet with the contracts inside, bundled contracts between them as faint arcs coloured by rank](https://raw.githubusercontent.com/MRiediger/sc-cargoplan/main/docs/images/plan-map.png)
 <!-- SHOT: P4 -->
 
 The same contracts as the matrix, under the same filters, as lines between places, true to scale around the star; the
