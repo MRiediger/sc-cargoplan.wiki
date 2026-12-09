@@ -129,7 +129,8 @@ contract never joins a hub's ring.
 
 **Show them in Loops** with the **Area** button next to `Stanton` (the same setting as in the matrix and on the map):
 `Planetary` shows the rows with a planetary contract, `Stellar` (the default) the others, `All areas` both. A stellar
-loop that lands on a surface stays under `Stellar`.
+loop that lands on a surface stays under `Stellar`. Planetary loops come only from your scans: until you scan an
+offer at a surface location, `Planetary` shows `No planetary loops yet – scan offers at a surface location …`.
 
 ## Map
 
