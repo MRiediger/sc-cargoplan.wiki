@@ -169,7 +169,8 @@ moons included).
   labelled `Hurston · 6 · 126 inside` (stations, contracts within the board). Hover over it for the aUEC inside;
   **click it** to zoom in on it. A line between two boards carries every contract between them; click it for the list.
   Zooming back out past about 1.4× folds the boards again. In Pyro only Terminus and Bloom fold, the other stations
-  belong to no planet.
+  belong to no planet. Clusters show while no route, draft or focus is on the map; with a running plan the map stays
+  expanded – end the plan or clear the focus to see the clusters.
 - **Outposts one by one** (any area but *Stellar*): a planet's surface reads `Hurston (surface) · 25`, the number of
   its places with contracts. **Click it** to zoom to 8×: its outposts, moons and surface stations come apart on a ring
   about the planet, each at about its real bearing (the order around the planet is right, the distance is not to
