@@ -40,9 +40,10 @@ first button picks the view: **Matrix**, **Recipe**, **Loops** or **Map**.
 | XS S M L B | contract sizes, all on | Matrix, Map |
 | Hub | Everus Harbor, Seraphim Station, Baijini Point, Port Tressler | Recipe |
 | Sort | ~aUEC/h, aUEC/loop, aUEC/landing, aUEC/crate | Loops |
+| Type | Type: all, ring, direct, system, shuttle | Loops |
 | **Start plan** | starts a plan, see [below](#start-a-plan) | Recipe, Loops, Map |
 
-Rank, faction, hub and sort are kept for the next start; the other filters, the view and the map's zoom last until you
+Rank, faction, hub, sort and type are kept for the next start; the other filters, the view and the map's zoom last until you
 close CargoPlan. Recipe and Loops plan the stellar contracts; the other areas show in the Matrix and the Map.
 
 ## Matrix
@@ -84,15 +85,19 @@ Which loop pays best, also away from where you are. The list compares:
 
 - **A hub's ring**: from a Stanton hub around the stations its contracts go to, back with contracts from those stations.
 - **A direct run**: one direct contract there and back, always two landings.
+- **A shuttle**: from a hub to one station and back, with every contract there that fits your empty ship and every one
+  back from there, accepted at that station; always two landings. A station with nothing back has no shuttle.
 - **The LEO ring** from your hub across the other hubs. It needs your scans at those hubs, since the game data name no
   destinations for the system-wide contracts; until then the row says `needs scans at Baijini Point`.
 - **A Pyro station's ring**: its stations and contracts; its aUEC come from your scans, because Red Wind templates carry
   no reward.
 
-Each row: its type (`ring`, `direct` or `system` for the LEO ring) and the loop's name, then
+Each row: its type (`ring`, `direct`, `system` for the LEO ring or `shuttle`) and the loop's name, then
 `… /loop · ~… /h · … /landing · … /crate`, then landings, crates, jumps (and how many are long), the travel there, and
 where its numbers come from. The stations follow the shortest round trip. Hover over a row for
-the stops and its contracts. A click on a row of a Stanton hub shows that hub's recipe, until you close CargoPlan.
+the stops and its contracts. A click on a row of a Stanton hub shows that hub's recipe, until you close CargoPlan; a
+click on a shuttle shows its own contracts instead, `Shuttle: Port Tressler ⇄ MIC-L2 (from Loops)`: what goes out, then
+under **Back** what you accept at the station. The **Type** button shows one kind of loop only.
 
 **~aUEC/h is an estimate.** It counts a time per landing, per crate and per long quantum jump (over 10 Gm), set in the
 settings (**Plan tab**: 10 min, 20 s and 4 min by default) and shown in the filter row. The travel to the loop's start
