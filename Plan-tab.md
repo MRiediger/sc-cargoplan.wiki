@@ -127,6 +127,10 @@ After a scan:
 The planner tells the planet from the places on the card, so a scan needs at least one place it knows. A planetary
 contract never joins a hub's ring.
 
+**Show them in Loops** with the **Area** button next to `Stanton` (the same setting as in the matrix and on the map):
+`Planetary` shows the rows with a planetary contract, `Stellar` (the default) the others, `All areas` both. A stellar
+loop that lands on a surface stays under `Stellar`.
+
 ## Map
 
 ![The map of Stanton: stations around the star, lines by aUEC and rank, dashed for game data only](https://raw.githubusercontent.com/MRiediger/sc-cargoplan/main/docs/images/plan-map.png)
