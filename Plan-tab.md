@@ -33,7 +33,7 @@ first button picks the view: **Matrix**, **Recipe**, **Loops** or **Map**.
 |---|---|---|
 | Rank | `Rank ≤ Trainee` … `Rank ≤ Master` | all views; also in the settings |
 | System | Stanton, Pyro, Interstellar | all views |
-| Area | All areas, Local, Planetary, Stellar, Interstellar | Matrix, Map |
+| Area | All areas, Local, Planetary, Stellar, Interstellar | Matrix, Loops, Map |
 | Direct | Direct: any, Direct only, No direct | Matrix, Map |
 | Contractor | Any contractor, Covalex, Red Wind | Matrix, Map |
 | Faction | Any faction, Headhunters, CFP | Matrix, Map; also in the settings |
@@ -44,7 +44,8 @@ first button picks the view: **Matrix**, **Recipe**, **Loops** or **Map**.
 | **Start plan** | starts a plan, see [below](#start-a-plan) | Recipe, Loops, Map |
 
 Rank, faction, hub, sort and type are kept for the next start; the other filters, the view and the map's zoom last until you
-close CargoPlan. Recipe and Loops plan the stellar contracts; the other areas show in the Matrix and the Map.
+close CargoPlan. Recipe and Loops plan stellar, [planetary](#planetary) and [local](#local) contracts; interstellar ones show
+in the Matrix and the Map.
 
 ## Matrix
 
@@ -128,9 +129,27 @@ The planner tells the planet from the places on the card, so a scan needs at lea
 contract never joins a hub's ring.
 
 **Show them in Loops** with the **Area** button next to `Stanton` (the same setting as in the matrix and on the map):
-`Planetary` shows the rows with a planetary contract, `Stellar` (the default) the others, `All areas` both. A stellar
+`Planetary` shows the rows with a planetary contract, `Local` those with a local one, `Stellar` (the default) the others,
+`All areas` all of them. A stellar
 loop that lands on a surface stays under `Stellar`. Planetary loops come only from your scans: until you scan an
 offer at a surface location, `Planetary` shows `No planetary loops yet – scan offers at a surface location …`.
+
+## Local
+
+Covalex's local contracts (Hurston and microTech only) work like the planetary ones: on the board of the planet's hub,
+no hub stands in for an empty side, and the planner learns where they go from your scans.
+
+**One scan is enough for a direct run.** Every local contract has one side with exactly one place (an outpost or
+Lorville) and the whole planet on the other. The one place counts; the other side comes from what you scanned. So a
+single scan of a local offer (at Lorville or New Babbage, say) opens the direct run from that contract's pickup, and a
+shuttle needs one scan each way.
+
+- **Loops**: the **Area** button on `Local` shows them; until you scan one it says
+  `No local loops yet – scan local offers where they are shown; loops appear from your scans.` A row is never local and
+  planetary at once.
+- **Recipe**: under **Local** what your scans saw leave the hub, a trip of its own. That is rare: a local contract
+  starts at a hub only where the game data leave its pickup open. F3 on a local offer says `fits as …` against that trip.
+- **Your own plan on the map** takes them too.
 
 ## Map
 
