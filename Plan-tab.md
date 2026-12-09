@@ -170,6 +170,11 @@ moons included).
   **click it** to zoom in on it. A line between two boards carries every contract between them; click it for the list.
   Zooming back out past about 1.4× folds the boards again. In Pyro only Terminus and Bloom fold, the other stations
   belong to no planet.
+- **Outposts one by one** (any area but *Stellar*): a planet's surface reads `Hurston (surface) · 25`, the number of
+  its places with contracts. **Click it** to zoom to 8×: its outposts, moons and surface stations come apart on a ring
+  about the planet, each at about its real bearing (the order around the planet is right, the distance is not to
+  scale). A line from outpost to outpost is a contract like any other: point at it, click it, **+** it into your plan.
+  Zooming back out past about 5.6× folds them into the surface again. Under *Stellar* the map stays as it was.
 - Lines bend a little, so lines between stations in a row (such as the L points of a planet) lie apart; the bend is
   only for drawing, no flight path. Stations close together are easiest to pick zoomed in.
 - **Click a station:** what leaves there and comes back lights up in full, the rest stays faint. Click it again for
