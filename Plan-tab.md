@@ -115,7 +115,8 @@ crowded stations near a hub are spread a little. A place is a station or a plane
 moons included).
 
 - At rest every line is thin and faint, so the map stays readable. **Point at a station** and its lines there and back
-  light up, **point at a line** and it does; lit, a thicker line carries more aUEC. Solid with `●` means seen in your
+  light up, **point at a line** and it does, and the rest fades; lit, a thicker line carries more aUEC. How strong the
+  lines are at rest and faded is yours to set ([Preferences, Map](Preferences#map)). Solid with `●` means seen in your
   scans, dashed means game data only; the colour is the highest rank on it. Hover over a line for the distance and its
   contracts.
 - Lines bend a little, so lines between stations in a row (such as the L points of a planet) lie apart; the bend is

@@ -41,8 +41,8 @@ The overlay follows while you drag. Esc or a click elsewhere closes the picker.
 
 ## The sections
 
-The sections **Window**, **Legend**, **Legend layout**, **Crates**, **Header**, **Buttons**, **Ship view**, **Plan tab**
-and **VR** each have **Reset to defaults**. **Tool windows** and **Hotkeys** have none.
+The sections **Window**, **Legend**, **Legend layout**, **Crates**, **Header**, **Buttons**, **Ship view**, **Plan tab**,
+**Map** and **VR** each have **Reset to defaults**. **Tool windows** and **Hotkeys** have none.
 
 ### Window
 
@@ -138,6 +138,19 @@ For the [Plan tab](Plan-tab):
   offer scanned at the terminal (pale green), contract accepted (white). They are part of the look: presets and look
   files carry them.
 - **Reset to defaults** sets all of the above back, colours included; **Show the Plan tab** stays as it is.
+
+### Map
+
+For the [Plan tab's map](Plan-tab#map) (the height of the bar below the map is **Map legend height** under **Plan tab**):
+
+- **Lines at rest** (10–100 %, default 40 %): how strong every line is while nothing is pointed at, no station is in
+  focus and no plan runs. Locked over the game this is all you see of the map: raise it until you can read it from
+  your seat.
+- **Lines dimmed** (10–100 %, default 25 %): the lines a station in focus, a plan or the pointer leaves out. Keep it
+  below **Lines at rest**, so what you point at stands out.
+- **Panel background**, **Panel text**: the colours of the panel a clicked line opens and of the bar below the map.
+- All four are part of the look: presets and look files carry them. **Reset to defaults** sets them back; the Plan
+  tab's reset leaves them.
 
 ### VR
 
