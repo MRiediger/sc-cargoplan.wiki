@@ -68,6 +68,8 @@ block's start either, see [Coming from v0.9.1](#coming-from-v091).
 **Going back to v0.9.2** after v0.10.0: end a running shuttle plan first; v0.9.2 doesn't know the loop list's type, the
 time per surface landing and the map's values either, see [Coming from v0.9.2](#coming-from-v092).
 
+**Going back to v0.10.0** after v0.10.1: nothing to do, see [Coming from v0.10.0](#coming-from-v0100).
+
 ### Uninstall
 
 Close the overlay and delete the CargoPlan folder. To remove your settings and plan too, delete
@@ -91,14 +93,30 @@ The overlay shows your ship with empty racks, the line **No cargo. Open the edit
 2. Open a contract in the mobiGlas and press **F3** (see [Scanning contracts](Scanning-contracts)), or click
    **Open editor** and type your contracts (see [Plan and editor](Plan-and-editor)).
 
+### Coming from v0.10.0
+
+Click **Update** in the bottom line (see [Updates](Updates)); your plan, ticks, settings and scans stay.
+
+- **Fixed:** planetary contracts. Where the game data leave one side open, that side is the planet's hub, as the
+  contract cards say; so these contracts show in the matrix (`⌂` in a cell's tool tip), in Loops and in the recipe
+  without a scan (see [Plan tab › Planetary](Plan-tab#planetary)).
+- **Fixed:** scans at the surface count. CargoPlan reads a place that the card breaks across two lines whole, and it
+  knows places as the game spells them (`Teasa Spaceport in Lorville`, `… on Clio`). Scans you made with v0.10.0 count
+  too; a place read only by its first words goes once a scan of that contract names a place that starts with them.
+- **Fixed:** in Loops, a click on a direct, shuttle, LEO, surface or Pyro row shows that row's own contracts, not the
+  hub's recipe (see [Plan tab › Loops](Plan-tab#loops)).
+- **Going back to v0.10.0:** nothing to do; `routes.json`, plan and settings read in both versions. v0.10.0 matches
+  fewer of your planetary scans.
+
 ### Coming from v0.9.2
 
 Click **Update** in the bottom line (see [Updates](Updates)); your plan, ticks and settings stay.
 
 - **New:** shuttles in the loop list, from a hub to one station and back with every contract that fits each way, and a
   **Type** button that shows one kind of loop (see [Plan tab › Loops](Plan-tab#loops)).
-- **New:** planetary and local contracts in the planner. Their loops come from your scans: scan offers at a surface
-  location first (see [Plan tab › Planetary](Plan-tab#planetary)). A loop that lands on a surface now counts the time
+- **New:** planetary and local contracts in the planner. Local loops come from your scans: scan offers at a surface
+  location first; planetary ones start at the planet's hub without a scan since v0.10.1 (see
+  [Plan tab › Planetary](Plan-tab#planetary)). A loop that lands on a surface now counts the time
   per surface landing (7 min by default) instead of a station's; set it in the settings, section **Plan tab**.
 - **New:** the map's lines stay faint until you point at them, how faint is yours to set in the new settings section
   **Map**; zoomed out, each planet's board is one dot, and outside *Stellar* its outposts come apart from 8× (see

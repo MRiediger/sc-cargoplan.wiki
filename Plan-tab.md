@@ -96,9 +96,11 @@ Which loop pays best, also away from where you are. The list compares:
 Each row: its type (`ring`, `direct`, `system` for the LEO ring or `shuttle`) and the loop's name, then
 `… /loop · ~… /h · … /landing · … /crate`, then landings, crates, jumps (and how many are long), the travel there, and
 where its numbers come from. The stations follow the shortest round trip. Hover over a row for
-the stops and its contracts. A click on a row of a Stanton hub shows that hub's recipe, until you close CargoPlan; a
-click on a shuttle shows its own contracts instead, `Shuttle: Port Tressler ⇄ MIC-L2 (from Loops)`: what goes out, then
-under **Back** what you accept at the station. The **Type** button shows one kind of loop only.
+the stops and its contracts. A click on a hub's ring shows that hub's recipe, until you close CargoPlan; a click on
+any other row shows its own contracts instead, `Direct: Port Tressler → New Babbage (from Loops)`,
+`Shuttle: Port Tressler ⇄ MIC-L2 (from Loops)` or `LEO ring from Everus Harbor (from Loops)`: what goes out, then
+under **Back** what you accept at the station. The hub button goes back to a hub's recipe. A row that still needs scans
+is only marked. The **Type** button shows one kind of loop only.
 
 **~aUEC/h is an estimate.** It counts a time per landing at a station, per landing on a surface, per crate and per long
 quantum jump (over 10 Gm), set in the settings (**Plan tab**: 10 min, 7 min, 20 s and 4 min by default) and shown in the
@@ -115,14 +117,21 @@ settings, **Use my measured loop times (3+ runs)**.
 ## Planetary
 
 Covalex's planetary contracts (from and to outposts, landing zones and moons of one planet) are on the board of that
-planet's hub. **Scan them on the surface first:** the game data leave one side of most of them empty, and no hub stands
-in for it, so the planner only knows where they go from your scans (or where the data name five places or fewer).
-After a scan:
+planet's hub, and you see that board anywhere near the planet, on the surface too. **Where the game data leave one side
+empty, that side is the planet's hub** (Everus Harbor, Seraphim Station, Baijini Point or Port Tressler), as the cards
+say: an offer you see at an outpost on microTech still reads "from a freight elevator at Port Tressler above microTech",
+and a contract from the surface delivers to Port Tressler. So these contracts show **without a scan**, starting at the
+hub or going back to it. The hub is not in the game data: a cell's tool tip marks such a contract with `⌂`.
 
-- **Loops** show them as direct runs and shuttles from where they start, `direct Lorville → Ita · Junior Direct Small`,
-  with `(2 surface)` in the details. A click on such a row shows no recipe: none stands at an outpost.
-- **Recipe**: under **Planetary (surface)** what your scans saw leave the hub for the surface, a trip of its own with
-  its own sum line. F3 on a planetary offer says `fits as …` against that trip, not against the stellar contracts.
+**Scans still teach it the rest:** a side that names more than five places (where it really goes, the planner learns
+from your scans) and the contracts that leave both sides empty (outposts the game data don't place, like Shubin's or
+Rayari's).
+
+- **Loops** show them as direct runs and shuttles from where they start, `direct Port Tressler → New Babbage · Rookie
+  Direct Small` or, after a scan, `direct Lorville → Ita · Junior Direct Small`, with `(2 surface)` in the details.
+  A click on such a row shows its own contracts, as for every row but a ring.
+- **Recipe**: under **Planetary (surface)** what leaves the hub for the surface, a trip of its own with its own sum
+  line. F3 on a planetary offer says `fits as …` against that trip, not against the stellar contracts.
 - **Your own plan on the map** takes them too; it starts at the outpost when your first mission starts there.
 
 The planner tells the planet from the places on the card, so a scan needs at least one place it knows. A planetary
@@ -131,13 +140,13 @@ contract never joins a hub's ring.
 **Show them in Loops** with the **Area** button next to `Stanton` (the same setting as in the matrix and on the map):
 `Planetary` shows the rows with a planetary contract, `Local` those with a local one, `Stellar` (the default) the others,
 `All areas` all of them. A stellar
-loop that lands on a surface stays under `Stellar`. Planetary loops come only from your scans: until you scan an
-offer at a surface location, `Planetary` shows `No planetary loops yet – scan offers at a surface location …`.
+loop that lands on a surface stays under `Stellar`. Where no planetary row fits your ship and rank yet, `Planetary`
+shows `No planetary loops yet – scan offers at a surface location …`.
 
 ## Local
 
-Covalex's local contracts (Hurston and microTech only) work like the planetary ones: on the board of the planet's hub,
-no hub stands in for an empty side, and the planner learns where they go from your scans.
+Covalex's local contracts (Hurston and microTech only) are on the board of the planet's hub too, but unlike the
+planetary ones **no hub stands in for an empty side**, so the planner learns where they go from your scans.
 
 **One scan is enough for a direct run.** Every local contract has one side with exactly one place (an outpost or
 Lorville) and the whole planet on the other. The one place counts; the other side comes from what you scanned. So a

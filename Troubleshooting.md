@@ -79,14 +79,30 @@ drafts from Fleetyards. See [Ships and cargo grids](Ships-and-cargo-grids#ship-d
   so start it again as administrator.
 - **`Ship file hyun.json skipped: same ship as hy_n.json (newer).`** in amber at each start after the ship data update
   `ships-2026.12`: harmless. That data release has the GAMA Hyun twice (**GAMA Hyun** and **GAMA Hyūn**, same cargo
-  grid), and CargoPlan keeps one. The line goes with the next data release. v0.9.2 and older show the Hyun twice; pick
-  either.
+  grid), and CargoPlan keeps one. The line goes once the data have the Hyun once. v0.9.2 and older show the Hyun twice;
+  pick either.
+
+Planetary contracts from the hub and planetary scans that count are new in v0.10.1:
+
+- **A planetary scan counts for no contract:** `cargoplan.log` says `Routes: … none (…)` with the contract and why,
+  such as `places outside the template's pools: …`. The scan stays in `routes.json` and counts once the game data or a
+  new scan allow it. Known cases:
+  - outposts the game data don't place yet (Rayari's and Shubin's; their cards name no moon);
+  - a contract whose card picks up at the hub (Port Tressler) while the game data name only surface places for its
+    pickup;
+  - two contracts with the same rank, size, reward and commodity but different places: CargoPlan takes them as one;
+  - a place an older version read only by its first words (`microTech`): it goes only with a scan of that contract that
+    names a place starting with them.
+- **Going back to v0.10.0:** nothing is lost. v0.10.0 reads `routes.json` as it is and matches fewer planetary scans
+  (in a test with 148 scans, 100 instead of 138).
 
 Shuttles, planetary and local contracts and the new map are new in v0.10.0:
 
-- **No planetary or local loops:** they come only from your scans, since the game data leave one side of most of these
-  contracts open. Scan offers at a surface location (Lorville, an outpost) first; until then the list says
-  `No planetary loops yet – …` (see [Plan tab › Planetary](Plan-tab#planetary)).
+- **No local loops:** they come only from your scans, since the game data leave one side of these contracts open. Scan
+  offers where the terminal shows them first; until then the list says `No local loops yet – …` (see
+  [Plan tab › Local](Plan-tab#local)). Planetary contracts start at the planet's hub without a scan since v0.10.1;
+  where no planetary row fits your ship and rank, the list says `No planetary loops yet – …` (see
+  [Plan tab › Planetary](Plan-tab#planetary)).
 - **No clusters on the map:** clusters show while no route, draft or focus is on the map; with a running plan the map
   stays expanded – end the plan or clear the focus to see the clusters.
 - **Going back to v0.9.2 while a shuttle plan runs:** v0.9.2 can't read `routes.json`: it shows no plan, no `●` in the
