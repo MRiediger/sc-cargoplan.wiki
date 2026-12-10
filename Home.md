@@ -2,10 +2,12 @@ SC-CargoPlan is a load-plan overlay for Star Citizen hauling. Before you load, i
 which rack of your ship, and it shows that plan in a translucent window next to the game. At each stop you tick off
 what the cargo elevator took.
 
-**Applies to v0.10.0.** New: [shuttles](Plan-tab#loops) from a hub to one station and back, with a **Type** button
-for the loop list; [planetary](Plan-tab#planetary) and [local](Plan-tab#local) contracts from your scans, with a time
-per surface landing; and a [map](Plan-tab#map) whose lines stay faint until you point at them, that folds each planet's
-board into one dot when zoomed out and shows outposts one by one.
+**Applies to v0.10.1.** Fixed: [planetary](Plan-tab#planetary) contracts show from the planet's hub without a scan,
+and scans at the surface count; a click on any [loop](Plan-tab#loops) row but a ring shows its own contracts.
+New in v0.10.0: [shuttles](Plan-tab#loops) from a hub to one station and back, with a **Type** button for the loop
+list; [planetary](Plan-tab#planetary) and [local](Plan-tab#local) contracts, with a time per surface landing; and a
+[map](Plan-tab#map) whose lines stay faint until you point at them, that folds each planet's board into one dot when
+zoomed out and shows outposts one by one.
 
 ![F3 on a contract in the mobiGlas: its crates appear in the racks of the MISC Hull A](https://raw.githubusercontent.com/MRiediger/sc-cargoplan/main/docs/images/hero.gif)
 <!-- SHOT: E1 -->
