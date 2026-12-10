@@ -96,9 +96,11 @@ Which loop pays best, also away from where you are. The list compares:
 Each row: its type (`ring`, `direct`, `system` for the LEO ring or `shuttle`) and the loop's name, then
 `… /loop · ~… /h · … /landing · … /crate`, then landings, crates, jumps (and how many are long), the travel there, and
 where its numbers come from. The stations follow the shortest round trip. Hover over a row for
-the stops and its contracts. A click on a row of a Stanton hub shows that hub's recipe, until you close CargoPlan; a
-click on a shuttle shows its own contracts instead, `Shuttle: Port Tressler ⇄ MIC-L2 (from Loops)`: what goes out, then
-under **Back** what you accept at the station. The **Type** button shows one kind of loop only.
+the stops and its contracts. A click on a hub's ring shows that hub's recipe, until you close CargoPlan; a click on
+any other row shows its own contracts instead, `Direct: Port Tressler → New Babbage (from Loops)`,
+`Shuttle: Port Tressler ⇄ MIC-L2 (from Loops)` or `LEO ring from Everus Harbor (from Loops)`: what goes out, then
+under **Back** what you accept at the station. The hub button goes back to a hub's recipe. A row that still needs scans
+is only marked. The **Type** button shows one kind of loop only.
 
 **~aUEC/h is an estimate.** It counts a time per landing at a station, per landing on a surface, per crate and per long
 quantum jump (over 10 Gm), set in the settings (**Plan tab**: 10 min, 7 min, 20 s and 4 min by default) and shown in the
@@ -120,7 +122,7 @@ in for it, so the planner only knows where they go from your scans (or where the
 After a scan:
 
 - **Loops** show them as direct runs and shuttles from where they start, `direct Lorville → Ita · Junior Direct Small`,
-  with `(2 surface)` in the details. A click on such a row shows no recipe: none stands at an outpost.
+  with `(2 surface)` in the details. A click on such a row shows its own contracts, as for every row but a ring.
 - **Recipe**: under **Planetary (surface)** what your scans saw leave the hub for the surface, a trip of its own with
   its own sum line. F3 on a planetary offer says `fits as …` against that trip, not against the stellar contracts.
 - **Your own plan on the map** takes them too; it starts at the outpost when your first mission starts there.
