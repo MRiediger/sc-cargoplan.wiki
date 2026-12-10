@@ -77,8 +77,34 @@ drafts from Fleetyards. See [Ships and cargo grids](Ships-and-cargo-grids#ship-d
   ([A hotkey does nothing](#a-hotkey-does-nothing)). If you run CargoPlan as administrator: an update starts it again
   the way you started it; after the Windows prompt from a `Program Files` folder it runs without administrator rights,
   so start it again as administrator.
-- **GAMA Hyun twice in the ship list** after the ship data update `ships-2026.12`: once as **GAMA Hyun**, once as
-  **GAMA Hyūn**, with the same cargo grid; pick either. The next data release removes the duplicate.
+- **`Ship file hyun.json skipped: same ship as hy_n.json (newer).`** in amber at each start after the ship data update
+  `ships-2026.12`: harmless. That data release has the GAMA Hyun twice (**GAMA Hyun** and **GAMA Hyūn**, same cargo
+  grid), and CargoPlan keeps one. The line goes with the next data release. v0.9.2 and older show the Hyun twice; pick
+  either.
+
+Shuttles, planetary and local contracts and the new map are new in v0.10.0:
+
+- **No planetary or local loops:** they come only from your scans, since the game data leave one side of most of these
+  contracts open. Scan offers at a surface location (Lorville, an outpost) first; until then the list says
+  `No planetary loops yet – …` (see [Plan tab › Planetary](Plan-tab#planetary)).
+- **No clusters on the map:** clusters show while no route, draft or focus is on the map; with a running plan the map
+  stays expanded – end the plan or clear the focus to see the clusters.
+- **Going back to v0.9.2 while a shuttle plan runs:** v0.9.2 can't read `routes.json`: it shows no plan, no `●` in the
+  matrix and no measured loop times, and says so only in `cargoplan.log` (`… LoopKind 'shuttle' is unknown …`). Its
+  first scan or **Start plan** moves the file aside as `routes.json.unreadable-<date>-<time>` and starts a new one.
+  Click **End plan** before you go back: without a running shuttle plan v0.9.2 reads the file. To get the old file back
+  in v0.10.0, close the overlay, delete `routes.json` and rename the `.unreadable-…` file to `routes.json`; what v0.9.2
+  noted in between is lost.
+- **Finished shuttle rounds in v0.9.2:** v0.9.2 leaves them out (`runs[0] left out: LoopKind 'shuttle' is unknown …` in
+  `cargoplan.log`) and drops them from `routes.json` at its first save; your other rounds stay. Planetary and local plans
+  and scans read in v0.9.2, which doesn't use those scans.
+- **Going back to v0.9.2** after you set the loop list's **Type**, the **Per surface landing** time or the map's lines
+  or panel colours: v0.9.2 starts with default settings and says so (`… The JSON property 'loopsType' could not be
+  mapped …`, `… 'surface' …` or `… 'map' …`). To keep yours, set **Type: all** in the loop list, click **Reset to
+  defaults** in the settings, sections **Plan tab** (it resets rank, faction, times and the map legend too) and **Map**,
+  before you go back; or close the overlay, open `%LocalAppData%\SC-CargoPlan\settings.json` and delete the lines
+  `"loopsType"` in `"routes"` and `"surface"` in `"times"` and the `"map": { … }` block in `"appearance"`, each with the
+  comma at the end of the line before it. A look file exported with map values of your own doesn't import in v0.9.2.
 
 Seen lines in the plan and the loop sort by aUEC per crate are new in v0.9.2:
 

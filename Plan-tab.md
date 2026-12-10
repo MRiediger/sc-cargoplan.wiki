@@ -33,17 +33,19 @@ first button picks the view: **Matrix**, **Recipe**, **Loops** or **Map**.
 |---|---|---|
 | Rank | `Rank ≤ Trainee` … `Rank ≤ Master` | all views; also in the settings |
 | System | Stanton, Pyro, Interstellar | all views |
-| Area | All areas, Local, Planetary, Stellar, Interstellar | Matrix, Map |
+| Area | All areas, Local, Planetary, Stellar, Interstellar | Matrix, Loops, Map |
 | Direct | Direct: any, Direct only, No direct | Matrix, Map |
 | Contractor | Any contractor, Covalex, Red Wind | Matrix, Map |
 | Faction | Any faction, Headhunters, CFP | Matrix, Map; also in the settings |
 | XS S M L B | contract sizes, all on | Matrix, Map |
 | Hub | Everus Harbor, Seraphim Station, Baijini Point, Port Tressler | Recipe |
 | Sort | ~aUEC/h, aUEC/loop, aUEC/landing, aUEC/crate | Loops |
+| Type | Type: all, ring, direct, system, shuttle | Loops |
 | **Start plan** | starts a plan, see [below](#start-a-plan) | Recipe, Loops, Map |
 
-Rank, faction, hub and sort are kept for the next start; the other filters, the view and the map's zoom last until you
-close CargoPlan. Recipe and Loops plan the stellar contracts; the other areas show in the Matrix and the Map.
+Rank, faction, hub, sort and type are kept for the next start; the other filters, the view and the map's zoom last until you
+close CargoPlan. Recipe and Loops plan stellar, [planetary](#planetary) and [local](#local) contracts; interstellar ones show
+in the Matrix and the Map.
 
 ## Matrix
 
@@ -77,26 +79,31 @@ every contract can roll. Pick the hub with the **Hub** button.
 
 ## Loops
 
-![The loop list for a MISC Hull B, sorted by ~aUEC/h: hub rings first, then direct runs, each row with its type and aUEC per crate](media/plan-loops.png)
+![The loop list for a MISC Hull B with Type: shuttle, sorted by ~aUEC/h, Port Tressler ⇄ MIC-L2 on top: each row with its type, aUEC per landing and per crate, and where its figures come from](media/plan-loops.png)
 <!-- SHOT: P3 -->
 
 Which loop pays best, also away from where you are. The list compares:
 
 - **A hub's ring**: from a Stanton hub around the stations its contracts go to, back with contracts from those stations.
 - **A direct run**: one direct contract there and back, always two landings.
+- **A shuttle**: from a hub to one station and back, with every contract there that fits your empty ship and every one
+  back from there, accepted at that station; always two landings. A station with nothing back has no shuttle.
 - **The LEO ring** from your hub across the other hubs. It needs your scans at those hubs, since the game data name no
   destinations for the system-wide contracts; until then the row says `needs scans at Baijini Point`.
 - **A Pyro station's ring**: its stations and contracts; its aUEC come from your scans, because Red Wind templates carry
   no reward.
 
-Each row: its type (`ring`, `direct` or `system` for the LEO ring) and the loop's name, then
+Each row: its type (`ring`, `direct`, `system` for the LEO ring or `shuttle`) and the loop's name, then
 `… /loop · ~… /h · … /landing · … /crate`, then landings, crates, jumps (and how many are long), the travel there, and
 where its numbers come from. The stations follow the shortest round trip. Hover over a row for
-the stops and its contracts. A click on a row of a Stanton hub shows that hub's recipe, until you close CargoPlan.
+the stops and its contracts. A click on a row of a Stanton hub shows that hub's recipe, until you close CargoPlan; a
+click on a shuttle shows its own contracts instead, `Shuttle: Port Tressler ⇄ MIC-L2 (from Loops)`: what goes out, then
+under **Back** what you accept at the station. The **Type** button shows one kind of loop only.
 
-**~aUEC/h is an estimate.** It counts a time per landing, per crate and per long quantum jump (over 10 Gm), set in the
-settings (**Plan tab**: 10 min, 20 s and 4 min by default) and shown in the filter row. The travel to the loop's start
-is a column of its own and not in the figure.
+**~aUEC/h is an estimate.** It counts a time per landing at a station, per landing on a surface, per crate and per long
+quantum jump (over 10 Gm), set in the settings (**Plan tab**: 10 min, 7 min, 20 s and 4 min by default) and shown in the
+filter row (`10/7 min · 20 s · 4 min`). A row that lands on a surface says so: `3 landings (1 surface)`.
+The travel to the loop's start is a column of its own and not in the figure.
 
 **aUEC/crate** helps when loading and unloading take most of your time. It ignores landings and jumps, so a far direct
 run with a few large crates can top it while paying less per hour.
@@ -105,19 +112,76 @@ run with a few large crates can top it while paying less per hour.
 uses the median of your last seven times instead: `measured 3× · 1 h 20 min`, without `~`. Switch it off in the
 settings, **Use my measured loop times (3+ runs)**.
 
+## Planetary
+
+Covalex's planetary contracts (from and to outposts, landing zones and moons of one planet) are on the board of that
+planet's hub. **Scan them on the surface first:** the game data leave one side of most of them empty, and no hub stands
+in for it, so the planner only knows where they go from your scans (or where the data name five places or fewer).
+After a scan:
+
+- **Loops** show them as direct runs and shuttles from where they start, `direct Lorville → Ita · Junior Direct Small`,
+  with `(2 surface)` in the details. A click on such a row shows no recipe: none stands at an outpost.
+- **Recipe**: under **Planetary (surface)** what your scans saw leave the hub for the surface, a trip of its own with
+  its own sum line. F3 on a planetary offer says `fits as …` against that trip, not against the stellar contracts.
+- **Your own plan on the map** takes them too; it starts at the outpost when your first mission starts there.
+
+The planner tells the planet from the places on the card, so a scan needs at least one place it knows. A planetary
+contract never joins a hub's ring.
+
+**Show them in Loops** with the **Area** button next to `Stanton` (the same setting as in the matrix and on the map):
+`Planetary` shows the rows with a planetary contract, `Local` those with a local one, `Stellar` (the default) the others,
+`All areas` all of them. A stellar
+loop that lands on a surface stays under `Stellar`. Planetary loops come only from your scans: until you scan an
+offer at a surface location, `Planetary` shows `No planetary loops yet – scan offers at a surface location …`.
+
+## Local
+
+Covalex's local contracts (Hurston and microTech only) work like the planetary ones: on the board of the planet's hub,
+no hub stands in for an empty side, and the planner learns where they go from your scans.
+
+**One scan is enough for a direct run.** Every local contract has one side with exactly one place (an outpost or
+Lorville) and the whole planet on the other. The one place counts; the other side comes from what you scanned. So a
+single scan of a local offer (at Lorville or New Babbage, say) opens the direct run from that contract's pickup, and a
+shuttle needs one scan each way.
+
+- **Loops**: the **Area** button on `Local` shows them; until you scan one it says
+  `No local loops yet – scan local offers where they are shown; loops appear from your scans.` A row is never local and
+  planetary at once.
+- **Recipe**: under **Local** what your scans saw leave the hub, a trip of its own. That is rare: a local contract
+  starts at a hub only where the game data leave its pickup open. F3 on a local offer says `fits as …` against that trip.
+- **Your own plan on the map** takes them too.
+
 ## Map
 
-![The map of Stanton: stations around the star, lines by aUEC and rank, dashed for game data only](https://raw.githubusercontent.com/MRiediger/sc-cargoplan/main/docs/images/plan-map.png)
+![The map of Stanton at fit: one dot per planet with the contracts inside, bundled contracts between them as faint arcs coloured by rank](https://raw.githubusercontent.com/MRiediger/sc-cargoplan/main/docs/images/plan-map.png)
 <!-- SHOT: P4 -->
 
 The same contracts as the matrix, under the same filters, as lines between places, true to scale around the star; the
 crowded stations near a hub are spread a little. A place is a station or a planet's surface (`Hurston (surface)`, its
 moons included).
 
-- A thicker line carries more aUEC; solid with `●` means seen in your scans, dashed means game data only; the colour is
-  the highest rank on it. Hover over a line for the distance and its contracts.
-- **Click a station:** only what leaves there and comes back stays in full, the rest fades. Click it again for all.
-- **Mouse wheel** zooms about the cursor (0.5× to 6×), **drag** moves the map, a **double-click** fits it again.
+- At rest every line is thin and faint, so the map stays readable. **Point at a station** and its lines there and back
+  light up, **point at a line** and it does; lit, a thicker line carries more aUEC. How strong the
+  lines are at rest and faded is yours to set ([Preferences, Map](Preferences#map)). Solid with `●` means seen in your
+  scans, dashed means game data only; the colour is the highest rank on it. Hover over a line for the distance and its
+  contracts.
+- **Zoomed out** (below 2×, no station clicked, no plan), each planet's board is one dot: its hub, L points and surface,
+  labelled `Hurston · 6 · 126 inside` (stations, contracts within the board). Hover over it for the aUEC inside;
+  **click it** to zoom in on it. A line between two boards carries every contract between them; click it for the list.
+  Zooming back out past about 1.4× folds the boards again. In Pyro only Terminus and Bloom fold, the other stations
+  belong to no planet. Clusters show while no route, draft or focus is on the map; with a running plan the map stays
+  expanded – end the plan or clear the focus to see the clusters.
+- **Outposts one by one** (any area but *Stellar*): a planet's surface reads `Hurston (surface) · 25`, the number of
+  its places with contracts. **Click it** to zoom to 8×: its outposts, moons and surface stations come apart on a ring
+  about the planet, each at about its real bearing (the order around the planet is right, the distance is not to
+  scale). A line from outpost to outpost is a contract like any other: point at it, click it, **+** it into your plan.
+  Zooming back out past about 5.6× folds them into the surface again. Under *Stellar* the map stays as it was.
+- Lines bend a little, so lines between stations in a row (such as the L points of a planet) lie apart; the bend is
+  only for drawing, no flight path. Stations close together are easiest to pick zoomed in.
+- **Click a station:** what leaves there and comes back lights up in full, the rest stays faint. Click it again for
+  all. Pointing still lights any other station or line. A locked overlay takes no pointer: click a station before
+  you lock it.
+- **Mouse wheel** zooms about the cursor (0.5× to 24×), **drag** moves the map, a **double-click** fits it again.
 - Your active plan stands out in violet.
 
 ### Your own plan on the map
@@ -194,7 +258,7 @@ Above the block, one line for where you are:
 
 ## Settings
 
-Section **Plan tab** in the settings window (see [Preferences](Preferences#plan-tab)): your rank and faction, the three
+Section **Plan tab** in the settings window (see [Preferences](Preferences#plan-tab)): your rank and faction, the four
 times for ~aUEC/h, measured loop times, and the height of the bar under the map.
 
 Your scans, the plan and the finished rounds are kept in `%LocalAppData%\SC-CargoPlan\routes.json`, next to your

@@ -41,8 +41,8 @@ The overlay follows while you drag. Esc or a click elsewhere closes the picker.
 
 ## The sections
 
-The sections **Window**, **Legend**, **Legend layout**, **Crates**, **Header**, **Buttons**, **Ship view**, **Plan tab**
-and **VR** each have **Reset to defaults**. **Tool windows** and **Hotkeys** have none.
+The sections **Window**, **Legend**, **Legend layout**, **Crates**, **Header**, **Buttons**, **Ship view**, **Plan tab**,
+**Map** and **VR** each have **Reset to defaults**. **Tool windows** and **Hotkeys** have none.
 
 ### Window
 
@@ -124,8 +124,9 @@ For the [Plan tab](Plan-tab):
   button sets the same value.
 - **Your faction**: **Both sides** (the default), **Headhunters** or **Citizens for Prosperity**; Red Wind in Pyro offers
   each side its own contracts.
-- **Per landing** (1–60 min, default 10), **Per crate** (5–120 s, default 20), **Per long jump** (1–30 min, default 4,
-  a quantum jump over 10 Gm): the times behind ~aUEC/h in **Loops**.
+- **Per landing** (1–60 min, default 10), **Per surface landing** (1–60 min, default 7: an outpost, a landing zone or a
+  moon), **Per crate** (5–120 s, default 20), **Per long jump** (1–30 min, default 4, a quantum jump over 10 Gm): the
+  times behind ~aUEC/h in **Loops**.
 - **Use my measured loop times (3+ runs)** (on by default): a loop you finished three times or more with this ship uses
   your median time instead of the values above. The line under it says how many loops your ship has measured, e.g.
   `No loop measured yet with MISC Hull B – finish a plan 3 times.`
@@ -138,6 +139,19 @@ For the [Plan tab](Plan-tab):
   offer scanned at the terminal (pale green), contract accepted (white). They are part of the look: presets and look
   files carry them.
 - **Reset to defaults** sets all of the above back, colours included; **Show the Plan tab** stays as it is.
+
+### Map
+
+For the [Plan tab's map](Plan-tab#map) (the height of the bar below the map is **Map legend height** under **Plan tab**):
+
+- **Lines at rest** (10–100 %, default 40 %): how strong every line is while nothing is pointed at, no station is in
+  focus and no plan runs. Locked over the game this is all you see of the map: raise it until you can read it from
+  your seat.
+- **Lines dimmed** (10–100 %, default 40 %): the lines a station in focus, a plan or the pointer leaves out. What you
+  point at always lights up in full; set this below **Lines at rest** and the rest fades as well.
+- **Panel background**, **Panel text**: the colours of the panel a clicked line opens and of the bar below the map.
+- All four are part of the look: presets and look files carry them. **Reset to defaults** sets them back; the Plan
+  tab's reset leaves them.
 
 ### VR
 

@@ -65,6 +65,9 @@ block and the comma at the end of the line before it. v0.5.x downloads its holog
 **Going back to v0.9.1** after v0.9.2: end a running plan first; v0.9.1 doesn't know the plan colours and the plan
 block's start either, see [Coming from v0.9.1](#coming-from-v091).
 
+**Going back to v0.9.2** after v0.10.0: end a running shuttle plan first; v0.9.2 doesn't know the loop list's type, the
+time per surface landing and the map's values either, see [Coming from v0.9.2](#coming-from-v092).
+
 ### Uninstall
 
 Close the overlay and delete the CargoPlan folder. To remove your settings and plan too, delete
@@ -87,6 +90,24 @@ The overlay shows your ship with empty racks, the line **No cargo. Open the edit
    [Ships and cargo grids](Ships-and-cargo-grids)).
 2. Open a contract in the mobiGlas and press **F3** (see [Scanning contracts](Scanning-contracts)), or click
    **Open editor** and type your contracts (see [Plan and editor](Plan-and-editor)).
+
+### Coming from v0.9.2
+
+Click **Update** in the bottom line (see [Updates](Updates)); your plan, ticks and settings stay.
+
+- **New:** shuttles in the loop list, from a hub to one station and back with every contract that fits each way, and a
+  **Type** button that shows one kind of loop (see [Plan tab › Loops](Plan-tab#loops)).
+- **New:** planetary and local contracts in the planner. Their loops come from your scans: scan offers at a surface
+  location first (see [Plan tab › Planetary](Plan-tab#planetary)). A loop that lands on a surface now counts the time
+  per surface landing (7 min by default) instead of a station's; set it in the settings, section **Plan tab**.
+- **New:** the map's lines stay faint until you point at them, how faint is yours to set in the new settings section
+  **Map**; zoomed out, each planet's board is one dot, and outside *Stellar* its outposts come apart from 8× (see
+  [Plan tab › Map](Plan-tab#map)).
+- **Going back to v0.9.2:** click **End plan** first if a shuttle plan runs; otherwise v0.9.2 can't read
+  `routes.json` and shows no plan, no `●` in the matrix and no measured loop times. v0.9.2 drops finished shuttle
+  rounds. A **Type** other than `Type: all`, a time per surface landing other than 7 min or map values of your own make
+  v0.9.2 start with default settings. Details: [Troubleshooting › Known issues](Troubleshooting#known-issues). Plan and
+  mission files read in both versions.
 
 ### Coming from v0.9.1
 
