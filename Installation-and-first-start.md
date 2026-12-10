@@ -98,8 +98,8 @@ The overlay shows your ship with empty racks, the line **No cargo. Open the edit
 Click **Update** in the bottom line (see [Updates](Updates)); your plan, ticks, settings and scans stay.
 
 - **Fixed:** planetary contracts. Where the game data leave one side open, that side is the planet's hub, as the
-  contract cards say; so these contracts show in the matrix (marked `⌂`), in Loops and in the recipe without a scan
-  (see [Plan tab › Planetary](Plan-tab#planetary)).
+  contract cards say; so these contracts show in the matrix (`⌂` in a cell's tool tip), in Loops and in the recipe
+  without a scan (see [Plan tab › Planetary](Plan-tab#planetary)).
 - **Fixed:** scans at the surface count. CargoPlan reads a place that the card breaks across two lines whole, and it
   knows places as the game spells them (`Teasa Spaceport in Lorville`, `… on Clio`). Scans you made with v0.10.0 count
   too; a place read cut off at its start goes with the next scan that names it whole.

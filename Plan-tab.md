@@ -121,7 +121,7 @@ planet's hub, and you see that board anywhere near the planet, on the surface to
 empty, that side is the planet's hub** (Everus Harbor, Seraphim Station, Baijini Point or Port Tressler), as the cards
 say: an offer you see at an outpost on microTech still reads "from a freight elevator at Port Tressler above microTech",
 and a contract from the surface delivers to Port Tressler. So these contracts show **without a scan**, starting at the
-hub or going back to it. The hub is not in the game data: the matrix marks such a cell with `⌂`.
+hub or going back to it. The hub is not in the game data: a cell's tool tip marks such a contract with `⌂`.
 
 **Scans still teach it the rest:** a side that names more than five places (where it really goes, the planner learns
 from your scans) and the contracts that leave both sides empty (outposts the game data don't place, like Shubin's or
