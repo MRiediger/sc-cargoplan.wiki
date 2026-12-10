@@ -79,8 +79,8 @@ drafts from Fleetyards. See [Ships and cargo grids](Ships-and-cargo-grids#ship-d
   so start it again as administrator.
 - **`Ship file hyun.json skipped: same ship as hy_n.json (newer).`** in amber at each start after the ship data update
   `ships-2026.12`: harmless. That data release has the GAMA Hyun twice (**GAMA Hyun** and **GAMA Hyūn**, same cargo
-  grid), and CargoPlan keeps one. The line goes with the next data release. v0.9.2 and older show the Hyun twice; pick
-  either.
+  grid), and CargoPlan keeps one. The line goes once the data have the Hyun once. v0.9.2 and older show the Hyun twice;
+  pick either.
 
 Planetary contracts from the hub and planetary scans that count are new in v0.10.1:
 
@@ -88,10 +88,11 @@ Planetary contracts from the hub and planetary scans that count are new in v0.10
   such as `places outside the template's pools: …`. The scan stays in `routes.json` and counts once the game data or a
   new scan allow it. Known cases:
   - outposts the game data don't place yet (Rayari's and Shubin's; their cards name no moon);
-  - a contract the terminal offers at the hub (Port Tressler) while the game data name only surface places for it;
+  - a contract whose card picks up at the hub (Port Tressler) while the game data name only surface places for its
+    pickup;
   - two contracts with the same rank, size, reward and commodity but different places: CargoPlan takes them as one;
-  - a place an older version read cut off (`microTech`) next to the whole names: it goes only with a scan that names a
-    place starting with it.
+  - a place an older version read only by its first words (`microTech`): it goes only with a scan of that contract that
+    names a place starting with them.
 - **Going back to v0.10.0:** nothing is lost. v0.10.0 reads `routes.json` as it is and matches fewer planetary scans
   (in a test with 148 scans, 100 instead of 138).
 

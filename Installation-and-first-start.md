@@ -102,7 +102,7 @@ Click **Update** in the bottom line (see [Updates](Updates)); your plan, ticks, 
   without a scan (see [Plan tab › Planetary](Plan-tab#planetary)).
 - **Fixed:** scans at the surface count. CargoPlan reads a place that the card breaks across two lines whole, and it
   knows places as the game spells them (`Teasa Spaceport in Lorville`, `… on Clio`). Scans you made with v0.10.0 count
-  too; a place read cut off at its start goes with the next scan that names it whole.
+  too; a place read only by its first words goes once a scan of that contract names a place that starts with them.
 - **Fixed:** in Loops, a click on a direct, shuttle, LEO, surface or Pyro row shows that row's own contracts, not the
   hub's recipe (see [Plan tab › Loops](Plan-tab#loops)).
 - **Going back to v0.10.0:** nothing to do; `routes.json`, plan and settings read in both versions. v0.10.0 matches
